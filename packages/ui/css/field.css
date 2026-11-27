@@ -1,0 +1,47 @@
+/* @fluxus/ui — field (SPEC §14.20): label, hint, control and messages. The messages are a value that createSwap relays. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-field {
+    display: block;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .fx-field__label {
+    display: block;
+    margin-block-end: var(--fx-space-1);
+    padding: 0;
+    color: var(--fx-text);
+    font-size: var(--fx-type-label-size);
+    font-weight: var(--fx-type-label-weight);
+  }
+  .fx-field__hint {
+    margin: 0 0 var(--fx-space-1);
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-caption-size);
+  }
+  /* While it changes height it uncovers what comes in, and never paints over what is below. */
+  .fx-field__messages {
+    overflow: clip;
+  }
+  .fx-field__messages > :is([data-fx-current], [data-fx-leaving]) {
+    display: grid;
+    gap: var(--fx-space-1);
+  }
+  .fx-field__messages > :is([data-fx-current], [data-fx-leaving]):not(:empty) {
+    padding-block-start: var(--fx-space-1);
+  }
+  .fx-field__message {
+    margin: 0;
+    color: var(--fx-state-danger-text);
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-field__message[data-tone='warning'] {
+    color: var(--fx-state-warning-text);
+  }
+  .fx-field__message[data-tone='info'] {
+    color: var(--fx-state-info-text);
+  }
+}

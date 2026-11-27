@@ -1,0 +1,26 @@
+/* @fluxus/ui — stat (SPEC §14.43): a figure with its label. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-stat {
+    display: grid;
+    gap: var(--fx-space-1);
+    align-content: start;
+  }
+  .fx-stat__label,
+  .fx-stat__hint {
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-stat__value {
+    color: var(--fx-text);
+    font-size: var(--fx-type-title-size);
+    font-weight: var(--fx-type-heading-weight);
+    line-height: var(--fx-type-heading-line);
+    font-variant-numeric: tabular-nums;
+    transition: color var(--fx-duration-normal) var(--fx-ease-standard);
+  }
+  .fx-stat[data-tone='accent'] .fx-stat__value {
+    color: var(--fx-text-accent);
+  }
+}

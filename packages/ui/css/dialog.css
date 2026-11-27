@@ -1,0 +1,41 @@
+/* @fluxus/ui — dialog (SPEC §14.24). A native <dialog>; attachDialog grows it out of what opened it. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  /* The wrapper of its trigger, also when tooltip.css is not loaded. */
+  .fx-anchor {
+    display: contents;
+  }
+  .fx-dialog {
+    box-sizing: border-box;
+    inline-size: min(32rem, calc(100vw - 2 * var(--fx-layout-gutter)));
+    max-block-size: calc(100dvh - 2 * var(--fx-layout-gutter));
+    padding: var(--fx-space-6);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-surface-raised);
+    color: var(--fx-text);
+    box-shadow: var(--fx-shadow-3);
+  }
+  /* --fx-open goes from 0 to 1 with the dialog: the backdrop darkens with it. */
+  .fx-dialog::backdrop {
+    background: var(--fx-surface-overlay);
+    opacity: var(--fx-open, 1);
+  }
+  .fx-dialog__title {
+    margin: 0 0 var(--fx-space-2);
+    font-size: var(--fx-type-heading-size);
+    font-weight: var(--fx-type-heading-weight);
+    line-height: var(--fx-type-heading-line);
+  }
+  .fx-dialog__body {
+    color: var(--fx-text-muted);
+  }
+  .fx-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--fx-space-2);
+    margin-block-start: var(--fx-space-6);
+  }
+}

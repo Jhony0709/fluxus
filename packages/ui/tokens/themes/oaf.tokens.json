@@ -1,0 +1,13 @@
+{
+  "$description": "OAF: yolk accent (#ffc629) on warm neutrals. A tenant theme: only what differs from the base.",
+  "$extensions": {"dev.fluxus": {"name": "oaf", "extends": "base"}},
+  "seed": {
+    "accent": {"h": {"$value": 86}, "c": {"$value": 0.1}},
+    "neutral": {"h": {"$value": 90}, "c": {"$value": 0.004}}
+  },
+  "accent": {
+    "9": {"$value": {"colorSpace": "oklch", "components": [0.8546, 0.1662, 86.21]}},
+    "10": {"$value": {"colorSpace": "oklch", "components": [0.82, 0.155, 84]}}
+  },
+  "text": {"on-accent": {"$value": {"colorSpace": "oklch", "components": [0.17, 0.006, 286]}}}
+}

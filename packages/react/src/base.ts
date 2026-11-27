@@ -1,0 +1,100 @@
+'use client';
+/**
+ * @fluxus/react/base — hooks and components, without cell layouts.
+ *
+ * The half of the bindings that never needs the cell engine. Pair it with
+ * `@fluxus/react/lazy` to keep the engine out of the first load.
+ */
+
+export {
+  useMorph,
+  useStagger,
+  usePress,
+  useSwap,
+  useCounter,
+  useSwitch,
+  useIndicator,
+  useMenu,
+  useDialog,
+  useTooltip,
+  useSkeleton,
+  type UseMorphResult,
+  type UseStaggerOptions,
+  type UseStaggerResult,
+  type UsePressOptions,
+  type UseMenuOptions,
+  type UseMenuResult,
+  type UseDialogResult,
+  type UseTooltipResult,
+} from './hooks';
+
+export {
+  Stagger,
+  Press,
+  Swap,
+  Counter,
+  Switch,
+  type StaggerProps,
+  type PressProps,
+  type SwapProps,
+  type CounterProps,
+  type SwitchProps,
+} from './components';
+
+export { Bone, type BoneProps } from './markup';
+
+// Re-export the core so consumers only need one import.
+export {
+  tokens,
+  spring,
+  createMorph,
+  staggerIn,
+  staggerOut,
+  attachPress,
+  createSwap,
+  createCounter,
+  attachSwitch,
+  attachIndicator,
+  attachMenu,
+  attachDialog,
+  attachTooltip,
+  attachSkeleton,
+  layoutContainerStyle,
+  layoutCellStyle,
+  layoutCellAttrs,
+  prefersReducedMotion,
+  type SpringConfig,
+  type SpringPreset,
+  type EasingToken,
+  type SpringOptions,
+  type SpringHandle,
+  type MorphOptions,
+  type MorphHandle,
+  type StaggerOptions,
+  type StaggerOutOptions,
+  type PressOptions,
+  type PressHandle,
+  type CellLayoutOptions,
+  type CellLayoutHandle,
+  type SwapOptions,
+  type SwapHandle,
+  type SwapDirection,
+  type CounterOptions,
+  type CounterHandle,
+  type SwitchOptions,
+  type SwitchHandle,
+  type IndicatorOptions,
+  type IndicatorHandle,
+  type MenuOptions,
+  type MenuHandle,
+  type MenuPlacement,
+  type DialogOptions,
+  type DialogHandle,
+  type TooltipOptions,
+  type TooltipHandle,
+  type TooltipPlacement,
+  type SkeletonOptions,
+  type SkeletonHandle,
+  type LayoutDoc,
+  type LayoutCellDoc,
+} from '@fluxus/core/base';

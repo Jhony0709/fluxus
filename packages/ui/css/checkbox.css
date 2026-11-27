@@ -1,0 +1,85 @@
+/* @fluxus/ui — checkbox (SPEC §14.20). The native box sits on the drawn one, transparent: click, focus and name are its own. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-checkbox {
+    --fx-checkbox-size: 1.125rem;
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--fx-space-2);
+    color: var(--fx-text);
+    font-size: var(--fx-type-body-size);
+    line-height: var(--fx-type-body-line);
+    cursor: pointer;
+  }
+  /* A finger can touch at least --fx-target-min, as with a button. */
+  .fx-checkbox::after {
+    content: '';
+    position: absolute;
+    inset-block: min(0px, (100% - var(--fx-target-min)) / 2);
+    inset-inline: min(0px, (var(--fx-checkbox-size) - var(--fx-target-min)) / 2) 0;
+  }
+  /* Box and native box sit on the first line of the label, not between its lines. */
+  .fx-checkbox__input {
+    position: absolute;
+    inset-block-start: calc((1lh - var(--fx-checkbox-size)) / 2);
+    inset-inline-start: 0;
+    inline-size: var(--fx-checkbox-size);
+    block-size: var(--fx-checkbox-size);
+    margin: 0;
+    line-height: inherit;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .fx-checkbox__box {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    inline-size: var(--fx-checkbox-size);
+    block-size: var(--fx-checkbox-size);
+    margin-block-start: calc((1lh - var(--fx-checkbox-size)) / 2);
+    border: 1px solid var(--fx-input-border);
+    border-radius: var(--fx-radius-1);
+    background: var(--fx-input-bg);
+    color: var(--fx-text-on-accent);
+    transition:
+      background-color var(--fx-duration-fast) var(--fx-ease-standard),
+      border-color var(--fx-duration-fast) var(--fx-ease-standard),
+      scale var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-checkbox:hover > .fx-checkbox__input:not(:checked, [data-indeterminate], :disabled) + .fx-checkbox__box {
+    border-color: var(--fx-border-strong);
+  }
+  .fx-checkbox:active > .fx-checkbox__input:not(:disabled) + .fx-checkbox__box {
+    scale: 0.88;
+  }
+  .fx-checkbox__box svg {
+    --fx-icon-stroke: 2;
+    display: block;
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+  .fx-checkbox__input:is(:checked, [data-indeterminate]) + .fx-checkbox__box {
+    border-color: var(--fx-accent);
+    background: var(--fx-accent);
+  }
+  .fx-checkbox__input[aria-invalid='true']:not(:checked, [data-indeterminate]) + .fx-checkbox__box {
+    border-color: var(--fx-state-danger-text);
+  }
+  .fx-checkbox__input:focus-visible + .fx-checkbox__box {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-checkbox:has(> .fx-checkbox__input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-checkbox:active > .fx-checkbox__input + .fx-checkbox__box {
+      scale: none;
+    }
+  }
+}

@@ -1,0 +1,107 @@
+/* @fluxus/ui — button (SPEC §14.19). A variant only sets the properties below. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-button {
+    --fx-button-size: var(--fx-button-h);
+    --fx-button-surface: var(--fx-surface-raised);
+    --fx-button-ink: var(--fx-text);
+    --fx-button-edge: var(--fx-border-control);
+    --fx-button-over: var(--fx-surface-hover);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--fx-space-2);
+    box-sizing: border-box;
+    block-size: var(--fx-button-size);
+    min-inline-size: var(--fx-button-size);
+    padding: 0 var(--fx-pad-control-x);
+    border: 1px solid var(--fx-button-edge);
+    border-radius: var(--fx-button-radius);
+    background: var(--fx-button-surface);
+    box-shadow: inset 0 0 0 100vmax transparent;
+    color: var(--fx-button-ink);
+    font: inherit;
+    font-size: var(--fx-type-label-size);
+    font-weight: var(--fx-type-label-weight);
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--fx-duration-fast) var(--fx-ease-standard),
+      box-shadow var(--fx-duration-fast) var(--fx-ease-standard),
+      color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  /* Touch target: at least --fx-target-min (the 1px is the border). */
+  .fx-button::after {
+    content: '';
+    position: absolute;
+    inset: min(-1px, (var(--fx-button-size) - var(--fx-target-min)) / 2 - 1px);
+  }
+  .fx-button:hover:not([aria-disabled='true'], :disabled) {
+    box-shadow: inset 0 0 0 100vmax var(--fx-button-over);
+  }
+  .fx-button:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-button:disabled,
+  .fx-button[aria-disabled='true']:not([aria-busy='true']) {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .fx-button[aria-busy='true'] {
+    cursor: progress;
+  }
+
+  .fx-button[data-variant='primary'] {
+    --fx-button-surface: var(--fx-button-bg);
+    --fx-button-ink: var(--fx-button-fg);
+    --fx-button-edge: transparent;
+    --fx-button-over: var(--fx-accent-hover);
+  }
+  .fx-button[data-variant='ghost'] {
+    --fx-button-surface: transparent;
+    --fx-button-edge: transparent;
+  }
+  .fx-button[data-variant='danger'] {
+    --fx-button-surface: var(--fx-state-danger-subtle);
+    --fx-button-ink: var(--fx-state-danger-text);
+    --fx-button-edge: transparent;
+    --fx-button-over: var(--fx-state-danger-subtle);
+  }
+  .fx-button[data-size='sm'] {
+    --fx-button-size: var(--fx-control-h-sm);
+  }
+  .fx-button[data-size='lg'] {
+    --fx-button-size: var(--fx-control-h-lg);
+  }
+  .fx-button[data-icon-only] {
+    padding: 0;
+  }
+
+  .fx-button__icon,
+  .fx-button__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+  }
+  .fx-button__icon > svg,
+  .fx-button[data-icon-only] svg {
+    inline-size: var(--fx-icon-md);
+    block-size: var(--fx-icon-md);
+  }
+}
+
+@layer fx.utilities {
+  .fx-visually-hidden {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

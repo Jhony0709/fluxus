@@ -1,0 +1,20 @@
+/* @fluxus/ui — tooltip (SPEC §14.24). attachTooltip opens it from its trigger, in the top layer. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-tooltip {
+    box-sizing: border-box;
+    max-inline-size: min(18rem, calc(100vw - 16px));
+    padding: var(--fx-space-1) var(--fx-space-2);
+    border-radius: var(--fx-radius-2);
+    background: var(--fx-surface-inverse);
+    color: var(--fx-text-inverse);
+    box-shadow: var(--fx-shadow-2);
+    font-size: var(--fx-type-label-size);
+    line-height: var(--fx-type-body-line);
+  }
+  /* The wrapper of a trigger: no box of its own, so it does not change the layout. */
+  .fx-anchor {
+    display: contents;
+  }
+}

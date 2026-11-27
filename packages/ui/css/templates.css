@@ -1,0 +1,88 @@
+/* @fluxus/ui — list and detail, three panels (SPEC §14.28). Their zones are cells; the width of the host sets the tracks. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.layout {
+  .fx-template {
+    container: fx-template / inline-size;
+  }
+  .fx-list-detail,
+  .fx-three {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-items: start;
+    gap: var(--fx-gap-grid);
+  }
+  .fx-list-detail__list,
+  .fx-three__header,
+  .fx-three__main {
+    grid-column: 1 / -1;
+  }
+  .fx-list-detail:has(> .fx-list-detail__detail:not([data-fx-ghost])) > .fx-list-detail__list {
+    grid-column: 1 / 8;
+  }
+  .fx-list-detail__detail {
+    grid-column: 8 / -1;
+  }
+  .fx-list-detail__detail,
+  .fx-three__start,
+  .fx-three__end {
+    position: sticky;
+    top: var(--fx-space-6);
+  }
+  .fx-three__start {
+    grid-column: 1 / 4;
+    max-block-size: calc(100dvh - 2 * var(--fx-space-6));
+    overflow: auto;
+  }
+  .fx-three__end {
+    grid-column: 10 / -1;
+  }
+  .fx-three:has(> .fx-three__start) > .fx-three__main {
+    grid-column-start: 4;
+  }
+  .fx-three:has(> .fx-three__end) > .fx-three__main {
+    grid-column-end: 10;
+  }
+  /* Narrower: the properties go under the work, and the detail over the list. */
+  @container fx-template (max-width: 68.75rem) {
+    .fx-three:has(> .fx-three__end) > .fx-three__main {
+      grid-column-end: -1;
+    }
+    .fx-three__end {
+      grid-column: 4 / -1;
+      position: static;
+    }
+    .fx-three:not(:has(> .fx-three__start)) > .fx-three__end {
+      grid-column: 1 / -1;
+    }
+    .fx-list-detail {
+      grid-auto-flow: row;
+    }
+    .fx-list-detail:has(> .fx-list-detail__detail:not([data-fx-ghost])) > .fx-list-detail__list,
+    .fx-list-detail__detail {
+      grid-column: 1 / -1;
+    }
+    .fx-list-detail__detail {
+      position: static;
+    }
+  }
+  /* Narrow: one column, in the order of the DOM. */
+  @container fx-template (max-width: 47.5rem) {
+    .fx-three {
+      grid-auto-flow: row;
+    }
+    .fx-three:has(> .fx-three__start) > .fx-three__main,
+    .fx-three:has(> .fx-three__end) > .fx-three__main,
+    .fx-three:has(> .fx-three__start) > .fx-three__end,
+    .fx-three:not(:has(> .fx-three__start)) > .fx-three__end,
+    .fx-three > .fx-three__start {
+      grid-column: 1 / -1;
+    }
+    .fx-three__start,
+    .fx-three__end {
+      position: static;
+      max-block-size: none;
+    }
+  }
+}

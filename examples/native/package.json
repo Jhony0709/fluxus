@@ -1,0 +1,33 @@
+{
+  "name": "fluxus-native-example",
+  "private": true,
+  "version": "0.1.0",
+  "main": "index.ts",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "theme": "node ../../packages/ui/scripts/build-native-tokens.mjs --theme themes/alba.tokens.json --out themes/alba.ts",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~58.0.17",
+    "@fluxus/icons": "workspace:*",
+    "@fluxus/native": "workspace:*",
+    "expo": "~58.1.0",
+    "expo-blur": "~58.0.6",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-svg": "15.16.0",
+    "react-native-web": "~0.21.4",
+    "react-native-worklets": "0.13.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "typescript": "^5.9.3"
+  }
+}

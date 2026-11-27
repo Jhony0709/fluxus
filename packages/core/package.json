@@ -1,0 +1,79 @@
+{
+  "name": "@fluxus/core",
+  "version": "0.13.0",
+  "description": "Fluent Motion / Dynamic UI primitives: layout morphing, staggered entrances, physical press feedback. Zero dependencies.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jhony0709/fluxus.git",
+    "directory": "packages/core"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./base": {
+      "import": {
+        "types": "./dist/base.d.ts",
+        "default": "./dist/base.js"
+      },
+      "require": {
+        "types": "./dist/base.d.cts",
+        "default": "./dist/base.cjs"
+      }
+    },
+    "./cells": {
+      "import": {
+        "types": "./dist/cells.d.ts",
+        "default": "./dist/cells.js"
+      },
+      "require": {
+        "types": "./dist/cells.d.cts",
+        "default": "./dist/cells.cjs"
+      }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "base": [
+        "./dist/base.d.ts"
+      ],
+      "cells": [
+        "./dist/cells.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "animation",
+    "motion",
+    "spring",
+    "fluent",
+    "ui",
+    "morph",
+    "stagger",
+    "ripple"
+  ],
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}

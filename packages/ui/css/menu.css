@@ -1,0 +1,69 @@
+/* @fluxus/ui — menu (SPEC §14.24). attachMenu grows the panel out of its trigger, in the top layer. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  /* The wrapper of its trigger, also when tooltip.css is not loaded. */
+  .fx-anchor {
+    display: contents;
+  }
+  .fx-menu {
+    box-sizing: border-box;
+    display: grid;
+    min-inline-size: 12rem;
+    padding: var(--fx-space-1);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-surface-raised);
+    color: var(--fx-text);
+    box-shadow: var(--fx-shadow-2);
+  }
+  /* `display` of a layer beats the browser's own rule for [hidden]. */
+  .fx-menu[hidden] {
+    display: none;
+  }
+  .fx-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    box-sizing: border-box;
+    min-block-size: var(--fx-control-h-md);
+    margin: 0;
+    padding: 0 var(--fx-pad-control-x);
+    border: 0;
+    border-radius: var(--fx-radius-control);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: var(--fx-type-body-size);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-menu__item:is(:hover, :focus-visible):not([aria-disabled='true']) {
+    background: var(--fx-surface-hover);
+  }
+  .fx-menu__item:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: -2px;
+  }
+  .fx-menu__item[aria-disabled='true'] {
+    color: var(--fx-text-muted);
+    cursor: not-allowed;
+  }
+  .fx-menu__icon {
+    display: flex;
+    inline-size: var(--fx-icon-sm);
+    color: var(--fx-text-muted);
+  }
+  .fx-menu__separator {
+    block-size: 1px;
+    margin: var(--fx-space-1) 0;
+    background: var(--fx-border);
+  }
+  @media (pointer: coarse) {
+    .fx-menu__item {
+      min-block-size: var(--fx-target-min);
+    }
+  }
+}

@@ -1,0 +1,47 @@
+/* @fluxus/ui — card and link card (SPEC §14.26). A surface; the cells and attachPress move it. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-card {
+    display: block;
+    box-sizing: border-box;
+    padding: var(--fx-card-pad);
+    border: 1px solid var(--fx-card-border);
+    border-radius: var(--fx-card-radius);
+    background: var(--fx-card-bg);
+    color: var(--fx-text);
+    transition: border-color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-card__title {
+    margin: 0;
+    font-size: var(--fx-type-heading-size);
+    font-weight: var(--fx-type-heading-weight);
+    line-height: var(--fx-type-heading-line);
+  }
+  .fx-card__body {
+    margin: var(--fx-space-1) 0 0;
+    color: var(--fx-text-muted);
+  }
+  a.fx-card,
+  .fx-card[data-link] {
+    position: relative;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .fx-card[data-link]:hover {
+    border-color: var(--fx-border-strong);
+  }
+  .fx-card[data-link]:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-card[data-link][aria-current] {
+    border-color: var(--fx-accent);
+  }
+  /* Navigating: what was pressed says so until the next screen comes. */
+  .fx-card[data-link][data-pending] {
+    border-color: var(--fx-accent-border);
+    cursor: progress;
+  }
+}

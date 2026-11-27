@@ -1,0 +1,58 @@
+# @fluxus/native
+
+Fluxus for React Native: the same tokens and motion vocabulary as the web, on Reanimated. Design and decisions: `SPEC.md` §15.
+
+It needs the New Architecture (Reanimated 4 does). Peer dependencies: `react`, `react-native`, `react-native-reanimated`, `react-native-worklets`.
+
+With Expo, `babel-preset-expo` already adds the worklets plugin. Without Expo, add it to the app's Babel config, last in the list:
+
+```js
+module.exports = { presets: ['module:@react-native/babel-preset'], plugins: ['react-native-worklets/plugin'] };
+```
+
+Inside a monorepo, the app must run one copy of React and of Reanimated: see `examples/native/metro.config.js`.
+
+```tsx
+import { Button, Text, ThemeProvider, themes } from '@fluxus/native';
+
+export default function App() {
+  return (
+    <ThemeProvider theme={themes.base}>
+      <Text variant="title">Lecciones</Text>
+      <Button variant="primary" onPress={() => {}}>
+        Entrar
+      </Button>
+    </ThemeProvider>
+  );
+}
+```
+
+`src/generated/tokens.ts` is written by `pnpm --filter @fluxus/ui tokens:native` from `packages/ui/tokens/*.tokens.json`: a theme is the same file for the web and for here.
+
+Two pieces need a library of their own, and live in their own entry so that nobody else installs it:
+
+```tsx
+import { Icon } from '@fluxus/native/icon'; // react-native-svg
+import { Screen } from '@fluxus/native/screen'; // react-native-safe-area-context
+import { Swap } from '@fluxus/native/blur'; // expo-blur: the Swap that loses focus on a phone too
+```
+
+What is pressed can wait: if `onPress` of a `Button`, a `Card` or a `ListItem`, or `onChange` of `Tabs`, returns a promise, it fills from where it was pressed until the promise settles. If the promise is rejected, the fill goes back to the finger: the app says why, in its own `catch`. `<Swap id={what}>` makes what is shown give way to what comes.
+
+Forms: `TextField` (with `reveal` for a password, `rows` for several lines), `TextArea`, `SearchField`, `Checkbox`, `Switch`, `RadioGroup` and `Slider`. The slider takes the touch with React Native's own responder: it needs no gesture library.
+
+What opens above: `BottomSheet` and `Dialog` (with `ConfirmDialog`) take `open` and `onClose`; `Menu` and `Popover` take a `trigger`; `Select` is a field that opens a sheet. They are a `Modal` of React Native with nothing of its own: no library. Back on Android always closes. If what is chosen or confirmed returns a promise, what was pressed waits and the window closes once it is fulfilled; if it fails, it stays open. `BottomSheet` and `Select` take `inset`: the safe area at the bottom, which the app knows (`useSafeAreaInsets().bottom`).
+
+A notice of `useToast` called while one of them is open is painted inside it too: behind the window nobody would see it. A window of the app's own (`Modal`) gets them with `<ToastLayer />`.
+
+`Disclosure` and `Accordion` show and hide what is under a title. It is the one piece that animates a height: what is below travels with it.
+
+The app's own font, loaded with `expo-font`: `<ThemeProvider fonts={{ regular: 'Atkinson-Regular', medium: 'Atkinson-Medium', bold: 'Atkinson-Bold' }}>`. Without it, the font of the system.
+
+Nothing jumps: `<Appear>` is a view that comes rising, goes fading and glides to a new place; `presence()` gives the three props for any `Animated.View`. In a browser they are off.
+
+An app's own theme: `node packages/ui/scripts/build-native-tokens.mjs --theme its.tokens.json --out its-theme.ts`, then `<ThemeProvider theme={theme}>`. `examples/native` does it with an example of ALBA.
+
+A theme may add the tokens of its app under the group `app` (`app.surface.note`), with their `$type`; nothing else can be added. `useTheme<typeof theme>()` gives them by name, and a wrong name does not compile.
+
+Checked by `node verify-native.mjs` (types and Jest). Jest runs no native code and paints nothing: how it looks and moves is checked on a phone.

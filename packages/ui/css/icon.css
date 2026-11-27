@@ -1,0 +1,27 @@
+/* @fluxus/ui — icon (SPEC §14.19) and the stroke of @fluxus/icons (§14.37). */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  /* The icons of @fluxus/icons (SPEC §14.37). */
+  .fx-i {
+    stroke-width: var(--fx-icon-stroke, 1.5);
+  }
+  .fx-icon {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--fx-icon-size, var(--fx-icon-md));
+    block-size: var(--fx-icon-size, var(--fx-icon-md));
+  }
+  .fx-icon > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .fx-icon[data-size='sm'] {
+    --fx-icon-size: var(--fx-icon-sm);
+  }
+  .fx-icon[data-size='lg'] {
+    --fx-icon-size: var(--fx-icon-lg);
+  }
+}

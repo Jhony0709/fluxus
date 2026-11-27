@@ -1,0 +1,78 @@
+/* @fluxus/ui — toasts (SPEC §14.28). The stack is a container of cells: a toast buds from the one before. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-toasts {
+    position: fixed;
+    inset: auto var(--fx-layout-gutter) var(--fx-layout-gutter) auto;
+    box-sizing: border-box;
+    inline-size: min(24rem, calc(100vw - 2 * var(--fx-layout-gutter)));
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fx-text);
+    overflow: visible;
+  }
+  .fx-toasts__list {
+    display: grid;
+    gap: var(--fx-space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-toast {
+    --fx-toast-tone: var(--fx-text-muted);
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fx-space-3);
+    padding: var(--fx-space-3);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-surface-raised);
+    box-shadow: var(--fx-shadow-2);
+  }
+  .fx-toast[data-tone='success'] { --fx-toast-tone: var(--fx-state-success-solid); }
+  .fx-toast[data-tone='warning'] { --fx-toast-tone: var(--fx-state-warning-solid); }
+  .fx-toast[data-tone='danger'] { --fx-toast-tone: var(--fx-state-danger-solid); }
+  .fx-toast[data-tone='info'] { --fx-toast-tone: var(--fx-state-info-solid); }
+  .fx-toast__tone {
+    flex: none;
+    align-self: stretch;
+    inline-size: 3px;
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-toast-tone);
+  }
+  .fx-toast__text {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .fx-toast__title,
+  .fx-toast__body {
+    margin: 0;
+  }
+  .fx-toast__title {
+    font-weight: var(--fx-type-label-weight);
+  }
+  .fx-toast__body {
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-label-size);
+  }
+  .fx-toast__actions {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--fx-space-1);
+  }
+  .fx-toast__actions svg {
+    inline-size: var(--fx-icon-sm);
+    block-size: var(--fx-icon-sm);
+  }
+  @media (max-width: 40rem) {
+    .fx-toasts {
+      inset: auto var(--fx-space-2) var(--fx-space-2);
+      inline-size: auto;
+    }
+  }
+}

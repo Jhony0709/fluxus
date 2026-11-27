@@ -1,0 +1,75 @@
+/* @fluxus/ui — input and textarea (SPEC §14.20); the select has its own sheet (§14.44). Native controls: only paint moves. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-input {
+    --fx-input-size: var(--fx-control-h-md);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: var(--fx-input-size);
+    margin: 0;
+    padding: 0 var(--fx-pad-control-x);
+    border: 1px solid var(--fx-input-border);
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-input-bg);
+    color: var(--fx-text);
+    font: inherit;
+    font-size: var(--fx-type-body-size);
+    line-height: var(--fx-type-body-line);
+    transition:
+      border-color var(--fx-duration-fast) var(--fx-ease-standard),
+      background-color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-input[data-size='sm'] {
+    --fx-input-size: var(--fx-control-h-sm);
+    font-size: var(--fx-type-label-size);
+  }
+  .fx-input[data-size='lg'] {
+    --fx-input-size: var(--fx-control-h-lg);
+  }
+  .fx-input::placeholder {
+    color: var(--fx-text-muted);
+    opacity: 1;
+  }
+  .fx-input:hover:not(:disabled, [readonly]) {
+    border-color: var(--fx-border-strong);
+  }
+  .fx-input:focus-visible {
+    border-color: var(--fx-focus-ring);
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: -1px;
+  }
+  .fx-input[aria-invalid='true'] {
+    border-color: var(--fx-state-danger-text);
+  }
+  .fx-input[aria-invalid='true']:focus-visible {
+    outline-color: var(--fx-state-danger-text);
+  }
+  .fx-input[readonly] {
+    background: var(--fx-surface-sunken);
+  }
+  .fx-input:disabled {
+    background: var(--fx-surface-sunken);
+    color: var(--fx-text-muted);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+  textarea.fx-input {
+    block-size: auto;
+    min-block-size: var(--fx-input-size);
+    padding-block: var(--fx-space-2);
+    resize: vertical;
+  }
+  .fx-input[data-mono] {
+    font-family: var(--fx-font-mono);
+    font-size: var(--fx-type-label-size);
+  }
+
+  /* A finger needs --fx-target-min, and an <input> has no ::after to lend it. */
+  @media (pointer: coarse) {
+    .fx-input {
+      min-block-size: var(--fx-target-min);
+    }
+  }
+}

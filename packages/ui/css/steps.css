@@ -1,0 +1,83 @@
+/* @fluxus/ui — steps (SPEC §14.43). A sequence; one mark slides to the step under way. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-steps {
+    --fx-step-size: 1.5rem;
+    position: relative;
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-step {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: var(--fx-step-size) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--fx-space-2);
+    padding: var(--fx-space-1) var(--fx-space-2);
+    border-radius: var(--fx-radius-control);
+    color: var(--fx-text);
+    font-size: var(--fx-type-body-size);
+  }
+  .fx-step[data-state='done'] {
+    color: var(--fx-text-muted);
+  }
+  .fx-step__n {
+    display: grid;
+    place-items: center;
+    inline-size: var(--fx-step-size);
+    block-size: var(--fx-step-size);
+    border: 1px solid var(--fx-border);
+    border-radius: 50%;
+    background: var(--fx-surface-sunken);
+    font-size: var(--fx-type-caption-size);
+    font-weight: var(--fx-type-label-weight);
+    font-variant-numeric: tabular-nums;
+    transition:
+      background-color var(--fx-duration-normal) var(--fx-ease-standard),
+      border-color var(--fx-duration-normal) var(--fx-ease-standard),
+      color var(--fx-duration-normal) var(--fx-ease-standard);
+  }
+  [data-state='done'] > .fx-step__n {
+    border-color: transparent;
+    background: var(--fx-state-success-subtle);
+    color: var(--fx-state-success-text);
+  }
+  [data-state='error'] > .fx-step__n {
+    border-color: transparent;
+    background: var(--fx-state-danger-subtle);
+    color: var(--fx-state-danger-text);
+  }
+  [aria-current='step'] > .fx-step__n {
+    border-color: var(--fx-accent);
+    color: var(--fx-text-accent);
+  }
+  .fx-step__text {
+    display: grid;
+    min-inline-size: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .fx-step__meta {
+    overflow: hidden;
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-caption-size);
+    text-overflow: ellipsis;
+  }
+  /* The one under way: the mark that slides, or, without a script, the row itself. */
+  .fx-steps > [data-fx-indicator],
+  .fx-steps:not([data-fx-live]) > [aria-current='step'] {
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-surface-raised);
+    box-shadow: inset 2px 0 0 var(--fx-accent);
+  }
+  .fx-steps > [data-fx-indicator] {
+    z-index: 0;
+    pointer-events: none;
+  }
+}

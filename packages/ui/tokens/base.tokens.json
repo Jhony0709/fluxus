@@ -1,0 +1,492 @@
+{
+  "$description": "Fluxus base theme. Design Tokens Community Group format, 2025.10. What the format has no field for lives under $extensions['dev.fluxus'].",
+  "$extensions": {
+    "dev.fluxus": {
+      "name": "base",
+      "variants": {
+        "density": {
+          "compact": {
+            "pad": {"control-x": {"$value": "{space.2}"}, "card": {"$value": "{space.3}"}},
+            "gap": {"stack": {"$value": "{space.2}"}, "grid": {"$value": "{space.3}"}},
+            "control": {
+              "h": {
+                "sm": {"$value": {"value": 1.5, "unit": "rem"}},
+                "md": {"$value": {"value": 2, "unit": "rem"}},
+                "lg": {"$value": {"value": 2.5, "unit": "rem"}}
+              }
+            }
+          },
+          "spacious": {
+            "pad": {"control-x": {"$value": "{space.4}"}, "card": {"$value": "{space.6}"}},
+            "gap": {"stack": {"$value": "{space.4}"}, "grid": {"$value": "{space.5}"}},
+            "control": {
+              "h": {
+                "sm": {"$value": {"value": 2, "unit": "rem"}},
+                "md": {"$value": {"value": 2.5, "unit": "rem"}},
+                "lg": {"$value": {"value": 3, "unit": "rem"}}
+              }
+            }
+          }
+        },
+        "radius": {
+          "sharp": {
+            "radius": {
+              "1": {"$value": {"value": 2, "unit": "px"}},
+              "2": {"$value": {"value": 3, "unit": "px"}},
+              "3": {"$value": {"value": 4, "unit": "px"}},
+              "4": {"$value": {"value": 6, "unit": "px"}}
+            }
+          },
+          "round": {
+            "radius": {
+              "1": {"$value": {"value": 8, "unit": "px"}},
+              "2": {"$value": {"value": 12, "unit": "px"}},
+              "3": {"$value": {"value": 18, "unit": "px"}},
+              "4": {"$value": {"value": 24, "unit": "px"}}
+            }
+          }
+        }
+      }
+    }
+  },
+  "seed": {
+    "$type": "number",
+    "$description": "What a brand changes first: hue (0-360) and chroma of the accent and of the neutral.",
+    "accent": {"h": {"$value": 255}, "c": {"$value": 0.17}},
+    "neutral": {"h": {"$value": 255}, "c": {"$value": 0.01}}
+  },
+  "gray": {
+    "$type": "color",
+    "$description": "Neutral ramp. Hue and chroma follow seed.neutral.",
+    "1": {
+      "$value": {"colorSpace": "oklch", "components": [0.993, 0.002, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.178, 0.003, 255]}}
+      }
+    },
+    "2": {
+      "$value": {"colorSpace": "oklch", "components": [0.982, 0.003, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.213, 0.004, 255]}}
+      }
+    },
+    "3": {
+      "$value": {"colorSpace": "oklch", "components": [0.955, 0.005, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.252, 0.006, 255]}}
+      }
+    },
+    "4": {
+      "$value": {"colorSpace": "oklch", "components": [0.931, 0.006, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.283, 0.007, 255]}}
+      }
+    },
+    "5": {
+      "$value": {"colorSpace": "oklch", "components": [0.907, 0.007, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.312, 0.008, 255]}}
+      }
+    },
+    "6": {
+      "$value": {"colorSpace": "oklch", "components": [0.879, 0.008, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.349, 0.009, 255]}}
+      }
+    },
+    "7": {
+      "$value": {"colorSpace": "oklch", "components": [0.839, 0.009, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.4, 0.01, 255]}}
+      }
+    },
+    "8": {
+      "$value": {"colorSpace": "oklch", "components": [0.775, 0.01, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.49, 0.011, 255]}}
+      }
+    },
+    "9": {
+      "$value": {"colorSpace": "oklch", "components": [0.56, 0.012, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.56, 0.012, 255]}}
+      }
+    },
+    "10": {
+      "$value": {"colorSpace": "oklch", "components": [0.52, 0.012, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.6, 0.012, 255]}}
+      }
+    },
+    "11": {
+      "$value": {"colorSpace": "oklch", "components": [0.47, 0.012, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.77, 0.01, 255]}}
+      }
+    },
+    "12": {
+      "$value": {"colorSpace": "oklch", "components": [0.21, 0.01, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.949, 0.004, 255]}}
+      }
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "$description": "Accent ramp. Hue and chroma follow seed.accent.",
+    "1": {
+      "$value": {"colorSpace": "oklch", "components": [0.993, 0.0025, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.19, 0.02, 255]}}
+      }
+    },
+    "2": {
+      "$value": {"colorSpace": "oklch", "components": [0.982, 0.0075, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.22, 0.03, 255]}}
+      }
+    },
+    "3": {
+      "$value": {"colorSpace": "oklch", "components": [0.957, 0.018, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.27, 0.054, 255]}}
+      }
+    },
+    "4": {
+      "$value": {"colorSpace": "oklch", "components": [0.93, 0.029, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.31, 0.08, 255]}}
+      }
+    },
+    "5": {
+      "$value": {"colorSpace": "oklch", "components": [0.9, 0.042, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.35, 0.1, 255]}}
+      }
+    },
+    "6": {
+      "$value": {"colorSpace": "oklch", "components": [0.865, 0.058, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.4, 0.115, 255]}}
+      }
+    },
+    "7": {
+      "$value": {"colorSpace": "oklch", "components": [0.815, 0.08, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.46, 0.13, 255]}}
+      }
+    },
+    "8": {
+      "$value": {"colorSpace": "oklch", "components": [0.745, 0.114, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.53, 0.15, 255]}}
+      }
+    },
+    "9": {
+      "$value": {"colorSpace": "oklch", "components": [0.55, 0.17, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.7, 0.15, 255]}}
+      }
+    },
+    "10": {
+      "$value": {"colorSpace": "oklch", "components": [0.51, 0.16, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.74, 0.13, 255]}}
+      }
+    },
+    "11": {
+      "$value": {"colorSpace": "oklch", "components": [0.47, 0.145, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.8, 0.095, 255]}}
+      }
+    },
+    "12": {
+      "$value": {"colorSpace": "oklch", "components": [0.3, 0.09, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.93, 0.03, 255]}}
+      }
+    },
+    "default": {"$value": "{accent.9}"},
+    "hover": {"$value": "{accent.10}"},
+    "subtle": {"$value": "{accent.3}"},
+    "subtle-hover": {"$value": "{accent.4}"},
+    "border": {"$value": "{accent.7}"}
+  },
+  "surface": {
+    "$type": "color",
+    "page": {"$value": "{gray.1}"},
+    "base": {
+      "$value": {"colorSpace": "oklch", "components": [1, 0, 0]},
+      "$extensions": {"dev.fluxus": {"dark": "{gray.2}"}}
+    },
+    "raised": {
+      "$value": {"colorSpace": "oklch", "components": [1, 0, 0]},
+      "$extensions": {"dev.fluxus": {"dark": "{gray.3}"}}
+    },
+    "sunken": {"$value": "{gray.2}", "$extensions": {"dev.fluxus": {"dark": "{gray.1}"}}},
+    "hover": {"$value": "{gray.3}"},
+    "active": {"$value": "{gray.4}"},
+    "overlay": {
+      "$value": {"colorSpace": "oklch", "components": [0.2, 0, 0], "alpha": 0.45},
+      "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.6}}}
+    },
+    "inverse": {"$value": "{gray.12}"}
+  },
+  "text": {
+    "$type": "color",
+    "default": {"$value": "{gray.12}"},
+    "muted": {"$value": "{gray.11}"},
+    "disabled": {"$value": "{gray.8}"},
+    "accent": {"$value": "{accent.11}"},
+    "on-accent": {
+      "$value": {"colorSpace": "oklch", "components": [1, 0, 0]},
+      "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.18, 0.01, 255]}}}
+    },
+    "inverse": {"$value": "{gray.1}"}
+  },
+  "border": {
+    "$type": "color",
+    "default": {"$value": "{gray.6}"},
+    "strong": {"$value": "{gray.7}"},
+    "control": {
+      "$value": {"colorSpace": "oklch", "components": [0.62, 0.012, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "neutral", "dark": {"colorSpace": "oklch", "components": [0.56, 0.012, 255]}}
+      }
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": {"colorSpace": "oklch", "components": [0.55, 0.17, 255]},
+      "$extensions": {
+        "dev.fluxus": {"seed": "accent", "dark": {"colorSpace": "oklch", "components": [0.7, 0.15, 255]}}
+      }
+    },
+    "width": {"$type": "dimension", "$value": {"value": 2, "unit": "px"}},
+    "offset": {"$type": "dimension", "$value": {"value": 2, "unit": "px"}}
+  },
+  "state": {
+    "$type": "color",
+    "success": {
+      "solid": {
+        "$value": {"colorSpace": "oklch", "components": [0.55, 0.14, 150]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.68, 0.15, 150]}}}
+      },
+      "subtle": {
+        "$value": {"colorSpace": "oklch", "components": [0.95, 0.04, 150]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.27, 0.05, 150]}}}
+      },
+      "text": {
+        "$value": {"colorSpace": "oklch", "components": [0.42, 0.1, 150]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.82, 0.12, 150]}}}
+      }
+    },
+    "warning": {
+      "solid": {
+        "$value": {"colorSpace": "oklch", "components": [0.78, 0.15, 75]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.68, 0.13, 75]}}}
+      },
+      "subtle": {
+        "$value": {"colorSpace": "oklch", "components": [0.95, 0.035, 75]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.27, 0.05, 75]}}}
+      },
+      "text": {
+        "$value": {"colorSpace": "oklch", "components": [0.45, 0.09, 75]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.82, 0.12, 75]}}}
+      }
+    },
+    "danger": {
+      "solid": {
+        "$value": {"colorSpace": "oklch", "components": [0.55, 0.19, 25]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.68, 0.17, 25]}}}
+      },
+      "subtle": {
+        "$value": {"colorSpace": "oklch", "components": [0.95, 0.02, 25]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.27, 0.07, 25]}}}
+      },
+      "text": {
+        "$value": {"colorSpace": "oklch", "components": [0.42, 0.14, 25]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.82, 0.09, 25]}}}
+      }
+    },
+    "info": {
+      "solid": {
+        "$value": {"colorSpace": "oklch", "components": [0.55, 0.115, 240]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.68, 0.14, 240]}}}
+      },
+      "subtle": {
+        "$value": {"colorSpace": "oklch", "components": [0.95, 0.022, 240]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.27, 0.055, 240]}}}
+      },
+      "text": {
+        "$value": {"colorSpace": "oklch", "components": [0.42, 0.09, 240]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.82, 0.09, 240]}}}
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "1": {"$value": {"value": 4, "unit": "px"}},
+    "2": {"$value": {"value": 8, "unit": "px"}},
+    "3": {"$value": {"value": 12, "unit": "px"}},
+    "4": {"$value": {"value": 16, "unit": "px"}},
+    "full": {"$value": {"value": 999, "unit": "px"}},
+    "control": {"$value": "{radius.2}"},
+    "card": {"$value": "{radius.3}"},
+    "pill": {"$value": "{radius.full}"}
+  },
+  "space": {
+    "$type": "dimension",
+    "1": {"$value": {"value": 0.25, "unit": "rem"}},
+    "2": {"$value": {"value": 0.5, "unit": "rem"}},
+    "3": {"$value": {"value": 0.75, "unit": "rem"}},
+    "4": {"$value": {"value": 1, "unit": "rem"}},
+    "5": {"$value": {"value": 1.25, "unit": "rem"}},
+    "6": {"$value": {"value": 1.5, "unit": "rem"}},
+    "8": {"$value": {"value": 2, "unit": "rem"}},
+    "10": {"$value": {"value": 2.5, "unit": "rem"}},
+    "12": {"$value": {"value": 3, "unit": "rem"}},
+    "16": {"$value": {"value": 4, "unit": "rem"}}
+  },
+  "pad": {"$type": "dimension", "control-x": {"$value": "{space.3}"}, "card": {"$value": "{space.5}"}},
+  "gap": {
+    "$type": "dimension",
+    "inline": {"$value": "{space.2}"},
+    "stack": {"$value": "{space.3}"},
+    "grid": {"$value": "{space.4}"}
+  },
+  "control": {
+    "$type": "dimension",
+    "h": {
+      "sm": {"$value": {"value": 1.75, "unit": "rem"}},
+      "md": {"$value": {"value": 2.25, "unit": "rem"}},
+      "lg": {"$value": {"value": 2.75, "unit": "rem"}}
+    }
+  },
+  "target": {
+    "$type": "dimension",
+    "min": {
+      "$value": {"value": 2.75, "unit": "rem"},
+      "$description": "Smallest touch target. Density does not change it."
+    }
+  },
+  "font": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"]
+    },
+    "mono": {"$type": "fontFamily", "$value": ["Geist Mono", "ui-monospace", "SF Mono", "Menlo", "monospace"]},
+    "size": {
+      "$type": "dimension",
+      "1": {"$value": {"value": 0.75, "unit": "rem"}},
+      "2": {"$value": {"value": 0.8125, "unit": "rem"}},
+      "3": {"$value": {"value": 0.875, "unit": "rem"}},
+      "4": {"$value": {"value": 1, "unit": "rem"}},
+      "5": {"$value": {"value": 1.25, "unit": "rem"}},
+      "6": {"$value": {"value": 1.5, "unit": "rem"}},
+      "7": {"$value": {"value": 2, "unit": "rem"}}
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {"$value": 400},
+      "medium": {"$value": 500},
+      "bold": {"$value": 600}
+    },
+    "line": {"$type": "number", "tight": {"$value": 1.2}, "normal": {"$value": 1.5}}
+  },
+  "type": {
+    "caption": {"size": {"$type": "dimension", "$value": "{font.size.1}"}},
+    "label": {
+      "size": {"$type": "dimension", "$value": "{font.size.2}"},
+      "weight": {"$type": "fontWeight", "$value": "{font.weight.medium}"}
+    },
+    "body": {
+      "size": {"$type": "dimension", "$value": "{font.size.3}"},
+      "line": {"$type": "number", "$value": "{font.line.normal}"}
+    },
+    "title": {"size": {"$type": "dimension", "$value": "{font.size.5}"}},
+    "heading": {
+      "size": {"$type": "dimension", "$value": "{font.size.6}"},
+      "line": {"$type": "number", "$value": "{font.line.tight}"},
+      "weight": {"$type": "fontWeight", "$value": "{font.weight.bold}"}
+    },
+    "display": {"size": {"$type": "dimension", "$value": "{font.size.7}"}}
+  },
+  "icon": {
+    "$type": "dimension",
+    "sm": {"$value": {"value": 1, "unit": "rem"}},
+    "md": {"$value": {"value": 1.25, "unit": "rem"}},
+    "lg": {"$value": {"value": 1.5, "unit": "rem"}}
+  },
+  "shadow": {
+    "tint": {
+      "$type": "color",
+      "$value": {"colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.1},
+      "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0, 0, 0], "alpha": 0.5}}}
+    },
+    "1": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{shadow.tint}",
+        "offsetX": {"value": 0, "unit": "px"},
+        "offsetY": {"value": 1, "unit": "px"},
+        "blur": {"value": 2, "unit": "px"},
+        "spread": {"value": 0, "unit": "px"}
+      }
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{shadow.tint}",
+        "offsetX": {"value": 0, "unit": "px"},
+        "offsetY": {"value": 4, "unit": "px"},
+        "blur": {"value": 12, "unit": "px"},
+        "spread": {"value": 0, "unit": "px"}
+      }
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": {
+        "color": "{shadow.tint}",
+        "offsetX": {"value": 0, "unit": "px"},
+        "offsetY": {"value": 12, "unit": "px"},
+        "blur": {"value": 32, "unit": "px"},
+        "spread": {"value": 0, "unit": "px"}
+      }
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "base": {"$value": 0},
+    "sticky": {"$value": 10},
+    "overlay": {"$value": 100},
+    "modal": {"$value": 200},
+    "toast": {"$value": 300}
+  },
+  "layout": {
+    "$type": "dimension",
+    "content-max": {"$value": {"value": 72, "unit": "rem"}},
+    "content-narrow": {"$value": {"value": 44, "unit": "rem"}},
+    "nav-width": {"$value": {"value": 14.5, "unit": "rem"}},
+    "nav-width-compact": {"$value": {"value": 3.5, "unit": "rem"}},
+    "grid-min": {"$value": {"value": 16, "unit": "rem"}},
+    "gutter": {"$value": "{space.4}"}
+  },
+  "button": {
+    "bg": {"$type": "color", "$value": "{accent.default}"},
+    "fg": {"$type": "color", "$value": "{text.on-accent}"},
+    "radius": {"$type": "dimension", "$value": "{radius.control}"},
+    "h": {"$type": "dimension", "$value": "{control.h.md}"}
+  },
+  "card": {
+    "bg": {"$type": "color", "$value": "{surface.base}"},
+    "border": {"$type": "color", "$value": "{border.default}"},
+    "radius": {"$type": "dimension", "$value": "{radius.card}"},
+    "pad": {"$type": "dimension", "$value": "{pad.card}"}
+  },
+  "input": {
+    "bg": {"$type": "color", "$value": "{surface.base}"},
+    "border": {"$type": "color", "$value": "{border.control}"}
+  }
+}

@@ -1,0 +1,58 @@
+/* @fluxus/ui — tag (SPEC §14.43): a chip for a key, a variable, a label. A state is a badge. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-tag {
+    --fx-tag-bg: var(--fx-surface-sunken);
+    --fx-tag-fg: var(--fx-text);
+    --fx-tag-border: var(--fx-border);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-1);
+    margin: 0;
+    padding: 0.0625rem var(--fx-space-2);
+    border: 1px solid var(--fx-tag-border);
+    border-radius: var(--fx-radius-2);
+    background: var(--fx-tag-bg);
+    color: var(--fx-tag-fg);
+    font: inherit;
+    font-size: var(--fx-type-caption-size);
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+  .fx-tag[data-tone='accent'] {
+    --fx-tag-bg: var(--fx-accent-subtle);
+    --fx-tag-fg: var(--fx-text-accent);
+    --fx-tag-border: var(--fx-accent-border);
+  }
+  .fx-tag[data-mono] {
+    font-family: var(--fx-font-mono);
+  }
+  /* In running text (a mark in a prompt) it keeps the line as it is. */
+  mark.fx-tag {
+    display: inline;
+    padding-block: 0;
+    white-space: inherit;
+  }
+  button.fx-tag {
+    cursor: pointer;
+    transition:
+      background-color var(--fx-duration-fast) var(--fx-ease-standard),
+      transform var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  button.fx-tag:hover {
+    background: color-mix(in oklch, var(--fx-tag-bg), var(--fx-tag-fg) 10%);
+  }
+  button.fx-tag:active {
+    transform: scale(0.96);
+  }
+  button.fx-tag:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button.fx-tag:active {
+      transform: none;
+    }
+  }
+}

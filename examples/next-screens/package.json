@@ -1,0 +1,22 @@
+{
+  "name": "fluxus-example-next-screens",
+  "private": true,
+  "scripts": {
+    "sync": "sh sync.sh",
+    "build": "sh sync.sh && next build",
+    "start": "next start -p 3111",
+    "dev": "sh sync.sh && next dev -p 3111",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.28",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/node": "^22.0.0"
+  }
+}

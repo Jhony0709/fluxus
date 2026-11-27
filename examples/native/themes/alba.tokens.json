@@ -1,0 +1,37 @@
+{
+  "$description": "ALBA, as an example of a tenant theme: the blue of its brand manual (#0047BA) on neutrals of its hue; in the dark, the same hue at the lightness the ground asks for (#8FB6F0). The real theme is made in colombia-estudia against its own contract.",
+  "$extensions": {"dev.fluxus": {"name": "alba", "extends": "base"}},
+  "seed": {
+    "accent": {"h": {"$value": 261}, "c": {"$value": 0.19}},
+    "neutral": {"h": {"$value": 258}, "c": {"$value": 0.012}}
+  },
+  "accent": {
+    "9": {
+      "$value": {"colorSpace": "oklch", "components": [0.4421, 0.1915, 261.04]},
+      "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.7697, 0.0938, 258.13]}}}
+    },
+    "10": {
+      "$value": {"colorSpace": "oklch", "components": [0.4892, 0.2137, 261.17]},
+      "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.81, 0.085, 258]}}}
+    }
+  },
+  "app": {
+    "$description": "ALBA's own, which Fluxus does not have: the ground of a note (#FEF4DC, #3A2A08), what is locked (#5F6B7A, #9FADBE) and the yellow of the brand (#F5C400).",
+    "$type": "color",
+    "surface": {
+      "note": {
+        "$value": {"colorSpace": "oklch", "components": [0.9687, 0.0332, 88.06]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.2965, 0.0533, 82.4]}}}
+      }
+    },
+    "status": {
+      "locked": {
+        "$value": {"colorSpace": "oklch", "components": [0.5231, 0.0279, 254.08]},
+        "$extensions": {"dev.fluxus": {"dark": {"colorSpace": "oklch", "components": [0.7422, 0.0292, 253.29]}}}
+      }
+    },
+    "brand": {
+      "yellow": {"$value": {"colorSpace": "oklch", "components": [0.8396, 0.1716, 90.43]}}
+    }
+  }
+}

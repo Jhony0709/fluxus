@@ -1,0 +1,53 @@
+/* @fluxus/ui — message (SPEC §14.42): a notice in its place, with the stripe of a toast. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-message {
+    --fx-message-tone: var(--fx-text-muted);
+    --fx-message-bg: var(--fx-surface-sunken);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fx-space-3);
+    padding: var(--fx-space-3);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-message-bg);
+    color: var(--fx-text);
+    font-size: var(--fx-type-body-size);
+    line-height: var(--fx-type-body-line);
+  }
+  .fx-message[data-tone='info'] { --fx-message-tone: var(--fx-state-info-solid); --fx-message-bg: var(--fx-state-info-subtle); }
+  .fx-message[data-tone='success'] { --fx-message-tone: var(--fx-state-success-solid); --fx-message-bg: var(--fx-state-success-subtle); }
+  .fx-message[data-tone='warning'] { --fx-message-tone: var(--fx-state-warning-solid); --fx-message-bg: var(--fx-state-warning-subtle); }
+  .fx-message[data-tone='danger'] { --fx-message-tone: var(--fx-state-danger-solid); --fx-message-bg: var(--fx-state-danger-subtle); }
+  .fx-message__tone {
+    flex: none;
+    align-self: stretch;
+    inline-size: 3px;
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-message-tone);
+  }
+  .fx-message__text {
+    display: grid;
+    flex: 1;
+    gap: var(--fx-space-1);
+    min-inline-size: 0;
+  }
+  .fx-message__title {
+    margin: 0;
+    font-weight: var(--fx-type-label-weight);
+  }
+  .fx-message__body {
+    margin: 0;
+  }
+  pre.fx-message__body {
+    overflow: auto;
+    max-block-size: 12rem;
+    font-family: var(--fx-font-mono);
+    font-size: var(--fx-type-caption-size);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .fx-message__action {
+    flex: none;
+  }
+}

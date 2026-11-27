@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Fluxus Native",
+    "slug": "fluxus-native-example",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "dev.fluxus.nativeexample", "supportsTablet": true },
+    "android": { "package": "dev.fluxus.nativeexample" }
+  }
+}

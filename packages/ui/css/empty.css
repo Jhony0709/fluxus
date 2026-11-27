@@ -1,0 +1,44 @@
+/* @fluxus/ui — empty state (SPEC §14.26). A cell of its container: it comes and goes as one. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-empty {
+    display: grid;
+    justify-items: center;
+    gap: var(--fx-space-2);
+    box-sizing: border-box;
+    padding: var(--fx-space-6) var(--fx-space-4);
+    text-align: center;
+  }
+  .fx-empty__icon {
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--fx-space-10);
+    block-size: var(--fx-space-10);
+    margin-block-end: var(--fx-space-1);
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-surface-sunken);
+    color: var(--fx-text-muted);
+  }
+  .fx-empty__icon svg {
+    inline-size: var(--fx-icon-md);
+    block-size: var(--fx-icon-md);
+  }
+  .fx-empty__title {
+    margin: 0;
+    font-size: var(--fx-type-heading-size);
+    font-weight: var(--fx-type-heading-weight);
+    line-height: var(--fx-type-heading-line);
+  }
+  .fx-empty__body {
+    max-inline-size: 40ch;
+    margin: 0;
+    color: var(--fx-text-muted);
+  }
+  .fx-empty__action {
+    margin-block-start: var(--fx-space-2);
+  }
+  .fx-data-list__empty > .fx-empty {
+    padding: 0;
+  }
+}

@@ -1,0 +1,35 @@
+/* @fluxus/ui — avatar (SPEC §14.42): initials, or a picture over them. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-avatar {
+    --fx-avatar-size: 2rem;
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    overflow: hidden;
+    inline-size: var(--fx-avatar-size);
+    block-size: var(--fx-avatar-size);
+    border-radius: var(--fx-radius-full);
+    background: var(--fx-accent-subtle);
+    color: var(--fx-text-accent);
+    font-size: calc(var(--fx-avatar-size) * 0.4);
+    font-weight: var(--fx-type-label-weight);
+    line-height: 1;
+    user-select: none;
+  }
+  .fx-avatar[data-size='sm'] { --fx-avatar-size: 1.5rem; }
+  .fx-avatar[data-size='lg'] { --fx-avatar-size: 2.75rem; }
+  .fx-avatar[data-tone='info'] { background: var(--fx-state-info-subtle); color: var(--fx-state-info-text); }
+  .fx-avatar[data-tone='success'] { background: var(--fx-state-success-subtle); color: var(--fx-state-success-text); }
+  .fx-avatar[data-tone='warning'] { background: var(--fx-state-warning-subtle); color: var(--fx-state-warning-text); }
+  .fx-avatar[data-tone='danger'] { background: var(--fx-state-danger-subtle); color: var(--fx-state-danger-text); }
+  .fx-avatar__img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+}

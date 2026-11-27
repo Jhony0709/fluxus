@@ -1,0 +1,104 @@
+/* @fluxus/ui — radio group (SPEC §14.42). Native radios on drawn rings; one mark travels to the chosen one. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-radios {
+    --fx-radio-size: 1.125rem;
+    position: relative;
+    display: grid;
+    gap: var(--fx-space-2);
+  }
+  .fx-radio {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--fx-space-2);
+    color: var(--fx-text);
+    font-size: var(--fx-type-body-size);
+    line-height: var(--fx-type-body-line);
+    cursor: pointer;
+  }
+  .fx-radio__input {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: var(--fx-radio-size);
+    block-size: var(--fx-radio-size);
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .fx-radio__ring {
+    flex: none;
+    box-sizing: border-box;
+    inline-size: var(--fx-radio-size);
+    block-size: var(--fx-radio-size);
+    margin-block-start: calc((1lh - var(--fx-radio-size)) / 2);
+    border: 1px solid var(--fx-input-border);
+    border-radius: 50%;
+    background: var(--fx-input-bg);
+  }
+  .fx-radio__hint {
+    display: block;
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-radio:has(> :disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .fx-radio__input:focus-visible + .fx-radio__ring,
+  [data-look='cards'] > .fx-radio:has(> :focus-visible) {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-radio:hover > .fx-radio__input:not(:checked, :disabled) + .fx-radio__ring {
+    border-color: var(--fx-border-strong);
+  }
+  .fx-radio__input[aria-invalid='true'] + .fx-radio__ring {
+    border-color: var(--fx-state-danger-text);
+  }
+  /* The chosen one: the mark that travels, or, without a script, the ring itself. */
+  .fx-radios > [data-fx-indicator],
+  .fx-radios:not([data-fx-live]) .fx-radio__input:checked + .fx-radio__ring {
+    box-sizing: border-box;
+    border: 1px solid var(--fx-accent);
+    border-radius: var(--fx-radius-full);
+    background: var(--fx-accent);
+    box-shadow: inset 0 0 0 0.25rem var(--fx-input-bg);
+    pointer-events: none;
+  }
+  /* Over the rings and the cards, which are positioned too. */
+  .fx-radios > [data-fx-indicator] {
+    z-index: 1;
+  }
+
+  .fx-radios[data-look='cards'] {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  }
+  [data-look='cards'] > .fx-radio {
+    padding: var(--fx-space-2);
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-surface-raised);
+  }
+  [data-look='cards'] .fx-radio__ring {
+    display: none;
+  }
+  [data-look='cards'] .fx-radio__text {
+    display: grid;
+    gap: var(--fx-space-1);
+    min-inline-size: 0;
+  }
+  [data-look='cards'] .fx-radio__text > img {
+    inline-size: 100%;
+    border-radius: var(--fx-radius-2);
+  }
+  .fx-radios[data-look='cards'] > [data-fx-indicator],
+  .fx-radios[data-look='cards']:not([data-fx-live]) > .fx-radio:has(> :checked) {
+    border: 0;
+    border-radius: var(--fx-radius-card);
+    background: none;
+    box-shadow: 0 0 0 2px var(--fx-accent);
+  }
+}

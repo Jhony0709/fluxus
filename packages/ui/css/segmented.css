@@ -1,0 +1,54 @@
+/* @fluxus/ui — segmented (SPEC §14.29). Links in a nav; attachIndicator slides the mark to the current one. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-segmented__list {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fx-space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fx-segmented__link {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-1);
+    box-sizing: border-box;
+    min-block-size: var(--fx-control-h-md);
+    padding: 0 var(--fx-pad-control-x);
+    border-radius: var(--fx-radius-control);
+    color: var(--fx-text-muted);
+    font-weight: var(--fx-type-label-weight);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-segmented__link::after {
+    content: '';
+    position: absolute;
+    inset: min(0px, (var(--fx-control-h-md) - var(--fx-target-min)) / 2) 0;
+  }
+  .fx-segmented__link:hover,
+  .fx-segmented__link[aria-current='page'],
+  .fx-segmented__link[data-pending] {
+    color: var(--fx-text);
+  }
+  .fx-segmented__link:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-segmented__count {
+    color: var(--fx-text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  /* The mark: a pill behind the current link. */
+  .fx-segmented__list > [data-fx-indicator] {
+    z-index: 0;
+    border-radius: var(--fx-radius-control);
+    background: var(--fx-surface-hover);
+  }
+}

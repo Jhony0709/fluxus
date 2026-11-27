@@ -1,0 +1,103 @@
+/* @fluxus/ui — combobox (SPEC §14.45): an .fx-input that filters a list. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-combobox {
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+  }
+  .fx-combobox > .fx-input {
+    padding-inline-end: calc(var(--fx-pad-control-x) * 2 + var(--fx-icon-sm));
+  }
+  .fx-combobox__chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--fx-pad-control-x);
+    display: flex;
+    inline-size: var(--fx-icon-sm);
+    block-size: var(--fx-icon-sm);
+    translate: 0 -50%;
+    color: var(--fx-text-muted);
+    font-size: var(--fx-icon-sm);
+    pointer-events: none;
+    transition: rotate var(--fx-duration-normal) var(--fx-ease-standard);
+  }
+  .fx-combobox:has(> [aria-expanded='true']) > .fx-combobox__chevron {
+    rotate: 180deg;
+  }
+  /* Born from the field, on the side it opened. */
+  .fx-combobox__list {
+    box-sizing: border-box;
+    max-block-size: min(20rem, 60dvh);
+    margin: 0;
+    padding: var(--fx-space-1);
+    overflow-y: auto;
+    list-style: none;
+    border: 1px solid var(--fx-border);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-surface-raised);
+    box-shadow: var(--fx-shadow-2);
+    transform-origin: top center;
+    transition:
+      opacity var(--fx-duration-normal) var(--fx-ease-decelerate),
+      scale var(--fx-duration-normal) var(--fx-ease-decelerate),
+      overlay var(--fx-duration-normal) allow-discrete,
+      display var(--fx-duration-normal) allow-discrete;
+  }
+  .fx-combobox__list[data-side='top'] {
+    transform-origin: bottom center;
+  }
+  .fx-combobox__list:not(:popover-open) {
+    opacity: 0;
+    scale: 0.96 0.88;
+  }
+  @starting-style {
+    .fx-combobox__list:popover-open {
+      opacity: 0;
+      scale: 0.96 0.88;
+    }
+  }
+  .fx-combobox__list > li {
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    min-block-size: var(--fx-control-h-md);
+    padding: 0 var(--fx-pad-control-x);
+    border-radius: var(--fx-radius-control);
+    cursor: pointer;
+  }
+  .fx-combobox__list > [hidden] {
+    display: none;
+  }
+  .fx-combobox__list > [data-active] {
+    background: var(--fx-surface-hover);
+  }
+  .fx-combobox__list > [aria-selected='true']::after {
+    content: '✓';
+    margin-inline-start: auto;
+    color: var(--fx-accent);
+  }
+  .fx-combobox__list > :is([aria-disabled='true'], .fx-combobox__empty),
+  .fx-combobox__hint {
+    color: var(--fx-text-muted);
+  }
+  .fx-combobox__hint {
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-combobox__list > [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-combobox__list,
+    .fx-combobox__chevron {
+      scale: none;
+      transition-property: opacity, overlay, display;
+    }
+  }
+  @media (pointer: coarse) {
+    .fx-combobox__list > li {
+      min-block-size: var(--fx-target-min);
+    }
+  }
+}

@@ -1,0 +1,88 @@
+/* @fluxus/ui — file drop (SPEC §14.42). The native file input covers the zone: click, focus, drop and form are its own. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-file {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 5rem;
+    padding: var(--fx-space-4);
+    border: 1px dashed var(--fx-border-strong);
+    border-radius: var(--fx-radius-card);
+    background: var(--fx-input-bg);
+    color: var(--fx-text);
+    font-size: var(--fx-type-body-size);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      border-color var(--fx-duration-fast) var(--fx-ease-standard),
+      background-color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-file__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .fx-file:hover,
+  .fx-file[data-over] {
+    border-color: var(--fx-accent);
+    background: var(--fx-accent-subtle);
+  }
+  /* Something held over it: the edge breathes. */
+  .fx-file[data-over] {
+    border-style: solid;
+    animation: fx-file-breathe var(--fx-duration-slow) var(--fx-ease-standard) infinite alternate;
+  }
+  .fx-file:has(> :focus-visible) {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-file:has(> :disabled) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .fx-file__body,
+  .fx-file__body > [data-fx-current] {
+    display: grid;
+    gap: var(--fx-space-1);
+    justify-items: center;
+    pointer-events: none;
+  }
+  .fx-file__label {
+    font-weight: var(--fx-type-label-weight);
+  }
+  .fx-file__hint,
+  .fx-file__size {
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-file__item {
+    display: flex;
+    gap: var(--fx-space-2);
+    align-items: baseline;
+    max-inline-size: 100%;
+  }
+  .fx-file__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fx-file__left {
+    color: var(--fx-state-danger-text);
+    font-size: var(--fx-type-caption-size);
+  }
+  @keyframes fx-file-breathe {
+    to {
+      box-shadow: 0 0 0 4px var(--fx-accent-subtle);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-file[data-over] {
+      animation: none;
+    }
+  }
+}

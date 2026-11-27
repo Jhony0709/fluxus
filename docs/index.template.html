@@ -1,0 +1,1107 @@
+<title>Fluxus Docs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Layout: a fixed column of names on the left, one resource per section on the right; every section has the same anatomy (demo, when, code, options). */
+  :root {
+    --bg: #0d0f14;
+    --surface: #161a22;
+    --surface-2: #1d2230;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.18);
+    --text: #e8eaf0;
+    --text-dim: #8b93a7;
+    --accent: #6d8dff;
+    --accent-2: #9a6dff;
+    --on-accent: #0d0f14;
+    --code-bg: #11141b;
+    --shadow: rgba(0, 0, 0, 0.35);
+    --ok: #4ade80;
+    --font: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    --mono: ui-monospace, 'SF Mono', 'Cascadia Code', Menlo, Consolas, monospace;
+    --radius: 16px;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eceff6; --border: rgba(20, 24, 40, 0.1);
+      --border-strong: rgba(20, 24, 40, 0.22); --text: #171a24; --text-dim: #596075; --accent: #4263eb;
+      --accent-2: #7048e8; --on-accent: #ffffff; --code-bg: #eef1f8; --shadow: rgba(30, 40, 80, 0.12);
+      --ok: #16a34a; color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eceff6; --border: rgba(20, 24, 40, 0.1);
+    --border-strong: rgba(20, 24, 40, 0.22); --text: #171a24; --text-dim: #596075; --accent: #4263eb;
+    --accent-2: #7048e8; --on-accent: #ffffff; --code-bg: #eef1f8; --shadow: rgba(30, 40, 80, 0.12);
+    --ok: #16a34a; color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); font-size: 15px; line-height: 1.55; }
+  .shell {
+    display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; max-width: 1080px; margin: 0 auto;
+    padding-block: 40px 96px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  /* --- names --- */
+  .side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 24px); align-self: start; max-height: calc(100vh - 48px); overflow: auto; }
+  .brand { font-size: 26px; font-weight: 650; letter-spacing: -0.4px; margin: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; display: inline-block; }
+  .version { color: var(--text-dim); font-size: 12px; margin: 2px 0 20px; }
+  .nav { display: flex; flex-direction: column; gap: 2px; }
+  .nav p { margin: 14px 0 4px 10px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+  .nav a { position: relative; z-index: 1; display: block; padding: 6px 10px; border-radius: 8px; color: var(--text-dim); text-decoration: none; font-size: 14px; }
+  .nav a:hover, .nav a[aria-current="true"] { color: var(--text); }
+  .nav a:focus-visible, button:focus-visible, [role="tab"]:focus-visible, [role="menuitem"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .nav [data-fx-indicator] { background: var(--surface-2); border-radius: 8px; z-index: 0; }
+  /* --- content --- */
+  main { min-width: 0; display: flex; flex-direction: column; gap: 72px; }
+  .intro h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 12px; text-wrap: balance; }
+  .intro p { margin: 0 0 12px; max-width: 62ch; color: var(--text-dim); }
+  .intro p strong { color: var(--text); font-weight: 600; }
+  .doc { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 20px); }
+  .doc > header p.kind { margin: 0; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .doc h2 { margin: 2px 0 6px; font-size: 24px; letter-spacing: -0.3px; }
+  .doc h2 code { font-size: 15px; font-weight: 500; color: var(--text-dim); margin-left: 8px; }
+  .lede { margin: 0; max-width: 64ch; color: var(--text-dim); }
+  .doc h3 { margin: 6px 0 0; font-size: 13px; font-weight: 600; }
+  .doc h3 + p, .doc h3 + p + p, .doc h3 + ul { margin: 0; max-width: 66ch; color: var(--text-dim); font-size: 14px; }
+  .doc ul { padding-left: 18px; }
+  code { font-family: var(--mono); font-size: 0.9em; }
+  .stage {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px;
+    box-shadow: 0 16px 48px var(--shadow); display: flex; flex-direction: column; gap: 18px; min-width: 0;
+  }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .note { margin: 0; font-size: 13px; color: var(--text-dim); }
+  button { font: inherit; color: inherit; }
+  .btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 9px 14px; font-size: 13px; cursor: pointer; }
+  .btn:hover { border-color: var(--border-strong); }
+  .btn[aria-pressed="true"] { border-color: var(--accent); color: var(--text); font-weight: 600; }
+  .btn.primary { background: linear-gradient(90deg, var(--accent), var(--accent-2)); color: var(--on-accent); border-color: transparent; font-weight: 600; }
+  /* --- code --- */
+  .code { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--code-bg); min-width: 0; }
+  .code-tabs { position: relative; display: flex; gap: 4px; padding: 6px; border-bottom: 1px solid var(--border); }
+  .code-tabs button { position: relative; z-index: 1; background: none; border: 0; padding: 5px 12px; border-radius: 7px; font-size: 12px; color: var(--text-dim); cursor: pointer; }
+  .code-tabs button[aria-selected="true"] { color: var(--text); }
+  .code-tabs [data-fx-indicator] { background: var(--surface-2); border-radius: 7px; z-index: 0; }
+  .code pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; tab-size: 2; }
+  .tablewrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-dim); font-weight: 500; font-size: 12px; }
+  td:first-child { white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+  td:nth-child(2) { white-space: nowrap; color: var(--text-dim); font-family: var(--mono); font-size: 12px; }
+  /* --- springs --- */
+  .tracks { display: grid; gap: 10px; }
+  .track { display: grid; grid-template-columns: 70px minmax(0, 1fr); align-items: center; gap: 12px; font-size: 12px; color: var(--text-dim); }
+  .track div { position: relative; height: 26px; border-radius: 999px; background: var(--surface-2); }
+  .track i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  /* --- press --- */
+  .tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px 28px; font-size: 14px; font-weight: 600; cursor: pointer; user-select: none; }
+  /* --- switch --- */
+  .switch {
+    --on: var(--accent); --off: var(--border-strong);
+    width: 46px; height: 28px; padding: 3px; border: 0; border-radius: 999px; cursor: pointer; flex: none;
+    background: color-mix(in oklab, var(--off), var(--on) calc(var(--fx-on, 0) * 100%));
+  }
+  .switch [data-fx-thumb] { display: block; width: 22px; height: 22px; border-radius: 999px; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+  .switch:disabled { opacity: 0.45; cursor: not-allowed; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .setting:last-child { border-bottom: 0; }
+  .setting span { font-size: 14px; }
+  .setting small { display: block; color: var(--text-dim); font-size: 12px; }
+  /* --- swap --- */
+  .status { font-size: 13px; font-weight: 600; padding: 4px 12px; border: 1px solid var(--border-strong); border-radius: 999px; }
+  .iconbtn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--surface-2); cursor: pointer; display: grid; place-items: center; font-size: 16px; }
+  /* --- counter --- */
+  .figure { font-size: 44px; font-weight: 650; letter-spacing: -1px; line-height: 1.1; }
+  .figure small { font-size: 13px; font-weight: 400; letter-spacing: 0; color: var(--text-dim); margin-left: 8px; }
+  .price { font-size: 22px; font-weight: 600; }
+  /* --- indicator --- */
+  .tabs { position: relative; display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; background: var(--surface-2); border-radius: 12px; max-width: 100%; overflow-x: auto; }
+  .tabs button { position: relative; z-index: 1; background: none; border: 0; padding: 7px 14px; border-radius: 9px; font-size: 13px; color: var(--text-dim); cursor: pointer; white-space: nowrap; }
+  .tabs button[aria-selected="true"] { color: var(--text); }
+  .tabs [data-fx-indicator] { z-index: 0; border-radius: 9px; background: var(--surface); border: 1px solid var(--border-strong); box-shadow: 0 2px 8px var(--shadow); }
+  .tabs.line { background: none; padding: 0 0 6px; border-radius: 0; gap: 18px; box-shadow: inset 0 -1px 0 var(--border); }
+  .tabs.line button { padding: 6px 2px; }
+  .tabs.line button[aria-selected="true"] { color: var(--text); }
+  .tabs.line [data-fx-indicator] { bottom: 0; height: 2px; border-radius: 2px; border: 0; box-shadow: none; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+  /* --- menu --- */
+  .menu-anchor { position: relative; display: inline-block; }
+  .menu { z-index: 5; min-width: 200px; padding: 6px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border-strong); box-shadow: 0 16px 40px var(--shadow); }
+  .menu button { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 8px 12px; border-radius: 9px; font-size: 13px; cursor: pointer; }
+  .menu button:hover, .menu button:focus-visible { background: var(--border); }
+  .menu hr { border: 0; border-top: 1px solid var(--border); margin: 4px 6px; }
+  .menu button[aria-haspopup]::after { content: '›'; float: right; color: var(--text-dim); }
+  /* --- dialog --- */
+  .dialog { border: 1px solid var(--border-strong); border-radius: 18px; background: var(--surface-2); color: var(--text); padding: 22px; width: min(420px, calc(100vw - 32px)); box-shadow: 0 30px 80px var(--shadow); }
+  .dialog::backdrop { background: rgb(0 0 0 / calc(var(--fx-open, 1) * 0.55)); }
+  .dialog h3 { margin: 0 0 6px; font-size: 17px; }
+  .dialog p { margin: 0 0 18px; color: var(--text-dim); font-size: 14px; }
+  .dialog .row { justify-content: flex-end; }
+  .tip { max-width: 240px; padding: 6px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: 12.5px; line-height: 1.35; box-shadow: 0 8px 24px var(--shadow); pointer-events: auto; }
+  /* --- morph / stagger --- */
+  .morph { width: min(420px, 100%); background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .morph h4, .cell h4 { margin: 0 0 4px; font-size: 14px; }
+  .morph p, .cell p { margin: 0; font-size: 13px; color: var(--text-dim); }
+  .morph ul { margin: 10px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-dim); }
+  .list { display: grid; gap: 8px; }
+  .list div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 13px; }
+  /* --- cells --- */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .cell { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; min-height: 84px; overflow: hidden; }
+  .cell .head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .cell .head h4 { margin: 0; }
+  [data-fx-bone] { display: block; position: relative; }
+  [data-fx-bone] > span { position: absolute; left: 0; top: 50%; width: 100%; height: 0.7em; translate: 0 -50%; border-radius: 0.3em; background: currentColor; opacity: 0.16; }
+  .cell .ico { width: 22px; height: 22px; flex: none; border-radius: 7px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  .cell.big .head { flex-direction: column; align-items: flex-start; }
+  .cell.big .ico { width: 40px; height: 40px; border-radius: 11px; }
+  .cell.big h4 { font-size: 20px; }
+  .chip { display: inline-block; margin-top: 8px; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 11px; font-weight: 700; }
+  .cell.hero h4 { font-size: 22px; }
+  .link { background: none; border: 0; padding: 0; color: var(--accent); cursor: pointer; font-size: 13px; text-decoration: underline; }
+  @media (max-width: 760px) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-block: 20px 72px; }
+    .side { position: static; max-height: none; }
+    .version { margin-bottom: 8px; }
+    .nav { flex-direction: row; overflow-x: auto; gap: 4px; padding-bottom: 4px; }
+    .nav p { display: none; }
+    .nav a { white-space: nowrap; }
+    main { gap: 56px; }
+    .intro h1 { font-size: 27px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .figure { font-size: 34px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<div class="shell">
+  <aside class="side">
+    <p class="brand">Fluxus</p>
+    <p class="version">v<!--FLUXUS_VERSION--> · documentación</p>
+    <nav class="nav" id="nav" aria-label="Recursos">
+      <p>Base</p>
+      <a href="#principio">Principio</a>
+      <a href="#springs">Springs y tokens</a>
+      <a href="#entradas">Carga por niveles</a>
+      <p>Valores</p>
+      <a href="#swap">Swap</a>
+      <a href="#counter">Counter</a>
+      <p>Controles</p>
+      <a href="#press">Press</a>
+      <a href="#switch">Switch</a>
+      <a href="#indicator">Indicator</a>
+      <a href="#menu">Menu</a>
+      <a href="#dialog">Dialog</a>
+      <a href="#tooltip">Tooltip</a>
+      <p>Contenedores</p>
+      <a href="#morph">Morph</a>
+      <a href="#stagger">Stagger</a>
+      <p>Layout</p>
+      <a href="#cells">Cells</a>
+      <a href="#part">Part</a>
+      <a href="#skeleton">Skeleton</a>
+      <a href="#screens">Pantallas</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="intro doc" id="principio">
+      <h1>Nada aparece, nada desaparece, nada salta.</h1>
+      <p>Fluxus es una librería de motion para interfaces. Todo lo que cambia <strong>se transforma</strong>: un valor releva al anterior, un panel nace de su botón, una tarjeta se divide en dos. El movimiento lo llevan springs, así que cualquier cosa se puede interrumpir a mitad de camino y sigue desde donde iba.</p>
+      <p>El core es TypeScript sin dependencias y trabaja sobre el DOM; <code>@fluxus/react</code> son hooks y componentes finos encima. Todo respeta <code>prefers-reduced-motion</code>.</p>
+      <div class="code" data-code="install"></div>
+      <p class="note">Cada demo de esta página usa la librería tal cual: es el mismo bundle que importas. Solo pagas lo que importas (min+gzip, medido con esbuild sobre el paquete compilado):</p>
+      <div class="tablewrap"><table>
+        <tr><th>Importas</th><th>Pesa</th><th></th></tr>
+        <tr><td>attachSkeleton · staggerIn · spring</td><td>0,6 – 0,8 kB</td><td>cada uno</td></tr>
+        <tr><td>attachPress · createMorph</td><td>1,8 kB</td><td>cada uno</td></tr>
+        <tr><td>attachIndicator · attachSwitch</td><td>2,2 kB</td><td>cada uno</td></tr>
+        <tr><td>attachDialog</td><td>2,9 kB</td><td>el botón se convierte en el diálogo</td></tr>
+        <tr><td>createSwap · createCounter</td><td>2,3 – 2,7 kB</td><td>cada uno</td></tr>
+        <tr><td>attachMenu</td><td>3,3 kB</td><td>con submenús y teclado</td></tr>
+        <tr><td>attachTooltip</td><td>4,8 kB</td><td>con el brote y la geometría del cuello (§14.27)</td></tr>
+        <tr><td>@fluxus/core/base entero</td><td>10,8 kB</td><td>todo menos las células</td></tr>
+        <tr><td>createCellLayout</td><td>14,5 kB</td><td>células, membrana, pantallas y elementos con nombre</td></tr>
+        <tr><td>todo</td><td>23,9 kB</td><td></td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="springs">
+      <header><p class="kind">Base</p><h2>Springs y tokens <code>spring() · tokens</code></h2>
+        <p class="lede">Un vocabulario corto de físicas con nombre. Un spring no tiene duración: tiene rigidez y amortiguación, y por eso cambiarle el destino en vuelo conserva la velocidad.</p></header>
+      <div class="stage">
+        <div class="tracks" id="tracks"></div>
+        <div class="row"><button class="btn primary" id="spring-go">Lanzar</button><p class="note">Púlsalo otra vez a mitad de camino: cada punto frena y vuelve.</p></div>
+      </div>
+      <div class="tablewrap"><table>
+        <tr><th>Preset</th><th>Rigidez · amortiguación</th><th>Para qué</th></tr>
+        <tr><td>smooth</td><td>170 · 26</td><td>Cambios de layout y de tamaño. Sin rebote.</td></tr>
+        <tr><td>snappy</td><td>300 · 24</td><td>Respuesta al toque: press, interruptores, el borde que guía.</td></tr>
+        <tr><td>bouncy</td><td>210 · 14</td><td>Énfasis. Rebote visible.</td></tr>
+        <tr><td>liquid</td><td>170 · 17</td><td>Membranas: un rebasamiento suave y se asienta.</td></tr>
+      </table></div>
+      <div class="code" data-code="springs"></div>
+    </section>
+
+    <section class="doc" id="entradas">
+      <header><p class="kind">Base</p><h2>Carga por niveles <code>/base · /cells · /lazy · /markup</code></h2>
+        <p class="lede">El motor de las células es más de la mitad de la librería. Las entradas por subruta permiten que la página pinte y responda sin él, y que llegue después.</p></header>
+      <div class="tablewrap"><table>
+        <tr><th>Entrada</th><th>Qué trae</th><th>Para qué</th></tr>
+        <tr><td>@fluxus/core</td><td>Todo.</td><td>Lo de siempre: un solo import.</td></tr>
+        <tr><td>@fluxus/core/base</td><td>Springs, tokens, entradas, press, valores, controles y esqueletos.</td><td>Lo que hace falta desde el primer pintado.</td></tr>
+        <tr><td>@fluxus/core/cells</td><td><code>createCellLayout</code>.</td><td>Para traerlo con <code>import()</code> cuando haga falta.</td></tr>
+        <tr><td>@fluxus/react</td><td>Todo, con el motor en el mismo bundle.</td><td>Lo de siempre.</td></tr>
+        <tr><td>@fluxus/react/base</td><td>Hooks y componentes, sin células.</td><td>Pareja de <code>/lazy</code>.</td></tr>
+        <tr><td>@fluxus/react/lazy</td><td><code>Cells</code>, <code>Cell</code>, <code>Part</code>, <code>Skeleton</code>, <code>FluxusLayout</code>, <code>useCellLayout</code> y <code>preloadCells</code>.</td><td>Los mismos componentes; el motor se descarga al montar el primer <code>&lt;Cells&gt;</code>.</td></tr>
+        <tr><td>@fluxus/react/markup</td><td><code>Cell</code>, <code>Part</code> y <code>Bone</code>, sin directiva de cliente.</td><td>Para server components: no añaden JavaScript al cliente.</td></tr>
+      </table></div>
+      <h3>Qué se gana</h3>
+      <div class="tablewrap"><table>
+        <tr><th>Página con células</th><th>Primera carga</th><th>Después</th></tr>
+        <tr><td>@fluxus/react</td><td>16,2 kB</td><td>—</td></tr>
+        <tr><td>@fluxus/react/lazy + /markup</td><td>3,1 kB</td><td>13,7 kB</td></tr>
+      </table></div>
+      <p class="note">Medido con esbuild (min+gzip, sin React). En el ejemplo de Next.js el JavaScript propio de una ruta con escenario baja de 31,9 a 21,0 kB solo por importar <code>Cell</code> y <code>Part</code> desde <code>/markup</code> en los server components: importados desde <code>@fluxus/react</code>, Next envía al cliente todos los hooks y controles.</p>
+      <h3>Lo que hay que saber</h3>
+      <p>Con <code>/lazy</code>, un cambio declarativo que llegue antes que el motor se aplica sin animación; <code>layoutTo</code> de <code>useCellLayout</code> espera al motor y siempre anima. <code>preloadCells()</code> lo trae antes: al pasar el ratón por un enlace, o en reposo.</p>
+      <div class="code" data-code="entradas"></div>
+    </section>
+
+    <section class="doc" id="swap">
+      <header><p class="kind">Valores</p><h2>Swap <code>createSwap · &lt;Swap&gt;</code></h2>
+        <p class="lede">Un valor releva al anterior: el viejo sale por un lado, el nuevo entra por el otro y el elemento toma el tamaño del nuevo con un spring.</p></header>
+      <div class="stage">
+        <div class="row"><span class="status" id="swap-status">Borrador</span>
+          <button class="btn" id="swap-prev">← Anterior</button><button class="btn" id="swap-next">Siguiente →</button></div>
+        <div class="row"><button class="iconbtn" id="swap-play" aria-label="Reproducir"><span id="swap-icon">▶</span></button>
+          <button class="btn" id="swap-copy"><span id="swap-copy-label">Copiar enlace</span></button>
+          <p class="note">El icono usa <code>effect: 'scale'</code>; el botón cambia de ancho con su texto.</p></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Un estado, una etiqueta o un icono que cambia en su sitio. La dirección dice algo: hacia arriba al avanzar, hacia abajo al retroceder. Para números usa Counter.</p>
+      <div class="code" data-code="swap"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>direction</td><td>'up'</td><td>Por dónde sale el valor viejo: up, down, left, right. También por llamada: <code>to(valor, 'down')</code>.</td></tr>
+        <tr><td>effect</td><td>'slide'</td><td><code>'scale'</code> encoge y crece en el sitio, para iconos.</td></tr>
+        <tr><td>distance</td><td>60 % del alto</td><td>Recorrido de cada valor, en px.</td></tr>
+        <tr><td>blur</td><td>4</td><td>Desenfoque en el extremo del recorrido, en px. 0 lo quita.</td></tr>
+        <tr><td>duration</td><td>250</td><td>Llegada, en ms; la salida dura 0,7 de eso.</td></tr>
+        <tr><td>spring</td><td>'smooth'</td><td>Física del cambio de tamaño.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="counter">
+      <header><p class="kind">Valores</p><h2>Counter <code>createCounter · &lt;Counter&gt;</code></h2>
+        <p class="lede">Un número cuyas cifras ruedan hasta el valor nuevo. Cada cifra es una rueda con su spring: sube si el número crece, baja si mengua, y solo lo que le hace falta.</p></header>
+      <div class="stage">
+        <div class="figure"><span id="counter-views"></span><small>reproducciones</small></div>
+        <div class="row"><button class="btn" data-add="1">+1</button><button class="btn" data-add="37">+37</button><button class="btn" data-add="-250">−250</button><button class="btn" data-mul="10">×10</button><button class="btn" data-mul="0.1">÷10</button></div>
+        <div class="row"><span class="price" id="counter-price"></span><button class="btn" id="counter-price-go">Otro precio</button>
+          <p class="note">Las unidades son siempre unidades: al ganar una cifra el número crece hacia la izquierda.</p></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Contadores, precios, porcentajes, marcadores: cualquier cifra que el usuario ve cambiar. El texto accesible es el número ya formateado, no las ruedas.</p>
+      <div class="code" data-code="counter"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>value</td><td>el texto del elemento</td><td>Número inicial.</td></tr>
+        <tr><td>format</td><td>Intl.NumberFormat</td><td>Un <code>Intl.NumberFormat</code> o una función <code>(n) =&gt; string</code>.</td></tr>
+        <tr><td>direction</td><td>'auto'</td><td><code>'up'</code> o <code>'down'</code> fijan el sentido de giro.</td></tr>
+        <tr><td>spring</td><td>'smooth'</td><td>Física de cada cifra.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="press">
+      <header><p class="kind">Controles</p><h2>Press <code>attachPress · &lt;Press&gt;</code></h2>
+        <p class="lede">Respuesta física al toque: el elemento cede a 0,97 con un spring y vuelve con su rebote; un halo sale del punto exacto donde se pulsó.</p></header>
+      <div class="stage"><div class="row">
+        <div class="tile" id="press-a" tabindex="0" role="button">Por defecto</div>
+        <div class="tile" id="press-b" tabindex="0" role="button">bouncy</div>
+        <div class="tile" id="press-c" tabindex="0" role="button">Sin halo</div>
+      </div></div>
+      <h3>Cuándo usarlo</h3>
+      <p>En todo lo que se pulsa. Usa <code>transform</code> en el elemento, así que no lo combines con un <code>transform</code> propio en el mismo nodo.</p>
+      <div class="code" data-code="press"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>scale</td><td>0.97</td><td>Escala mientras está pulsado.</td></tr>
+        <tr><td>spring</td><td>'snappy'</td><td>Física de pulsar y soltar.</td></tr>
+        <tr><td>ripple</td><td>true</td><td>El halo. <code>rippleColor</code>, <code>rippleOpacity</code> y <code>rippleDuration</code> lo ajustan.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="switch">
+      <header><p class="kind">Controles</p><h2>Switch <code>attachSwitch · &lt;Switch&gt;</code></h2>
+        <p class="lede">Un interruptor con peso: el pulgar cruza con un spring y se estira mientras viaja; al mantenerlo pulsado se ensancha contra su lado, y se puede arrastrar y lanzar.</p></header>
+      <div class="stage"><div>
+        <div class="setting"><span>Publicar al aprobar<small>El episodio sale en cuanto pasa la revisión</small></span><button class="switch" id="sw-1" role="switch" aria-checked="true" aria-label="Publicar al aprobar"><span data-fx-thumb></span></button></div>
+        <div class="setting"><span>Subtítulos<small>Mantén pulsado para ver cómo cede, o arrástralo y suéltalo a medio camino</small></span><button class="switch" id="sw-2" role="switch" aria-checked="false" aria-label="Subtítulos"><span data-fx-thumb></span></button></div>
+        <div class="setting"><span>Música de fondo<small>Desactivado: no responde</small></span><button class="switch" id="sw-3" role="switch" aria-checked="false" aria-label="Música de fondo" disabled><span data-fx-thumb></span></button></div>
+      </div></div>
+      <h3>Cuándo usarlo</h3>
+      <p>Un ajuste que se aplica al instante. El estado es <code>aria-checked</code> en el propio botón: cámbialo desde donde quieras y el pulgar lo sigue. Los colores salen de <code>--fx-on</code>, que va de 0 a 1 con el pulgar.</p>
+      <div class="code" data-code="switch"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>thumb</td><td>[data-fx-thumb]</td><td>El pulgar: elemento o selector dentro del botón.</td></tr>
+        <tr><td>onToggle</td><td>—</td><td>Con ella el interruptor es controlado: recibe el estado que pide el clic y tú cambias <code>aria-checked</code>.</td></tr>
+        <tr><td>stretch</td><td>0.35</td><td>Cuánto se alarga a máxima velocidad, como fracción de su ancho.</td></tr>
+        <tr><td>press</td><td>0.2</td><td>Cuánto se ensancha mientras se mantiene pulsado.</td></tr>
+        <tr><td>spring</td><td>'snappy'</td><td>Física del recorrido.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="indicator">
+      <header><p class="kind">Controles</p><h2>Indicator <code>attachIndicator · useIndicator</code></h2>
+        <p class="lede">La marca del elemento activo se desliza al siguiente. Su borde delantero sale primero y el trasero lo sigue: se estira en el camino y se recoge al llegar.</p></header>
+      <div class="stage">
+        <div class="tabs" id="tabs-pill" role="tablist" aria-label="Fases">
+          <button role="tab" aria-selected="true">Guion</button><button role="tab" aria-selected="false">Voz</button><button role="tab" aria-selected="false">Render</button><button role="tab" aria-selected="false">Publicación</button>
+        </div>
+        <div class="tabs line" id="tabs-line" role="tablist" aria-label="Vistas">
+          <button role="tab" aria-selected="true">Resumen</button><button role="tab" aria-selected="false">Comentarios</button><button role="tab" aria-selected="false">Historial</button>
+        </div>
+        <p class="note">La barra lateral de esta página usa el mismo recurso para marcar la sección que estás leyendo.</p>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Pestañas, selectores segmentados, menús de navegación. No hay que llamarlo: lee del DOM cuál es el activo (<code>aria-selected</code>, <code>aria-current</code> o <code>data-active</code>). Dale estilo a <code>[data-fx-indicator]</code> y pon los elementos por encima con <code>position: relative; z-index: 1</code>.</p>
+      <div class="code" data-code="indicator"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>axis</td><td>'both'</td><td><code>'x'</code> deja el alto y la posición vertical a tu CSS (un subrayado); <code>'y'</code>, el ancho.</td></tr>
+        <tr><td>active</td><td>aria-selected…</td><td>Selector del elemento activo.</td></tr>
+        <tr><td>spring</td><td>'snappy'</td><td>Física del borde que guía.</td></tr>
+        <tr><td>trail</td><td>220 · 26</td><td>Física del borde que sigue: algo más blanda que la del que guía.</td></tr>
+        <tr><td>indicator</td><td>se crea</td><td>Un elemento tuyo que hará de marca.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="menu">
+      <header><p class="kind">Controles</p><h2>Menu <code>attachMenu · useMenu</code></h2>
+        <p class="lede">Un panel que nace de su disparador. Lo que se ve empieza siendo la caja del botón y se abre hasta el panel entero; al cerrar vuelve a él.</p></header>
+      <div class="stage"><div class="row">
+        <div class="menu-anchor"><button class="btn" id="menu-a-trigger">Opciones del episodio</button>
+          <div class="menu" id="menu-a" role="menu" hidden>
+            <button role="menuitem">Duplicar</button><button role="menuitem" id="menu-a-sub-trigger">Mover a otra serie</button><button role="menuitem">Programar publicación</button><hr><button role="menuitem">Archivar</button>
+          </div>
+          <div class="menu" id="menu-a-sub" role="menu" hidden>
+            <button role="menuitem">Ciencia en un minuto</button><button role="menuitem">Historias del mar</button><button role="menuitem">Sin serie</button>
+          </div></div>
+        <div class="menu-anchor"><button class="iconbtn" id="menu-b-trigger" aria-label="Más">⋯</button>
+          <div class="menu" id="menu-b" role="menu" hidden>
+            <button role="menuitem">Copiar enlace</button><button role="menuitem">Abrir en otra pestaña</button><button role="menuitem">Descargar vídeo</button>
+          </div></div>
+        <p class="note">Ábrelo y ciérralo deprisa: da la vuelta desde donde iba. «Mover a otra serie» abre otro menú a su lado. Flechas, Inicio, Fin, Escape y escribir la inicial funcionan.</p>
+      </div></div>
+      <h3>Cuándo usarlo</h3>
+      <p>Menús de acciones, selectores, cualquier panel pequeño que pertenece a un botón. El contenido está colocado desde el primer fotograma como va a quedar y entra elemento a elemento; nada se escala. Puede ir dentro de una barra, una tarjeta o un panel con scroll: abierto, nada lo corta.</p>
+      <div class="code" data-code="menu"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>placement</td><td>'bottom-start'</td><td>bottom o top, start o end; <code>'right-start'</code> y <code>'left-start'</code> para un lado. Se da la vuelta si no cabe en la ventana.</td></tr>
+        <tr><td>parent</td><td>—</td><td>El menú del que cuelga: su disparador es uno de los elementos de ese menú. Se abre al lado, también al pasar el ratón, y se cierra con él.</td></tr>
+        <tr><td>gap</td><td>6</td><td>Separación entre botón y panel, en px.</td></tr>
+        <tr><td>position</td><td>true</td><td><code>false</code> si el panel ya lo coloca tu CSS.</td></tr>
+        <tr><td>topLayer</td><td>true</td><td>El panel se abre en la capa superior del navegador: ningún contenedor con <code>overflow</code> lo recorta ni lo tapa, y sigue junto a su botón si la página se desplaza. No cambia de sitio en el DOM. Con <code>false</code> es <code>position: absolute</code>, como hasta la v0.15.</td></tr>
+        <tr><td>items</td><td>hijos del panel</td><td>Selector de lo que entra en cascada; <code>staggerItems</code> (25 ms) es el paso.</td></tr>
+        <tr><td>closeOnSelect</td><td>true</td><td>Cierra al elegir un <code>menuitem</code>.</td></tr>
+        <tr><td>onOpenChange</td><td>—</td><td>Recibe <code>true</code> al abrir y <code>false</code> al cerrar.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="dialog">
+      <header><p class="kind">Controles</p><h2>Dialog <code>attachDialog · useDialog</code></h2>
+        <p class="lede">El botón que lo abre se convierte en el modal y el modal vuelve a ser el botón. Es un <code>&lt;dialog&gt;</code> nativo: el foco atrapado, Escape y la página inerte detrás son del navegador.</p></header>
+      <div class="stage"><div class="row">
+        <button class="btn" id="dialog-a-trigger">Archivar episodio…</button>
+        <p class="note">La superficie del botón crece hasta ser el diálogo, esté donde esté, y el fondo se oscurece con él.</p>
+      </div></div>
+      <dialog class="dialog" id="dialog-a" aria-labelledby="dialog-a-title">
+        <h3 id="dialog-a-title">¿Archivar «Qué es un agujero negro»?</h3>
+        <p>Sale del tablero y deja de publicarse. Puedes recuperarlo desde el archivo.</p>
+        <div class="row"><button class="btn" data-fx-close>Cancelar</button><button class="btn primary" data-fx-close>Archivar</button></div>
+      </dialog>
+      <h3>Cuándo usarlo</h3>
+      <p>Una confirmación o un formulario corto que interrumpe. El fondo sale de <code>--fx-open</code>, que va de 0 a 1 con el diálogo; cualquier elemento con <code>data-fx-close</code> lo cierra.</p>
+      <div class="code" data-code="dialog"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>closeOnBackdrop</td><td>true</td><td>Cierra con un clic fuera de la caja.</td></tr>
+        <tr><td>onOpenChange</td><td>—</td><td>Recibe <code>true</code> al abrir y <code>false</code> al cerrar.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="tooltip">
+      <header><p class="kind">Controles</p><h2>Tooltip <code>attachTooltip · useTooltip</code></h2>
+        <p class="lede">Una descripción corta que nace de lo que explica y vuelve a ello. Se abre con el puntero encima, tras una espera, o con el foco del teclado, en el acto.</p></header>
+      <div class="stage"><div class="row">
+        <button class="btn" id="tip-a-trigger" aria-label="Duplicar">⧉</button><div class="tip" id="tip-a">Duplica el episodio con su guion y sus imágenes</div>
+        <button class="btn" id="tip-b-trigger" aria-label="Archivar">▤</button><div class="tip" id="tip-b">Sale del tablero; se recupera desde el archivo</div>
+        <button class="btn" id="tip-c-trigger">Debajo</button><div class="tip" id="tip-c">Este se abre debajo</div>
+        <p class="note">Pasa de un botón a otro: el segundo ya no espera. Escape lo cierra sin mover nada.</p>
+      </div><div class="row" role="group" aria-label="Efecto">
+        <button class="btn" id="tip-effect-bud" aria-pressed="true">Brote</button><button class="btn" id="tip-effect-reveal" aria-pressed="false">Revelado</button>
+        <p class="note">Por defecto brota del borde del botón y se queda unido a él por un cuello (SPEC §14.27). Con <code>revealEffect</code> se abre desde la caja del botón.</p>
+      </div></div>
+      <h3>Cuándo usarlo</h3>
+      <p>Para explicar un botón de solo icono o un dato abreviado. No lleva botones ni enlaces: para eso está el menú. Describe a su disparador (<code>aria-describedby</code>); si solo repite su nombre, <code>describes: false</code> lo oculta al lector de pantalla. En una pantalla táctil no se abre.</p>
+      <div class="code" data-code="tooltip"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>placement</td><td>'top'</td><td><code>top</code>, <code>bottom</code>, <code>left</code> o <code>right</code>; se da la vuelta si no cabe.</td></tr>
+        <tr><td>delay</td><td>400</td><td>Espera con el puntero encima, en ms. Ninguna si otro tooltip se cerró hace menos.</td></tr>
+        <tr><td>effect</td><td>budEffect</td><td>Sale del borde del disparador y se queda unido a él por un cuello líquido. <code>revealEffect</code>: se abre desde la caja del disparador.</td></tr>
+        <tr><td>gap</td><td>10</td><td>Distancia al disparador, en px, para que se vea el cuello; 6 con <code>revealEffect</code>.</td></tr>
+        <tr><td>describes</td><td>true</td><td>Si es la descripción del disparador o solo repite su nombre.</td></tr>
+        <tr><td>onOpenChange</td><td>—</td><td>Recibe <code>true</code> al abrir y <code>false</code> al cerrar.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="morph">
+      <header><p class="kind">Contenedores</p><h2>Morph <code>createMorph · useMorph</code></h2>
+        <p class="lede">El contenedor cambia de tamaño con un spring mientras su contenido viejo sale y el nuevo entra en cascada.</p></header>
+      <div class="stage">
+        <div class="morph" id="morph-box"><h4>Guion</h4><p>Gancho, desarrollo y cierre.</p></div>
+        <div class="row"><button class="btn primary" id="morph-go">Cambiar contenido</button></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Una tarjeta o un panel cuyo contenido se sustituye entero: un formulario que pasa a resultados, un resumen que se despliega. Si lo que cambia es la distribución de varios bloques, usa Cells.</p>
+      <div class="code" data-code="morph"></div>
+    </section>
+
+    <section class="doc" id="stagger">
+      <header><p class="kind">Contenedores</p><h2>Stagger <code>staggerIn · staggerOut · &lt;Stagger&gt;</code></h2>
+        <p class="lede">Una lista entra en cascada, cada elemento un poco después del anterior, y sale igual en orden inverso.</p></header>
+      <div class="stage">
+        <div class="list" id="stagger-list"><div>Por qué el cielo es azul</div><div>Cómo flota un barco de acero</div><div>Qué es un agujero negro</div><div>Por qué bostezamos</div></div>
+        <div class="row"><button class="btn primary" id="stagger-go">Salir y volver a entrar</button></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>La primera aparición de una lista o de una rejilla. 50–100 ms entre elementos; más despacio se hace largo.</p>
+      <div class="code" data-code="stagger"></div>
+    </section>
+
+    <section class="doc" id="cells">
+      <header><p class="kind">Layout</p><h2>Cells <code>createCellLayout · &lt;Cells&gt; &lt;Cell&gt;</code></h2>
+        <p class="lede">El layout es un dato. Al cambiarlo, cada bloque viaja a su sitio; uno nuevo nace de otro como una célula que se divide, y dos se funden en uno.</p></header>
+      <div class="stage">
+        <div class="grid" id="cells-grid"></div>
+        <div class="row"><button class="btn" id="cells-divide">Dividir la primera</button><button class="btn" id="cells-fuse">Fundir las dos primeras</button><button class="btn" id="cells-add">Añadir</button><button class="btn" id="cells-shuffle">Reordenar</button><button class="btn" id="cells-reset">Reiniciar</button></div>
+        <div class="row"><div class="tabs" id="cells-scheme" role="tablist" aria-label="Esquema"><button role="tab" aria-selected="true" data-scheme="expressive">Expresivo</button><button role="tab" aria-selected="false" data-scheme="standard">Estándar</button></div>
+          <p class="note">El mismo layout con más o menos espectáculo: cuello lento y gotas, o una división rápida y sobria.</p></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Paneles, tableros y rejillas cuya distribución cambia. <code>id</code> da identidad a cada bloque y <code>from</code> procedencia: con <code>from="a"</code> nace de <code>a</code>; con <code>from={['a','b']}</code> es la fusión de ambas. Las tarjetas necesitan un fondo de color liso para que la membrana las dibuje.</p>
+      <div class="code" data-code="cells"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>scheme</td><td>'expressive'</td><td><code>'standard'</code>: la misma división, más rápida y sin gotas ni rebote, para interfaces donde ocurre a menudo.</td></tr>
+        <tr><td>onSnap</td><td>—</td><td>Se llama en el instante en que se rompe un cuello: un sitio para un sonido o una vibración.</td></tr>
+        <tr><td>liquid</td><td>true</td><td>Membrana líquida en divisiones y fusiones.</td></tr>
+        <tr><td>budding</td><td>true</td><td>Un bloque nuevo sin <code>from</code> brota de su vecino.</td></tr>
+        <tr><td>stagger</td><td>0</td><td>Ms entre bloques que entran o salen solos.</td></tr>
+        <tr><td>pinContent</td><td>true</td><td>El texto se coloca como va a quedar y no cambia de líneas en vuelo.</td></tr>
+        <tr><td>spring</td><td>'smooth'</td><td>Física del cambio de layout.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="part">
+      <header><p class="kind">Layout</p><h2>Part <code>data-fx-part · &lt;Part&gt;</code></h2>
+        <p class="lede">Dentro de un bloque, lo que lleva nombre es el mismo elemento antes y después: viaja y crece desde donde estaba, y si pasa a otro bloque vuela hasta él.</p></header>
+      <div class="stage">
+        <div class="grid" id="part-grid"></div>
+        <div class="row"><button class="btn" id="part-big">Destacar la primera</button><button class="btn" id="part-pick">Mover la selección</button></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Ponle nombre a lo que el ojo sigue: el título, el icono, el estado. El nombre es único dentro de su bloque y puede repetirse entre bloques. Entre bloques se sabe de quién es por procedencia (<code>from</code>) o porque el nombre es único.</p>
+      <div class="code" data-code="part"></div>
+    </section>
+
+    <section class="doc" id="skeleton">
+      <header><p class="kind">Layout</p><h2>Skeleton <code>attachSkeleton · &lt;Skeleton&gt; &lt;Bone&gt;</code></h2>
+        <p class="lede">El esqueleto de una pantalla es un layout más: los mismos bloques, con huesos donde irán los valores. Llega como una transición y el contenido sale de él.</p></header>
+      <div class="stage">
+        <div class="grid" id="skel-grid"></div>
+        <div class="row"><button class="btn primary" id="skel-go">Cargar otro episodio</button><p class="note">Los huesos laten como una sola ola que cruza la pantalla desde la esquina.</p></div>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>Cuando la respuesta tarda. Pinta enseguida los bloques que va a haber, con los mismos <code>id</code>, y cuando lleguen los datos cámbialos por los de verdad: cada bloque se transforma, los huesos se disuelven y el contenido condensa. Un hueso mide lo que una línea del texto que lo rodea, así que el esqueleto ocupa lo que ocupará el contenido.</p>
+      <p>En React, <code>&lt;Skeleton&gt;</code> envuelve la pantalla de carga dentro de un <code>&lt;Cells&gt;</code>: hace latir los huesos y entrega el layout cuando React la sustituye, también cuando lo hace un <code>Suspense</code> o un <code>loading.tsx</code> de Next.js sin que <code>&lt;Cells&gt;</code> renderice. Dentro de un bloque que sigue en pantalla, un valor suelto que llega se releva con <code>&lt;Swap&gt;</code>.</p>
+      <div class="code" data-code="skeleton"></div>
+      <div class="tablewrap"><table>
+        <tr><th>Opción</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>period</td><td>1400</td><td>Ms de un latido.</td></tr>
+        <tr><td>sweep</td><td>0.6</td><td>Ms de retraso por px de distancia a la esquina: la velocidad de la ola.</td></tr>
+        <tr><td>crest</td><td>1.9</td><td>Cuánto se aclara un hueso en la cresta, como factor de su opacidad.</td></tr>
+      </table></div>
+      <div class="tablewrap"><table>
+        <tr><th>&lt;Bone&gt;</th><th>Por defecto</th><th>Qué hace</th></tr>
+        <tr><td>width</td><td>'100%'</td><td>Ancho: px o cualquier longitud CSS.</td></tr>
+        <tr><td>lines</td><td>1</td><td>Líneas de texto que representa; la última es más corta.</td></tr>
+        <tr><td>inline</td><td>false</td><td>Dentro de una línea de texto en vez de ocupar una. Dale un ancho en <code>em</code> o <code>px</code>.</td></tr>
+      </table></div>
+    </section>
+
+    <section class="doc" id="screens">
+      <header><p class="kind">Layout</p><h2>Pantallas <code>&lt;Cells&gt; en un layout</code></h2>
+        <p class="lede">Navegar es cambiar de layout sobre un escenario que no se desmonta. La pantalla siguiente se carga primero y después un solo movimiento lleva de una a otra.</p></header>
+      <div class="stage">
+        <div class="grid" id="screen-grid"></div>
+        <p class="note">Simulado aquí con el core. La versión real, sobre el router de Next.js, está en <code>examples/next-screens</code>.</p>
+      </div>
+      <h3>Cuándo usarlo</h3>
+      <p>En un panel con varias pantallas que comparten bloques. El bloque con el mismo <code>id</code> en las dos hace morph; el que declara <code>from</code> nace de la tarjeta pulsada; el resto sale y entra en cascada. Sin <code>loading.tsx</code> por encima del escenario: sustituiría la pantalla en el acto.</p>
+      <div class="code" data-code="screens"></div>
+    </section>
+  </main>
+</div>
+
+<!--FLUXUS_BUNDLE-->
+<script>
+(() => {
+  const F = Fluxus;
+  const $ = (id) => document.getElementById(id);
+  const errors = (window.__docsErrors = []);
+  const safe = (name, run) => { try { run(); } catch (e) { errors.push(name + ': ' + e.message); console.error(name, e); } };
+
+  /* ---------- code samples ---------- */
+  const CODE = {
+    install: { 'Core': `import { createSwap, createCounter, attachSwitch, attachIndicator, attachMenu, attachDialog, attachTooltip,
+         attachPress, createMorph, staggerIn, createCellLayout } from '@fluxus/core';`,
+      'React': `import { Swap, Counter, Switch, Press, Stagger, Cells, Cell, Part,
+         useIndicator, useMenu, useDialog, useMorph } from '@fluxus/react';` },
+    springs: { 'Core': `import { spring, tokens } from '@fluxus/core';
+
+const s = spring({
+  from: 0, to: 1, ...tokens.spring.snappy,
+  onUpdate: (v) => { dot.style.translate = v * 300 + 'px 0'; },
+});
+s.retarget(0);   // en vuelo: frena y vuelve, sin salto` },
+    swap: { 'Core': `const status = createSwap(el, { direction: 'up' });
+status.to('En curso');            // texto
+status.to('Borrador', 'down');    // hacia atrás
+
+const icon = createSwap(iconEl, { effect: 'scale' });
+icon.to(playing ? '❚❚' : '▶');`,
+      'React': `<Swap direction="up" className="status">{status}</Swap>
+
+<Swap effect="scale">{playing ? <PauseIcon /> : <PlayIcon />}</Swap>` },
+    counter: { 'Core': `const views = createCounter(el, { value: 1284 });
+views.set(1321);
+
+const price = createCounter(priceEl, {
+  value: 9.99,
+  format: new Intl.NumberFormat('es', { style: 'currency', currency: 'EUR' }),
+});`,
+      'React': `<Counter value={views} />
+
+<Counter value={price}
+  format={new Intl.NumberFormat('es', { style: 'currency', currency: 'EUR' })} />` },
+    press: { 'Core': `const press = attachPress(button, { spring: 'snappy' });
+press.destroy();`,
+      'React': `<Press className="cta" onClick={publish}>Publicar</Press>
+<Press as="a" href="/episodios" spring="bouncy">Ver episodios</Press>` },
+    switch: { 'Core': `<button class="switch" role="switch" aria-checked="false">
+  <span data-fx-thumb></span>
+</button>
+
+attachSwitch(button);                       // un clic cambia aria-checked
+attachSwitch(button, { onToggle: save });   // controlado: lo cambias tú`,
+      'React': `<Switch checked={on} onChange={setOn} className="switch" aria-label="Subtítulos" />`,
+      'CSS': `.switch {
+  width: 46px; height: 28px; padding: 3px; border: 0; border-radius: 999px;
+  background: color-mix(in oklab, var(--off), var(--on) calc(var(--fx-on, 0) * 100%));
+}
+.switch [data-fx-thumb] {
+  display: block; width: 22px; height: 22px; border-radius: 999px; background: #fff;
+}` },
+    indicator: { 'Core': `<div class="tabs" role="tablist">
+  <button role="tab" aria-selected="true">Guion</button>
+  <button role="tab" aria-selected="false">Voz</button>
+</div>
+
+attachIndicator(tabs);                    // píldora detrás del activo
+attachIndicator(tabs, { axis: 'x' });     // subrayado: el alto lo pone tu CSS`,
+      'React': `const ref = useIndicator<HTMLDivElement>();
+
+<div ref={ref} className="tabs" role="tablist">
+  {tabs.map((t) => (
+    <button key={t} role="tab" aria-selected={t === tab} onClick={() => setTab(t)}>{t}</button>
+  ))}
+</div>`,
+      'CSS': `.tabs { position: relative; }
+.tabs button { position: relative; z-index: 1; }
+.tabs [data-fx-indicator] { z-index: 0; border-radius: 9px; background: var(--surface); }
+/* subrayado */
+.tabs.line [data-fx-indicator] { bottom: 0; height: 2px; }` },
+    menu: { 'Core': `<div style="position: relative">
+  <button id="trigger">Opciones</button>
+  <div id="panel" role="menu" hidden>
+    <button role="menuitem">Duplicar</button>
+    <button role="menuitem">Archivar</button>
+  </div>
+</div>
+
+const menu = attachMenu(trigger, panel, { placement: 'bottom-start' });
+menu.close();
+
+// un submenú: su disparador es un elemento del menú padre
+attachMenu(moveItem, seriesPanel, { parent: menu });`,
+      'React': `const { triggerRef, panelRef } = useMenu({ placement: 'bottom-end' });
+
+<div style={{ position: 'relative' }}>
+  <button ref={triggerRef}>Opciones</button>
+  <div ref={panelRef} role="menu" hidden>
+    <button role="menuitem" onClick={duplicate}>Duplicar</button>
+  </div>
+</div>` },
+    dialog: { 'Core': `<button id="trigger">Archivar…</button>
+<dialog id="dialog">
+  <h3>¿Archivar el episodio?</h3>
+  <button data-fx-close>Cancelar</button>
+</dialog>
+
+const dialog = attachDialog(trigger, dialogEl);
+dialog.close();`,
+      'React': `const { triggerRef, dialogRef, close } = useDialog();
+
+<button ref={triggerRef}>Archivar…</button>
+<dialog ref={dialogRef}>
+  <h3>¿Archivar el episodio?</h3>
+  <button onClick={close}>Cancelar</button>
+</dialog>`,
+      'CSS': `dialog::backdrop {
+  background: rgb(0 0 0 / calc(var(--fx-open, 1) * 0.55));
+}` },
+    tooltip: { 'Core': `<button id="trigger" aria-label="Duplicar">⧉</button>
+<div id="tip">Duplica el episodio con su guion</div>
+
+const tooltip = attachTooltip(trigger, tip, { placement: 'top' });`,
+      'React': `const { triggerRef, tipRef } = useTooltip();
+
+<button ref={triggerRef} aria-label="Duplicar">⧉</button>
+<div ref={tipRef} className="tip">Duplica el episodio con su guion</div>` },
+    entradas: { 'React': `// Server component: ni una línea de JavaScript en el cliente
+import { Cell, Part } from '@fluxus/react/markup';
+
+// Client component: el motor llega después del primer pintado
+import { Cells, preloadCells } from '@fluxus/react/lazy';
+import { usePress, Swap } from '@fluxus/react/base';
+
+<a href="/tablero" onMouseEnter={preloadCells}>Tablero</a>`,
+      'Core': `import { attachPress, staggerIn } from '@fluxus/core/base';
+
+// Cuando haga falta
+const { createCellLayout } = await import('@fluxus/core/cells');
+const layout = createCellLayout(grid);` },
+    skeleton: { 'Core': `<article data-fx-cell="ep">
+  <h4><span data-fx-bone style="width: 40%"><span></span>&#8203;</span></h4>
+</article>
+
+const layout = createCellLayout(grid);
+const wave = attachSkeleton(grid);          // los huesos laten
+
+// Llegan los datos: el contenido sale del esqueleto
+const settle = wave.freeze();               // cada hueso se queda como está…
+await layout.to(() => {
+  grid.replaceChildren(...content);
+  settle();                                 // …en la copia que se disuelve
+});
+wave.destroy();`,
+      'React': `<Cells className="grid">
+  {episode ? (
+    <Cell key="real" id="ep">
+      <Part id="title" as="h4">{episode.title}</Part>
+      <p>{episode.text}</p>
+    </Cell>
+  ) : (
+    <Skeleton key="bones">
+      <Cell id="ep" aria-busy="true">
+        <Part id="title" as="h4"><Bone width="40%" /></Part>
+        <p><Bone lines={2} /></p>
+      </Cell>
+    </Skeleton>
+  )}
+</Cells>
+
+// Fuera de un <Cells>
+const ref = useSkeleton<HTMLDivElement>();
+<div ref={ref}>{text ?? <Bone lines={3} />}</div>
+
+// Un valor suelto dentro de un bloque que sigue
+<Swap>{status ?? <Bone inline width="5em" />}</Swap>`,
+      'Next.js': `// app/episodios/[id]/loading.tsx — dentro del escenario
+'use client';
+import { useParams } from 'next/navigation';
+import { Skeleton } from '@fluxus/react';
+import { Bone, Cell, Part } from '@fluxus/react/markup';
+
+export default function Loading() {
+  const { id } = useParams<{ id: string }>();
+  return (
+    <Skeleton>
+      <Cell id={id} className="card" aria-busy="true">
+        <Part id="title" as="h3"><Bone width="30%" /></Part>
+        <p><Bone lines={2} /></p>
+      </Cell>
+    </Skeleton>
+  );
+}`,
+      'CSS': `/* Solo sin React: <Bone> ya lleva su estilo */
+[data-fx-bone] { display: block; position: relative; }
+[data-fx-bone] > span {
+  position: absolute; left: 0; top: 50%; width: 100%; height: 0.7em;
+  translate: 0 -50%; border-radius: 0.3em;
+  background: currentColor; opacity: 0.16;
+}` },
+    morph: { 'Core': `const morph = createMorph(card, { spring: 'smooth' });
+await morph.to(() => card.replaceChildren(results));`,
+      'React': `const { ref, morphTo } = useMorph<HTMLDivElement>();
+
+<div ref={ref}>{view === 'form' ? <Form /> : <Results />}</div>
+<button onClick={() => morphTo(() => setView('results'))}>Generar</button>` },
+    stagger: { 'Core': `staggerIn(list.children, { delayStep: 70 });
+await staggerOut(list.children);   // en orden inverso; después cambias el DOM`,
+      'React': `<Stagger as="section" whenVisible delayStep={80} className="grid">
+  <Card /> <Card /> <Card />
+</Stagger>` },
+    cells: { 'Core': `<div id="grid">
+  <article data-fx-cell="guion">…</article>
+  <article data-fx-cell="voz" data-fx-from="guion">…</article>
+</div>
+
+// «voz» nace de «guion»: data-fx-from
+
+const layout = createCellLayout(grid);
+await layout.to(() => render(nextLayout));   // foto, cambio, animación`,
+      'React': `<Cells className="grid">
+  {panels.map((p) => (
+    <Cell key={p.id} id={p.id} from={p.from} className="card">…</Cell>
+  ))}
+</Cells>` },
+    part: { 'Core': `<article data-fx-cell="ep-3">
+  <span data-fx-part="icon"></span>
+  <h4 data-fx-part="title">Qué es un agujero negro</h4>
+  <p>…</p>
+</article>`,
+      'React': `<Cell id={ep.id} className="card">
+  <Part id="icon" className="icon" />
+  <Part id="title" as="h4">{ep.title}</Part>
+  <p>{ep.text}</p>
+  {selected === ep.id && <Part id="pick" className="chip">Elegida</Part>}
+</Cell>` },
+    screens: { 'React': `// components/ScreenStage.tsx
+'use client';
+export function ScreenStage({ children }) {
+  usePathname();   // cambia en el mismo commit que la página
+  return <Cells className="stage" budding={false} stagger={35} appear>{children}</Cells>;
+}
+
+// app/(panel)/layout.tsx
+<ScreenStage>{children}</ScreenStage>
+
+// app/(panel)/episodios/[id]/page.tsx
+<>
+  <Cell id={ep.id}><Part id="title" as="h3">{ep.title}</Part></Cell>   {/* la tarjeta del tablero */}
+  <Cell id="guion" from={ep.id}>…</Cell>                               {/* nace de ella */}
+</>` },
+  };
+  for (const box of document.querySelectorAll('[data-code]')) {
+    const samples = CODE[box.dataset.code] ?? {};
+    const names = Object.keys(samples);
+    const pre = document.createElement('pre');
+    pre.tabIndex = 0;
+    if (names.length > 1) {
+      const tabs = document.createElement('div');
+      tabs.className = 'code-tabs';
+      tabs.setAttribute('role', 'tablist');
+      names.forEach((name, i) => {
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.textContent = name;
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-selected', String(i === 0));
+        tab.addEventListener('click', () => {
+          for (const other of tabs.querySelectorAll('[role="tab"]')) other.setAttribute('aria-selected', String(other === tab));
+          pre.textContent = samples[name];
+        });
+        tabs.append(tab);
+      });
+      box.append(tabs);
+      safe('code tabs', () => F.attachIndicator(tabs));
+    }
+    pre.textContent = samples[names[0]] ?? '';
+    box.append(pre);
+  }
+
+  /* ---------- nav: the indicator follows the section being read ---------- */
+  safe('nav', () => {
+    const nav = $('nav');
+    const links = [...nav.querySelectorAll('a')];
+    const narrow = matchMedia('(max-width: 760px)');
+    F.attachIndicator(nav, { active: '[aria-current="true"]' });
+    const mark = (id) => {
+      for (const link of links) link.setAttribute('aria-current', String(link.hash === '#' + id));
+      if (narrow.matches) links.find((l) => l.hash === '#' + id)?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    };
+    const sections = links.map((l) => document.getElementById(l.hash.slice(1))).filter(Boolean);
+    const spy = () => {
+      const line = innerHeight * 0.3;
+      let current = sections[0];
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+      if (current) mark(current.id);
+    };
+    addEventListener('scroll', spy, { passive: true });
+    spy();
+  });
+
+  /* ---------- springs ---------- */
+  safe('springs', () => {
+    const tracks = $('tracks');
+    const presets = ['smooth', 'snappy', 'bouncy', 'liquid'];
+    const dots = presets.map((name) => {
+      const row = document.createElement('div');
+      row.className = 'track';
+      row.innerHTML = `<span>${name}</span><div><i></i></div>`;
+      tracks.append(row);
+      return { name, dot: row.querySelector('i'), rail: row.querySelector('div'), s: null };
+    });
+    let side = 0;
+    $('spring-go').addEventListener('click', () => {
+      side = 1 - side;
+      for (const d of dots) {
+        const write = (v) => { d.dot.style.translate = (v * (d.rail.clientWidth - 26)).toFixed(1) + 'px 0'; };
+        if (d.s && !d.s.done) d.s.retarget(side);
+        else d.s = F.spring({ from: 1 - side, to: side, ...F.tokens.spring[d.name], restDelta: 0.001, restSpeed: 0.005, onUpdate: write, onRest: write });
+      }
+    });
+  });
+
+  /* ---------- swap ---------- */
+  safe('swap', () => {
+    const states = ['Borrador', 'En curso', 'Esperando revisión', 'Publicado'];
+    let at = 0;
+    const status = F.createSwap($('swap-status'));
+    $('swap-next').addEventListener('click', () => { at = (at + 1) % states.length; status.to(states[at], 'up'); });
+    $('swap-prev').addEventListener('click', () => { at = (at + states.length - 1) % states.length; status.to(states[at], 'down'); });
+    let playing = false;
+    const icon = F.createSwap($('swap-icon'), { effect: 'scale' });
+    $('swap-play').addEventListener('click', (e) => {
+      playing = !playing;
+      icon.to(playing ? '❚❚' : '▶');
+      e.currentTarget.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+    });
+    const copy = F.createSwap($('swap-copy-label'));
+    let timer = 0;
+    $('swap-copy').addEventListener('click', () => {
+      copy.to('Copiado ✓');
+      clearTimeout(timer);
+      timer = setTimeout(() => copy.to('Copiar enlace', 'down'), 1600);
+    });
+  });
+
+  /* ---------- counter ---------- */
+  safe('counter', () => {
+    const views = F.createCounter($('counter-views'), { value: 1284, format: new Intl.NumberFormat('es-ES', { useGrouping: 'always' }) });
+    for (const b of document.querySelectorAll('[data-add]')) b.addEventListener('click', () => views.set(Math.max(0, views.value + Number(b.dataset.add))));
+    for (const b of document.querySelectorAll('[data-mul]')) b.addEventListener('click', () => views.set(Math.min(999999999, Math.max(0, Math.round(views.value * Number(b.dataset.mul))))));
+    const prices = [9.99, 12.5, 104.9, 7, 1249.95];
+    let p = 0;
+    const price = F.createCounter($('counter-price'), { value: prices[0], format: new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }) });
+    $('counter-price-go').addEventListener('click', () => { p = (p + 1) % prices.length; price.set(prices[p]); });
+  });
+
+  /* ---------- press ---------- */
+  safe('press', () => {
+    F.attachPress($('press-a'));
+    F.attachPress($('press-b'), { spring: 'bouncy' });
+    F.attachPress($('press-c'), { ripple: false });
+  });
+
+  /* ---------- switch ---------- */
+  safe('switch', () => { for (const id of ['sw-1', 'sw-2', 'sw-3']) F.attachSwitch($(id)); });
+
+  /* ---------- indicator ---------- */
+  safe('indicator', () => {
+    const wire = (tabs, options) => {
+      F.attachIndicator(tabs, options);
+      tabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('[role="tab"]');
+        if (!tab) return;
+        for (const other of tabs.querySelectorAll('[role="tab"]')) other.setAttribute('aria-selected', String(other === tab));
+      });
+    };
+    wire($('tabs-pill'));
+    wire($('tabs-line'), { axis: 'x' });
+  });
+
+  /* ---------- menu ---------- */
+  safe('menu', () => {
+    const menu = F.attachMenu($('menu-a-trigger'), $('menu-a'));
+    F.attachMenu($('menu-a-sub-trigger'), $('menu-a-sub'), { parent: menu });
+    F.attachMenu($('menu-b-trigger'), $('menu-b'), { placement: 'bottom-end' });
+  });
+
+  /* ---------- dialog ---------- */
+  safe('dialog', () => { F.attachDialog($('dialog-a-trigger'), $('dialog-a')); });
+
+  /* ---------- tooltip ---------- */
+  safe('tooltip', () => {
+    let tips = [];
+    const attach = (effect) => {
+      tips.forEach((t) => t.destroy());
+      tips = [
+        F.attachTooltip($('tip-a-trigger'), $('tip-a'), { effect: effect === 'reveal' ? F.revealEffect : undefined }),
+        F.attachTooltip($('tip-b-trigger'), $('tip-b'), { effect: effect === 'reveal' ? F.revealEffect : undefined }),
+        F.attachTooltip($('tip-c-trigger'), $('tip-c'), { placement: 'bottom', effect: effect === 'reveal' ? F.revealEffect : undefined }),
+      ];
+      $('tip-effect-reveal').setAttribute('aria-pressed', String(effect === 'reveal'));
+      $('tip-effect-bud').setAttribute('aria-pressed', String(effect === 'bud'));
+    };
+    attach('bud');
+    $('tip-effect-reveal').addEventListener('click', () => attach('reveal'));
+    $('tip-effect-bud').addEventListener('click', () => attach('bud'));
+    window.tooltipDocs = { attach, get tips() { return tips; } };
+  });
+
+  /* ---------- morph ---------- */
+  safe('morph', () => {
+    const box = $('morph-box');
+    const views = [
+      '<h4>Guion</h4><p>Gancho, desarrollo y cierre.</p>',
+      '<h4>Guion · detalle</h4><p>Un minuto de vídeo en vertical.</p><ul><li>Gancho en los tres primeros segundos</li><li>Una sola idea</li><li>Un cierre que invita a comentar</li></ul>',
+    ];
+    let at = 0;
+    const morph = F.createMorph(box);
+    $('morph-go').addEventListener('click', () => { at = 1 - at; morph.to(() => { box.innerHTML = views[at]; }); });
+  });
+
+  /* ---------- stagger ---------- */
+  safe('stagger', () => {
+    const list = $('stagger-list');
+    let busy = false;
+    $('stagger-go').addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      await F.staggerOut(list.children);
+      // Lo que salió se queda oculto: aquí es donde una app cambia el contenido
+      list.replaceChildren(...[...list.children].map((item) => Object.assign(document.createElement('div'), { textContent: item.textContent })));
+      await F.staggerIn(list.children, { delayStep: 70 });
+      busy = false;
+    });
+  });
+
+  /* ---------- skeleton ---------- */
+  safe('skeleton', () => {
+    const grid = $('skel-grid');
+    const layout = F.createCellLayout(grid, { budding: false });
+    const EPISODES = [
+      { title: 'Por qué el cielo es azul', text: 'La luz azul se dispersa más que la roja al cruzar el aire.', parts: ['Guion', 'Voz'] },
+      { title: 'Qué es un agujero negro', text: 'Tanta masa en tan poco sitio que ni la luz sale.', parts: ['Guion', 'Voz'] },
+      { title: 'Cómo vuela un avión', text: 'El ala desvía el aire hacia abajo y el aire la empuja hacia arriba.', parts: ['Guion', 'Voz'] },
+    ];
+    const bone = (width) => `<span data-fx-bone style="width: ${width}"><span></span>&#8203;</span>`;
+    const cell = (id, span, body, busy) => `<article class="cell" data-fx-cell="${id}" style="grid-column: span ${span}" ${busy ? 'aria-busy="true"' : ''}>${body}</article>`;
+    const bones = () => cell('ep', 3, `<h4 data-fx-part="title">${bone('34%')}</h4><p>${bone('100%')}${bone('62%')}</p>`, true) +
+      ['p0', 'p1'].map((id) => cell(id, 1, `<h4>${bone('45%')}</h4><p>${bone('80%')}</p>`, true)).join('');
+    const content = (ep) => cell('ep', 3, `<h4 data-fx-part="title">${ep.title}</h4><p>${ep.text}</p>`) +
+      ep.parts.map((part, i) => cell(`p${i}`, 1, `<h4>${part}</h4><p>Listo.</p>`)).join('');
+    let n = 0;
+    let busy = false;
+    grid.innerHTML = content(EPISODES[0]);
+    $('skel-go').addEventListener('click', async () => {
+      if (busy) return;
+      busy = true;
+      n = (n + 1) % EPISODES.length;
+      let wave = null;
+      void layout.to(() => {
+        grid.innerHTML = bones();
+        wave = F.attachSkeleton(grid);
+      });
+      window.__skelWave = () => wave;
+      await new Promise((done) => setTimeout(done, 1600));
+      const settle = wave.freeze();
+      await layout.to(() => {
+        grid.innerHTML = content(EPISODES[n]);
+        settle();
+      });
+      wave.destroy();
+      busy = false;
+    });
+  });
+
+  /* ---------- cells ---------- */
+  safe('cells', () => {
+    const grid = $('cells-grid');
+    window.__snaps = 0;
+    let layout = F.createCellLayout(grid, { onSnap: () => { window.__snaps += 1; window.__snapAt = performance.now(); } });
+    const schemes = $('cells-scheme');
+    F.attachIndicator(schemes);
+    schemes.addEventListener('click', (e) => {
+      const tab = e.target.closest('[role="tab"]');
+      if (!tab) return;
+      for (const other of schemes.querySelectorAll('[role="tab"]')) other.setAttribute('aria-selected', String(other === tab));
+      layout.destroy();
+      layout = F.createCellLayout(grid, { scheme: tab.dataset.scheme, onSnap: () => { window.__snaps += 1; window.__snapAt = performance.now(); } });
+    });
+    const start = () => [{ id: 'a', title: 'Guion', text: 'Gancho, desarrollo y cierre.' }, { id: 'b', title: 'Voz', text: 'Locución generada.' }, { id: 'c', title: 'Render', text: 'Montaje final.' }];
+    let cells = start();
+    let n = 0;
+    const render = () => {
+      grid.innerHTML = cells.map((c) => `<article class="cell" data-fx-cell="${c.id}" ${c.from ? `data-fx-from="${c.from}"` : ''} ${c.span ? `style="grid-column: span ${c.span}"` : ''}><h4>${c.title}</h4><p>${c.text}</p></article>`).join('');
+    };
+    render();
+    const go = (change) => layout.to(() => { change(); render(); });
+    $('cells-divide').addEventListener('click', () => go(() => {
+      const first = cells[0];
+      if (!first) return;
+      n += 1;
+      cells = [{ id: `d${n}a`, from: first.id, title: first.title + ' · texto', text: 'La primera mitad.' }, { id: `d${n}b`, from: first.id, title: first.title + ' · tomas', text: 'La segunda mitad.' }, ...cells.slice(1)];
+    }));
+    $('cells-fuse').addEventListener('click', () => go(() => {
+      if (cells.length < 2) return;
+      n += 1;
+      const [x, y, ...rest] = cells;
+      cells = [{ id: `f${n}`, from: `${x.id} ${y.id}`, span: 2, title: 'Fusión', text: 'Dos bloques en uno.' }, ...rest];
+    }));
+    $('cells-add').addEventListener('click', () => go(() => { n += 1; cells = [...cells, { id: `n${n}`, title: 'Nuevo ' + n, text: 'Brota de su vecino.' }]; }));
+    $('cells-shuffle').addEventListener('click', () => go(() => { cells = [...cells.slice(1), cells[0]].filter(Boolean); }));
+    $('cells-reset').addEventListener('click', () => go(() => { cells = start(); }));
+  });
+
+  /* ---------- part ---------- */
+  safe('part', () => {
+    const grid = $('part-grid');
+    const layout = F.createCellLayout(grid, { budding: false });
+    const eps = [{ id: 'p1', title: 'Qué es un agujero negro', text: 'Tanta masa que ni la luz sale.' }, { id: 'p2', title: 'Por qué bostezamos', text: 'Nadie lo sabe del todo.' }];
+    const CHIP = '<span class="chip" data-fx-part="pick">Elegida</span>';
+    grid.innerHTML = eps.map((e, i) => `<article class="cell" data-fx-cell="${e.id}"><div class="head"><span class="ico" data-fx-part="icon"></span><h4 data-fx-part="title">${e.title}</h4></div><p>${e.text}</p>${i === 0 ? CHIP : ''}</article>`).join('');
+    let pick = 'p1';
+    $('part-big').addEventListener('click', () => layout.to(() => grid.querySelector('[data-fx-cell="p1"]').classList.toggle('big')));
+    $('part-pick').addEventListener('click', () => layout.to(() => {
+      pick = pick === 'p1' ? 'p2' : 'p1';
+      grid.querySelector('.chip')?.remove();
+      grid.querySelector(`[data-fx-cell="${pick}"]`).insertAdjacentHTML('beforeend', CHIP);
+    }));
+  });
+
+  /* ---------- screens ---------- */
+  safe('screens', () => {
+    const grid = $('screen-grid');
+    const layout = F.createCellLayout(grid, { budding: false, stagger: 35 });
+    const eps = [{ id: 'e1', title: 'El cielo azul' }, { id: 'e2', title: 'Un barco de acero' }, { id: 'e3', title: 'Un agujero negro' }];
+    const board = () => eps.map((e) => `<article class="cell" data-fx-cell="${e.id}"><h4 data-fx-part="title">${e.title}</h4><p>Un minuto, una idea.</p><p><button class="link" data-open="${e.id}">Abrir</button></p></article>`).join('');
+    const screen = (e) => `<article class="cell hero" data-fx-cell="${e.id}" style="grid-column: 1 / -1"><h4 data-fx-part="title">${e.title}</h4><p>La tarjeta del tablero es ahora la cabecera de la pantalla.</p><p><button class="link" data-back>← Tablero</button></p></article>` +
+      ['Guion', 'Voz', 'Render'].map((t) => `<article class="cell" data-fx-cell="${t}" data-fx-from="${e.id}"><h4>${t}</h4><p>Nace del episodio.</p></article>`).join('');
+    grid.innerHTML = board();
+    grid.addEventListener('click', (ev) => {
+      const open = ev.target.closest('[data-open]');
+      if (open) layout.to(() => { grid.innerHTML = screen(eps.find((e) => e.id === open.dataset.open)); });
+      else if (ev.target.closest('[data-back]')) layout.to(() => { grid.innerHTML = board(); });
+    });
+  });
+})();
+</script>

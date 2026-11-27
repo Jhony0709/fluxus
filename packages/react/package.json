@@ -1,0 +1,104 @@
+{
+  "name": "@fluxus/react",
+  "version": "0.13.0",
+  "description": "React bindings for Fluxus — Fluent Motion / Dynamic UI primitives: layout morphing, staggered entrances/exits, physical press feedback.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jhony0709/fluxus.git",
+    "directory": "packages/react"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./base": {
+      "import": {
+        "types": "./dist/base.d.ts",
+        "default": "./dist/base.js"
+      },
+      "require": {
+        "types": "./dist/base.d.cts",
+        "default": "./dist/base.cjs"
+      }
+    },
+    "./lazy": {
+      "import": {
+        "types": "./dist/lazy.d.ts",
+        "default": "./dist/lazy.js"
+      },
+      "require": {
+        "types": "./dist/lazy.d.cts",
+        "default": "./dist/lazy.cjs"
+      }
+    },
+    "./markup": {
+      "import": {
+        "types": "./dist/markup.d.ts",
+        "default": "./dist/markup.js"
+      },
+      "require": {
+        "types": "./dist/markup.d.cts",
+        "default": "./dist/markup.cjs"
+      }
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "base": [
+        "./dist/base.d.ts"
+      ],
+      "lazy": [
+        "./dist/lazy.d.ts"
+      ],
+      "markup": [
+        "./dist/markup.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "react",
+    "nextjs",
+    "animation",
+    "motion",
+    "spring",
+    "fluent",
+    "ui",
+    "morph",
+    "stagger",
+    "ripple"
+  ],
+  "peerDependencies": {
+    "@fluxus/core": "^0.13.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@fluxus/core": "workspace:*",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  }
+}

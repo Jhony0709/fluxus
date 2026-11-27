@@ -1,0 +1,107 @@
+/* @fluxus/ui — select (SPEC §14.44): an .fx-input (input.css) whose list Fluxus draws where the browser lets it. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-select {
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+  }
+  .fx-select > select.fx-input {
+    appearance: none;
+    padding-inline-end: calc(var(--fx-pad-control-x) * 2 + var(--fx-icon-sm));
+    cursor: pointer;
+  }
+  .fx-select__chevron {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: var(--fx-pad-control-x);
+    display: flex;
+    inline-size: var(--fx-icon-sm);
+    block-size: var(--fx-icon-sm);
+    translate: 0 -50%;
+    color: var(--fx-text-muted);
+    pointer-events: none;
+    transition: rotate var(--fx-duration-normal) var(--fx-ease-standard);
+  }
+  .fx-select__chevron > svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* The surface of a menu, born from the control. */
+  @supports (appearance: base-select) {
+    .fx-select > select.fx-input,
+    .fx-select > select.fx-input::picker(select) {
+      appearance: base-select;
+    }
+    .fx-select > select.fx-input {
+      display: flex;
+      align-items: center;
+    }
+    .fx-select > select::picker-icon {
+      display: none;
+    }
+    .fx-select:has(> select:open) > .fx-select__chevron {
+      rotate: 180deg;
+    }
+    .fx-select > select::picker(select) {
+      max-block-size: min(20rem, 60dvh);
+      margin-block: var(--fx-space-1);
+      padding: var(--fx-space-1);
+      border: 1px solid var(--fx-border);
+      border-radius: var(--fx-radius-card);
+      background: var(--fx-surface-raised);
+      box-shadow: var(--fx-shadow-2);
+      transform-origin: top center;
+      transition:
+        opacity var(--fx-duration-normal) var(--fx-ease-decelerate),
+        scale var(--fx-duration-normal) var(--fx-ease-decelerate),
+        overlay var(--fx-duration-normal) allow-discrete,
+        display var(--fx-duration-normal) allow-discrete;
+    }
+    .fx-select > select:not(:open)::picker(select) {
+      opacity: 0;
+      scale: 0.96 0.88;
+    }
+    @starting-style {
+      .fx-select > select:open::picker(select) {
+        opacity: 0;
+        scale: 0.96 0.88;
+      }
+    }
+    .fx-select option {
+      display: flex;
+      align-items: center;
+      gap: var(--fx-space-2);
+      min-block-size: var(--fx-control-h-md);
+      padding: 0 var(--fx-pad-control-x);
+      border-radius: var(--fx-radius-control);
+      cursor: pointer;
+    }
+    .fx-select option:is(:hover, :focus-visible):not(:disabled) {
+      background: var(--fx-surface-hover);
+    }
+    .fx-select option::checkmark {
+      order: 1;
+      margin-inline-start: auto;
+      color: var(--fx-accent);
+    }
+    .fx-select option:disabled {
+      color: var(--fx-text-muted);
+      cursor: not-allowed;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-select > select::picker(select),
+      .fx-select__chevron {
+        scale: none;
+        transition-property: opacity, overlay, display;
+      }
+    }
+    @media (pointer: coarse) {
+      .fx-select option {
+        min-block-size: var(--fx-target-min);
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "name": "@fluxus/ui",
+  "version": "0.18.0",
+  "description": "Fluxus interface layer: design tokens with themes as data, layouts a user configures, navigation, atoms, form fields, what opens over the page, what shows content, toasts and templates. More components follow (SPEC §14).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Jhony0709/fluxus.git",
+    "directory": "packages/ui"
+  },
+  "type": "module",
+  "exports": {
+    "./theme": {
+      "import": {
+        "types": "./dist/theme.d.ts",
+        "default": "./dist/theme.js"
+      },
+      "require": {
+        "types": "./dist/theme.d.cts",
+        "default": "./dist/theme.cjs"
+      }
+    },
+    "./appearance": {
+      "import": {
+        "types": "./dist/appearance.d.ts",
+        "default": "./dist/appearance.js"
+      },
+      "require": {
+        "types": "./dist/appearance.d.cts",
+        "default": "./dist/appearance.cjs"
+      }
+    },
+    "./layout": {
+      "import": {
+        "types": "./dist/layout.d.ts",
+        "default": "./dist/layout.js"
+      },
+      "require": {
+        "types": "./dist/layout.d.cts",
+        "default": "./dist/layout.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.ts",
+        "default": "./dist/react.js"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./markup": {
+      "import": {
+        "types": "./dist/markup.d.ts",
+        "default": "./dist/markup.js"
+      },
+      "require": {
+        "types": "./dist/markup.d.cts",
+        "default": "./dist/markup.cjs"
+      }
+    },
+    "./nav": {
+      "import": {
+        "types": "./dist/nav.d.ts",
+        "default": "./dist/nav.js"
+      },
+      "require": {
+        "types": "./dist/nav.d.cts",
+        "default": "./dist/nav.cjs"
+      }
+    },
+    "./atoms": {
+      "import": {
+        "types": "./dist/atoms.d.ts",
+        "default": "./dist/atoms.js"
+      },
+      "require": {
+        "types": "./dist/atoms.d.cts",
+        "default": "./dist/atoms.cjs"
+      }
+    },
+    "./forms": {
+      "import": {
+        "types": "./dist/forms.d.ts",
+        "default": "./dist/forms.js"
+      },
+      "require": {
+        "types": "./dist/forms.d.cts",
+        "default": "./dist/forms.cjs"
+      }
+    },
+    "./disclosure": {
+      "import": {
+        "types": "./dist/disclosure.d.ts",
+        "default": "./dist/disclosure.js"
+      },
+      "require": {
+        "types": "./dist/disclosure.d.cts",
+        "default": "./dist/disclosure.cjs"
+      }
+    },
+    "./toast": {
+      "import": {
+        "types": "./dist/toast.d.ts",
+        "default": "./dist/toast.js"
+      },
+      "require": {
+        "types": "./dist/toast.d.cts",
+        "default": "./dist/toast.cjs"
+      }
+    },
+    "./styles.css": "./css/styles.css",
+    "./tokens.css": "./css/tokens.css",
+    "./layout.css": "./css/layout.css",
+    "./nav.css": "./css/nav.css",
+    "./tabs.css": "./css/tabs.css",
+    "./breadcrumbs.css": "./css/breadcrumbs.css",
+    "./icon.css": "./css/icon.css",
+    "./button.css": "./css/button.css",
+    "./confirm.css": "./css/confirm.css",
+    "./badge.css": "./css/badge.css",
+    "./avatar.css": "./css/avatar.css",
+    "./spinner.css": "./css/spinner.css",
+    "./progress.css": "./css/progress.css",
+    "./input.css": "./css/input.css",
+    "./select.css": "./css/select.css",
+    "./combobox.css": "./css/combobox.css",
+    "./slider.css": "./css/slider.css",
+    "./datepicker.css": "./css/datepicker.css",
+    "./checkbox.css": "./css/checkbox.css",
+    "./radio.css": "./css/radio.css",
+    "./switch.css": "./css/switch.css",
+    "./file-drop.css": "./css/file-drop.css",
+    "./field.css": "./css/field.css",
+    "./tooltip.css": "./css/tooltip.css",
+    "./menu.css": "./css/menu.css",
+    "./dialog.css": "./css/dialog.css",
+    "./disclosure.css": "./css/disclosure.css",
+    "./card.css": "./css/card.css",
+    "./data-list.css": "./css/data-list.css",
+    "./empty.css": "./css/empty.css",
+    "./toast.css": "./css/toast.css",
+    "./message.css": "./css/message.css",
+    "./tag.css": "./css/tag.css",
+    "./description-list.css": "./css/description-list.css",
+    "./stat.css": "./css/stat.css",
+    "./steps.css": "./css/steps.css",
+    "./data-table.css": "./css/data-table.css",
+    "./templates.css": "./css/templates.css",
+    "./segmented.css": "./css/segmented.css",
+    "./tokens/*": "./tokens/*"
+  },
+  "typesVersions": {
+    "*": {
+      "theme": [
+        "./dist/theme.d.ts"
+      ],
+      "appearance": [
+        "./dist/appearance.d.ts"
+      ],
+      "layout": [
+        "./dist/layout.d.ts"
+      ],
+      "react": [
+        "./dist/react.d.ts"
+      ],
+      "markup": [
+        "./dist/markup.d.ts"
+      ],
+      "nav": [
+        "./dist/nav.d.ts"
+      ],
+      "atoms": [
+        "./dist/atoms.d.ts"
+      ],
+      "forms": [
+        "./dist/forms.d.ts"
+      ],
+      "disclosure": [
+        "./dist/disclosure.d.ts"
+      ],
+      "toast": [
+        "./dist/toast.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist",
+    "css",
+    "tokens"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && tsup && node scripts/build-tokens.mjs && node scripts/build-styles.mjs",
+    "tokens": "node scripts/build-tokens.mjs",
+    "tokens:native": "node scripts/build-native-tokens.mjs",
+    "typecheck": "tsc --noEmit",
+    "styles": "node scripts/build-styles.mjs"
+  },
+  "keywords": [
+    "design-tokens",
+    "theme",
+    "css",
+    "oklch",
+    "fluent",
+    "ui"
+  ],
+  "devDependencies": {
+    "@fluxus/core": "workspace:*",
+    "@fluxus/icons": "workspace:*",
+    "@fluxus/react": "workspace:*",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  },
+  "peerDependencies": {
+    "@fluxus/core": "^0.13.0",
+    "@fluxus/icons": "^0.2.0",
+    "@fluxus/react": "^0.13.0",
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@fluxus/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,66 @@
+/* @fluxus/ui — the look of the core's switch (SPEC §14.20). attachSwitch moves the thumb and writes --fx-on (0 → 1). */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-switch {
+    --fx-switch-w: 2.75rem;
+    --fx-switch-h: 1.5rem;
+    --fx-switch-pad: 2px;
+    --fx-switch-thumb: calc(var(--fx-switch-h) - 2 * var(--fx-switch-pad) - 2px);
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    box-sizing: border-box;
+    inline-size: var(--fx-switch-w);
+    block-size: var(--fx-switch-h);
+    margin: 0;
+    padding: var(--fx-switch-pad);
+    border: 1px solid color-mix(in oklab, var(--fx-input-border), var(--fx-accent) calc(var(--fx-on) * 100%));
+    border-radius: var(--fx-radius-pill);
+    background: color-mix(in oklab, var(--fx-input-bg), var(--fx-accent) calc(var(--fx-on) * 100%));
+    cursor: pointer;
+  }
+  /* Before the script, the state the server wrote; then the inline --fx-on of the core wins. */
+  .fx-switch {
+    --fx-on: 0;
+  }
+  .fx-switch[aria-checked='true'] {
+    --fx-on: 1;
+  }
+  .fx-switch[data-size='sm'] {
+    --fx-switch-w: 2.25rem;
+    --fx-switch-h: 1.25rem;
+  }
+  .fx-switch::after {
+    content: '';
+    position: absolute;
+    inset-block: min(-1px, (var(--fx-switch-h) - var(--fx-target-min)) / 2 - 1px);
+    inset-inline: min(-1px, (var(--fx-switch-w) - var(--fx-target-min)) / 2 - 1px);
+  }
+  .fx-switch > [data-fx-thumb] {
+    display: block;
+    flex: none;
+    inline-size: var(--fx-switch-thumb);
+    block-size: var(--fx-switch-thumb);
+    border-radius: var(--fx-radius-pill);
+    background: color-mix(in oklab, var(--fx-border-control), var(--fx-text-on-accent) calc(var(--fx-on) * 100%));
+    box-shadow: var(--fx-shadow-1);
+    translate: calc(var(--fx-on) * (var(--fx-switch-w) - 2 * var(--fx-switch-pad) - 2px - var(--fx-switch-thumb))) 0;
+  }
+  .fx-switch:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-switch:is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .fx-switch-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    color: var(--fx-text);
+    cursor: pointer;
+  }
+}

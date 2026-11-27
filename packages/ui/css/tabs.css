@@ -1,0 +1,46 @@
+/* @fluxus/ui — tabs (SPEC §14.16). */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-tabs__list {
+    position: relative;
+    display: flex;
+    gap: var(--fx-space-1);
+    border-block-end: 1px solid var(--fx-border);
+    overflow-x: auto;
+  }
+  .fx-tab {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    min-block-size: var(--fx-control-h-lg);
+    padding: 0 var(--fx-pad-control-x);
+    border: 0;
+    background: none;
+    color: var(--fx-text-muted);
+    font: inherit;
+    font-weight: var(--fx-type-label-weight);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-tab:hover,
+  .fx-tab[aria-selected='true'] {
+    color: var(--fx-text);
+  }
+  .fx-tab:focus-visible,
+  .fx-tabs__panel:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: calc(var(--fx-focus-width) * -1);
+  }
+  /* The mark of the selected tab: a line that slides under it (attachIndicator, axis x). */
+  .fx-tabs__list > [data-fx-indicator] {
+    inset-block-end: 0;
+    block-size: 2px;
+    background: var(--fx-tabs-mark, var(--fx-accent));
+    border-radius: 2px 2px 0 0;
+  }
+  .fx-tabs__panels {
+    padding-block-start: var(--fx-gap-stack);
+  }
+}

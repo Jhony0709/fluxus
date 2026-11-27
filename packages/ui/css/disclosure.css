@@ -1,0 +1,40 @@
+/* @fluxus/ui — disclosure (SPEC §14.24). createMorph moves the body; the button does not move. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-disclosure__button {
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-2);
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-block-size: var(--fx-target-min);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fx-text);
+    font: inherit;
+    font-weight: var(--fx-type-label-weight);
+    text-align: start;
+    cursor: pointer;
+  }
+  .fx-disclosure__button:focus-visible {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+    border-radius: var(--fx-radius-control);
+  }
+  .fx-disclosure__icon {
+    display: inline-flex;
+    flex: none;
+    color: var(--fx-text-muted);
+  }
+  .fx-disclosure__icon svg {
+    display: block;
+    inline-size: var(--fx-icon-sm);
+    block-size: var(--fx-icon-sm);
+  }
+  .fx-disclosure__body > [hidden] {
+    display: none;
+  }
+}

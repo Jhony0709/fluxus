@@ -1,0 +1,106 @@
+/* @fluxus/ui — slider (SPEC §14.46). A native range over a drawn one: --fx-slider (0 → 1) moves what is drawn. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-slider {
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-3);
+    min-inline-size: 0;
+  }
+  .fx-slider__rail {
+    --fx-slider-thumb: 1rem;
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 6rem;
+    block-size: var(--fx-control-h-md);
+  }
+  [data-size='sm'] > .fx-slider__rail {
+    block-size: var(--fx-control-h-sm);
+  }
+  .fx-slider__input {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .fx-slider__track {
+    flex: 1;
+    block-size: 0.25rem;
+    overflow: hidden;
+    border-radius: var(--fx-radius-pill);
+    background: var(--fx-border);
+  }
+  .fx-slider__fill {
+    display: block;
+    block-size: 100%;
+    background: var(--fx-accent);
+    transform-origin: left center;
+    scale: var(--fx-slider, 0) 1;
+  }
+  /* As wide as the rail less the thumb: its own width is the way the thumb goes. */
+  .fx-slider__thumb {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: calc(100% - var(--fx-slider-thumb));
+    translate: calc(var(--fx-slider, 0) * 100%) 0;
+    pointer-events: none;
+  }
+  .fx-slider__thumb::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - var(--fx-slider-thumb) / 2);
+    inline-size: var(--fx-slider-thumb);
+    block-size: var(--fx-slider-thumb);
+    box-sizing: border-box;
+    border: 2px solid var(--fx-accent);
+    border-radius: 50%;
+    background: var(--fx-surface-raised);
+    box-shadow: var(--fx-shadow-1);
+    transition: scale var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-slider__rail:hover > .fx-slider__thumb::before {
+    scale: 1.15;
+  }
+  .fx-slider__input:active ~ .fx-slider__thumb::before {
+    scale: 1.3;
+  }
+  .fx-slider__input:focus-visible ~ .fx-slider__thumb::before {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: var(--fx-focus-offset);
+  }
+  .fx-slider:has(.fx-slider__input:disabled) {
+    opacity: 0.5;
+  }
+  .fx-slider__input:disabled {
+    cursor: not-allowed;
+  }
+  .fx-slider__value {
+    min-inline-size: 3ch;
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-label-size);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+  /* Without a script: the native one, in the accent. */
+  .fx-slider__rail:not([data-fx-live]) > .fx-slider__input {
+    position: static;
+    opacity: 1;
+    accent-color: var(--fx-accent);
+  }
+  .fx-slider__rail:not([data-fx-live]) > :not(input) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fx-slider__thumb::before {
+      transition: none;
+    }
+  }
+}

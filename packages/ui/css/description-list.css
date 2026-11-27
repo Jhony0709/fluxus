@@ -1,0 +1,31 @@
+/* @fluxus/ui — description list (SPEC §14.43): pairs of a term and its value. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-dl {
+    display: grid;
+    grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+    gap: var(--fx-space-2) var(--fx-space-4);
+    margin: 0;
+    font-size: var(--fx-type-body-size);
+    line-height: var(--fx-type-body-line);
+  }
+  .fx-dl > dt {
+    color: var(--fx-text-muted);
+  }
+  .fx-dl > dd {
+    margin: 0;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .fx-dl[data-layout='stacked'] {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .fx-dl[data-layout='stacked'] > dt {
+    font-size: var(--fx-type-caption-size);
+  }
+  .fx-dl[data-layout='stacked'] > dd + dt {
+    margin-block-start: var(--fx-space-3);
+  }
+}

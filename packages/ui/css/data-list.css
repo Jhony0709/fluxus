@@ -1,0 +1,85 @@
+/* @fluxus/ui — data list (SPEC §14.26). A <Cells> of rows: the list paints the surface, the rows only what they say. */
+@layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
+
+@layer fx.components {
+  .fx-data-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--fx-card-border);
+    border-radius: var(--fx-card-radius);
+    background: var(--fx-card-bg);
+    color: var(--fx-text);
+    list-style: none;
+    overflow: clip;
+  }
+  .fx-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--fx-space-3);
+    box-sizing: border-box;
+    min-block-size: var(--fx-target-min);
+    padding: var(--fx-space-2) var(--fx-space-4);
+    /* The rule between two rows; the list clips the one of the first. */
+    box-shadow: 0 -1px 0 var(--fx-border);
+    transition: background-color var(--fx-duration-fast) var(--fx-ease-standard);
+  }
+  .fx-row:has(.fx-row__link):hover {
+    background-color: var(--fx-surface-hover);
+  }
+  .fx-row:has(.fx-row__link[aria-current]) {
+    background-color: var(--fx-surface-hover);
+    box-shadow: inset 2px 0 0 var(--fx-accent), 0 -1px 0 var(--fx-border);
+  }
+  .fx-row:has(.fx-row__link:focus-visible) {
+    outline: var(--fx-focus-width) solid var(--fx-focus-ring);
+    outline-offset: calc(-1 * var(--fx-focus-width));
+  }
+  /* --fx-row-lead gives the leads of every row one width, so the titles line up. */
+  .fx-row__lead {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    inline-size: var(--fx-row-lead, auto);
+    min-inline-size: 0;
+  }
+  .fx-row__title {
+    flex: 1;
+    min-inline-size: 0;
+    overflow: hidden;
+    color: inherit;
+    font-weight: var(--fx-type-label-weight);
+    text-decoration: none;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .fx-row__link {
+    outline: none;
+  }
+  /* The link covers the row: a press anywhere follows it, and its name is only the title. */
+  .fx-row__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .fx-row__meta {
+    flex: none;
+    color: var(--fx-text-muted);
+    font-size: var(--fx-type-label-size);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .fx-row__actions {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    gap: var(--fx-space-1);
+  }
+  .fx-row[data-muted] > :not(.fx-row__actions) {
+    opacity: 0.6;
+  }
+  .fx-data-list__empty {
+    padding: var(--fx-space-6) var(--fx-space-4);
+  }
+}
