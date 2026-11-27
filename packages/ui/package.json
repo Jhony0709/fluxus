@@ -3,6 +3,7 @@
   "version": "0.18.0",
   "description": "Fluxus interface layer: design tokens with themes as data, layouts a user configures, navigation, atoms, form fields, what opens over the page, what shows content, toasts and templates. More components follow (SPEC §14).",
   "license": "MIT",
+  "author": "Jhony0709 (https://github.com/Jhony0709)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
@@ -188,10 +189,14 @@
       ]
     }
   },
+  "bin": {
+    "fluxus-native-theme": "./bin/native-theme.mjs"
+  },
   "files": [
     "dist",
     "css",
-    "tokens"
+    "tokens",
+    "bin"
   ],
   "sideEffects": [
     "*.css"

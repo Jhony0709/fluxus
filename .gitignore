@@ -6,3 +6,4 @@ dist/
 .next/
 dist-*/
 .verify/
+packages/native/lib/

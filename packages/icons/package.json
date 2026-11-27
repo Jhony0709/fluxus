@@ -3,6 +3,7 @@
   "version": "0.2.0",
   "description": "Fluxus live icons: an icon is data, the engine moves it between its states with a spring, and the markup is the same icon standing still (SPEC §14.36).",
   "license": "MIT",
+  "author": "Jhony0709 (https://github.com/Jhony0709)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",

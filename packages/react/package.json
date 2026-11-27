@@ -3,6 +3,7 @@
   "version": "0.13.0",
   "description": "React bindings for Fluxus — Fluent Motion / Dynamic UI primitives: layout morphing, staggered entrances/exits, physical press feedback.",
   "license": "MIT",
+  "author": "Jhony0709 (https://github.com/Jhony0709)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",

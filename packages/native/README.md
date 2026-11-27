@@ -2,6 +2,10 @@
 
 Fluxus for React Native: the same tokens and motion vocabulary as the web, on Reanimated. Design and decisions: `SPEC.md` §15.
 
+```sh
+npx expo install @fluxus-ui/native react-native-reanimated react-native-worklets
+```
+
 It needs the New Architecture (Reanimated 4 does). Peer dependencies: `react`, `react-native`, `react-native-reanimated`, `react-native-worklets`.
 
 With Expo, `babel-preset-expo` already adds the worklets plugin. Without Expo, add it to the app's Babel config, last in the list:
@@ -51,7 +55,7 @@ The app's own font, loaded with `expo-font`: `<ThemeProvider fonts={{ regular: '
 
 Nothing jumps: `<Appear>` is a view that comes rising, goes fading and glides to a new place; `presence()` gives the three props for any `Animated.View`. In a browser they are off.
 
-An app's own theme: `node packages/ui/scripts/build-native-tokens.mjs --theme its.tokens.json --out its-theme.ts`, then `<ThemeProvider theme={theme}>`. `examples/native` does it with an example of ALBA.
+An app's own theme: `npx fluxus-native-theme --theme its.tokens.json --out its-theme.ts` (the command of `@fluxus-ui/ui`, a dev dependency of the app), then `<ThemeProvider theme={theme}>`. `examples/native` does it with an example of ALBA.
 
 A theme may add the tokens of its app under the group `app` (`app.surface.note`), with their `$type`; nothing else can be added. `useTheme<typeof theme>()` gives them by name, and a wrong name does not compile.
 

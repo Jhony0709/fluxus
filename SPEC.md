@@ -162,7 +162,8 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Tercera tanda, `DatePicker` (hecho, 2026-11-23):** un calendario en la capa superior, de día o de semana; la agenda de social-studio lo usa para saltar de semana. Ver §14.47.
 - **Tercera tanda, `DataTable` (hecho, 2026-11-23):** una tabla de columnas ordenables cuyas filas viajan al reordenarse; «Episodios» de social-studio gana la vista «Tabla». Ver §14.48.
 - **`DatePicker` con fechas marcadas (hecho, 2026-11-27):** el calendario subraya los días, o las semanas, que tienen algo; la agenda de social-studio marca las semanas con publicaciones previstas. Ver §14.49.
-- **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Falta la licencia, los README, el generador de temas como comando y compilar `native`. Ver §16.1.
+- **Listos para publicar (hecho, 2026-11-27; sin publicar):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
+- **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
 - **Fluxus para React Native, catálogo competitivo, tanda 2 (hecho, 2026-11-27; sin ver en un teléfono):** los formularios: `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `TextArea` y `SearchField`. `Select` pasa a la tanda 3. Ver §15.7.
@@ -4021,3 +4022,43 @@ Jhonny creó el repositorio `github.com/Jhony0709/fluxus` y, en npm, la organiza
 6. **`examples/next-screens` no se ha probado.** Tiene su propio `node_modules`, instalado con npm, y una carpeta `vendor/` que git ignora: se renombró su contenido, pero hay que volver a instalar allí.
 7. **colombia-estudia no se tocó.** Su copia de `native` sigue con el nombre viejo hasta que el chat de ALBA vuelva a copiarla.
 8. **`@fluxus-ui/ui` repite «ui».** Es lo que da el scope elegido con el nombre que el paquete ya tenía. Cambiarle el nombre al paquete es una decisión aparte, y ahora es cuando sale barata: aún no hay nada publicado.
+
+### 16.2 Lo que faltaba para publicar (2026-11-27)
+
+Jhonny, tras intentar crear la organización `fluxus` y ver que no está disponible: «dejemos `fluxus-ui`, puedes continuar».
+
+**Diseño.**
+
+- **Licencia y autor.** Los cinco `package.json` ya decían MIT. Se añade el texto en `LICENSE`, en la raíz y en cada paquete: npm empaqueta el de la carpeta del paquete. Jhonny no dijo con qué nombre va el copyright: se pone el de su cuenta de GitHub, y es una línea que puede cambiar.
+- **Un README por paquete,** en inglés como el de `native`: qué es, cómo se instala y un ejemplo. **Cada ejemplo se compila con `tsc` contra el paquete antes de escribirlo:** un README no se inventa una API.
+- **El generador de temas para nativo, como comando.** `fluxus-native-theme --theme mi.tokens.json --out mi-tema.ts`, en `@fluxus-ui/ui`. Hasta ahora la app lo llamaba por una ruta a la carpeta de Fluxus, y `scripts/` no se publica. `build-native-tokens.mjs --theme` sigue funcionando y llama a lo mismo.
+- **`native` se publica compilado, y se sigue trabajando con su fuente.**
+  - `react-native-builder-bob` escribe `lib/`: JavaScript en módulos ES y los tipos.
+  - En el monorepo, `main` y `exports` siguen apuntando a `src/`: el ejemplo y las pruebas no necesitan compilar nada.
+  - Al empaquetar, `publishConfig` los cambia por los de `lib/`. Es una función de pnpm; se comprueba abriendo el paquete, no se da por hecha.
+- **La prueba que cuenta:** los cinco paquetes empaquetados e instalados fuera del monorepo, en una app de Expo y en un proyecto web, sin enlaces al código fuente.
+
+**Lo construido.**
+
+- **`LICENSE`** (MIT) en la raíz y en los cinco paquetes, y `author` en sus `package.json`. **El copyright dice `Jhony0709`,** el nombre de la cuenta de GitHub: es lo único que sé con certeza, y Jhonny puede cambiarlo.
+- **README** en `core`, `react`, `icons` y `ui`. El de `native` gana la orden de instalación y el comando del tema.
+- **`packages/ui/bin/native-theme.mjs`,** publicado como el comando `fluxus-native-theme`. `scripts/build-native-tokens.mjs --theme` llama a la misma función.
+- **`native` compilado:** `react-native-builder-bob` 0.44.1 como dependencia de desarrollo, `tsconfig.build.json`, los scripts `build` y `prepack`, y un `publishConfig` que al empaquetar cambia `main`, `types` y `exports` por los de `lib/`. `lib/` no se guarda en git.
+- **`verify-native.mjs`:** 27 comprobaciones (2 nuevas): que lo publicado tiene las mismas entradas que la fuente, y que el comando del tema da el mismo fichero que el ejemplo.
+
+**Auditoría.**
+
+1. **Los cinco paquetes, empaquetados con `pnpm pack` e instalados con npm fuera del monorepo:**
+   - cada uno lleva su `LICENSE`, su README y su `package.json`; `ui` lleva además el comando;
+   - pesan 172 kB (`core`), 32 (`react`), 20 (`icons`), 120 (`ui`) y 112 (`native`, que lleva `lib/`, `src/` y los mapas);
+   - el `package.json` empaquetado de `native` apunta a `lib/` en `main`, `types` y las cuatro entradas. Visto abriendo el paquete;
+   - `icons` pide `@fluxus-ui/core@^0.13.0`, y npm instala los cuatro de la web juntos sin conflicto.
+2. **En un proyecto web limpio:** las trece entradas probadas se importan como módulos ES, y `core` y `react` también con `require`. Los ejemplos de los cuatro README, tal como están escritos, compilan con `tsc` contra los paquetes instalados y con `skipLibCheck` apagado.
+3. **En una app de Expo limpia,** con la configuración de Metro por defecto: `tsc` pasa contra los tipos de `lib/`, y se empaqueta para web y para iOS.
+   - **Los worklets se transforman.** En el paquete de iOS sin minificar, las 26 funciones animadas de la librería compilada aparecen como worklets (`fluxusUi_motionJs1`, etcétera): el Babel de la app procesa también `node_modules`. Era la duda que dejaba abierta la documentación de builder-bob.
+   - En el navegador, la app instalada se comporta igual que el ejemplo del monorepo: hoja, diálogo, confirmación, menú, `Popover`, acordeón, selector, el botón que falla y los tokens propios. La consola no da errores.
+4. **Un fallo encontrado al probar instalado, y corregido:** el comando no hacía nada. npm lo instala como un enlace, y el fichero comparaba su ruta con la del enlace para saber si lo estaban ejecutando. Ahora compara con lo que el enlace apunta. En el monorepo no se veía.
+5. **builder-bob pide Node 22.22.2, 24.15 o posterior.** En la nube hay 22.23.4. No sé qué Node hay en el Mac de Jhonny: si es anterior, `pnpm build` fallará en `native`.
+6. **El lockfile no va en esta entrega.** La dependencia nueva lo cambia y el de la nube no es el de Jhonny: lo rehace su `pnpm install`.
+7. **Sin ejecutar en un teléfono.** Que los worklets estén transformados en el paquete de iOS es buena señal, no una prueba de que la app instalada anima: eso se ve arrancándola.
+8. **Sin publicar.** Nada de esto ha ido a npm: la cuenta, la llave de acceso y la primera publicación son de Jhonny.

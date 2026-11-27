@@ -1,7 +1,8 @@
 // Checks @fluxus-ui/native: the tokens for React Native, and the package (SPEC §15).
 // Jest does not run native code nor paint: what passes here says nothing of how it looks on a phone.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -76,6 +77,16 @@ const oaf = json('themes/oaf.tokens.json');
   check('package', 'noDomNorCore', !/@fluxus-ui\/core|\bdocument\.|\bwindow\./.test(src));
   const optional = Object.keys(pkg.peerDependenciesMeta ?? {}).filter((p) => pkg.peerDependenciesMeta[p].optional).sort();
   check('package', 'onlyPeersAtRuntime', !pkg.dependencies && ['react', 'react-native', 'react-native-reanimated', 'react-native-worklets'].every((p) => pkg.peerDependencies[p]) && Object.keys(pkg.peerDependencies).length === 4 + optional.length);
+  // In the monorepo it is its source; published, it is `lib/`, compiled, with the same entries (SPEC §16.2).
+  const published = pkg.publishConfig ?? {};
+  check('package', 'publishedCompiledWithTheSameEntries', pkg.main === './src/index.ts' && published.access === 'public' && published.main === './lib/module/index.js' && published.types === './lib/typescript/index.d.ts' && Object.keys(published.exports ?? {}).join() === Object.keys(pkg.exports).join() && pkg.files.join() === 'lib,src' && pkg.scripts.prepack === 'bob build');
+  // The theme of an app is made by a command of the ui package, not by a path into this repository.
+  const uiPkg = JSON.parse(readFileSync(join(ui, 'package.json'), 'utf8'));
+  const made = join(tmpdir(), 'fluxus-theme-check.ts');
+  const ran = spawnSync('node', [join(ui, 'bin/native-theme.mjs'), '--theme', join(root, 'examples/native/themes/alba.tokens.json'), '--out', made], { encoding: 'utf8' });
+  const same = ran.status === 0 && readFileSync(made, 'utf8') === readFileSync(join(root, 'examples/native/themes/alba.ts'), 'utf8');
+  rmSync(made, { force: true });
+  check('build', 'theThemeCommand', uiPkg.bin?.['fluxus-native-theme'] === './bin/native-theme.mjs' && uiPkg.files.includes('bin') && same && spawnSync('node', [join(ui, 'bin/native-theme.mjs')], { encoding: 'utf8' }).status === 2);
   // What needs another library is an entry of its own, and the main one never imports it.
   const main = files.filter((f) => !['icon.tsx', 'screen.tsx', 'blur.tsx'].includes(f)).map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
   check('package', 'optionalLibrariesOnlyInTheirEntries', optional.join() === 'expo-blur,react-native-safe-area-context,react-native-svg' && !/react-native-svg|react-native-safe-area-context|expo-blur|\.\/icon'|\.\/screen'|\.\/blur'/.test(main) && pkg.exports['./icon'] === './src/icon.tsx' && pkg.exports['./screen'] === './src/screen.tsx' && pkg.exports['./blur'] === './src/blur.tsx');
