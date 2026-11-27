@@ -33,12 +33,13 @@ export default function App() {
 
 `src/generated/tokens.ts` is written by `pnpm --filter @fluxus-ui/ui tokens:native` from `packages/ui/tokens/*.tokens.json`: a theme is the same file for the web and for here.
 
-Two pieces need a library of their own, and live in their own entry so that nobody else installs it:
+Some pieces need a library of their own, and live in their own entry so that nobody else installs it:
 
 ```tsx
 import { Icon } from '@fluxus-ui/native/icon'; // react-native-svg
 import { Screen } from '@fluxus-ui/native/screen'; // react-native-safe-area-context
 import { Swap } from '@fluxus-ui/native/blur'; // expo-blur: the Swap that loses focus on a phone too
+import { Audio } from '@fluxus-ui/native/audio'; // expo-audio: the player, playing
 ```
 
 What is pressed can wait: if `onPress` of a `Button`, a `Card` or a `ListItem`, or `onChange` of `Tabs`, returns a promise, it fills from where it was pressed until the promise settles. If the promise is rejected, the fill goes back to the finger: the app says why, in its own `catch`. `<Swap id={what}>` makes what is shown give way to what comes.
@@ -50,6 +51,12 @@ What opens above: `BottomSheet` and `Dialog` (with `ConfirmDialog`) take `open` 
 A notice of `useToast` called while one of them is open is painted inside it too: behind the window nobody would see it. A window of the app's own (`Modal`) gets them with `<ToastLayer />`.
 
 `Disclosure` and `Accordion` show and hide what is under a title. It is the one piece that animates a height: what is below travels with it.
+
+`Screen` with `scroll` gives its `ScrollView`: `scrollRef` to take it somewhere (`scrollToEnd` in a chat), `scrollProps` for what else it takes (`onScroll`). Its padding stays the one of the theme.
+
+`Link` is a link in text: alone, with a target of 44 points; `inline`, inside a sentence. It opens `href` with the system, or calls `onPress` (the browser of the app, a screen). `Bubble` is a message of a chat, on the side of who wrote it (`side="start"` or `"end"`), with `author` and `meta`.
+
+`AudioPlayer` is a button, how far it is and the time; it plays nothing by itself (`playing`, `position`, `duration`, `onToggle`, `onSeek`, and `loading` while the sound is not here yet). `<Audio source={…} labels={{ play, pause }} />`, from `@fluxus-ui/native/audio`, is the same playing with `expo-audio`: it waits from the press until the sound comes, and tells `onError` if it cannot.
 
 The app's own font, loaded with `expo-font`: `<ThemeProvider fonts={{ regular: 'Atkinson-Regular', medium: 'Atkinson-Medium', bold: 'Atkinson-Bold' }}>`. Without it, the font of the system.
 

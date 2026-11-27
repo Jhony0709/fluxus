@@ -1,5 +1,6 @@
-// Every piece of @fluxus-ui/native, in three themes and both modes (SPEC §15.3 – §15.9).
-import { useState } from 'react';
+// Every piece of @fluxus-ui/native, in three themes and both modes (SPEC §15.3 – §15.10).
+import { useRef, useState, type ComponentRef, type RefObject } from 'react';
+import { ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { arrowRight, bell, calendar, check } from '@fluxus-ui/icons';
@@ -9,6 +10,7 @@ import {
   Avatar,
   Badge,
   BottomSheet,
+  Bubble,
   Button,
   Card,
   Checkbox,
@@ -16,6 +18,7 @@ import {
   Dialog,
   Divider,
   EmptyState,
+  Link,
   ListItem,
   Menu,
   MenuItem,
@@ -44,6 +47,7 @@ import {
   type Mode,
   type ThemeTokens,
 } from '@fluxus-ui/native';
+import { Audio } from '@fluxus-ui/native/audio';
 import { Swap } from '@fluxus-ui/native/blur';
 import { Icon } from '@fluxus-ui/native/icon';
 import { Screen } from '@fluxus-ui/native/screen';
@@ -53,9 +57,10 @@ const THEMES: Record<string, ThemeTokens> = { alba, base: themes.base, oaf: them
 const VIEWS = [
   { key: 'piezas', label: 'Piezas' },
   { key: 'lista', label: 'Lista' },
-  { key: 'form', label: 'Campos' },
-  { key: 'estados', label: 'Estados' },
+  { key: 'form', label: 'Datos' },
+  { key: 'estados', label: 'Estado' },
   { key: 'capas', label: 'Capas' },
+  { key: 'chat', label: 'Chat' },
 ];
 /** What a call to the server takes, here. */
 const later = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
@@ -392,11 +397,54 @@ function Overlays() {
   );
 }
 
+type Scroll = RefObject<ComponentRef<typeof ScrollView> | null>;
+
+/** A thread: what arrives on one side and one's own on the other, a sound, and a link in a sentence. (SPEC §15.10) */
+function Chat({ scroll }: { scroll: Scroll }) {
+  const [sent, setSent] = useState<string[]>([]);
+  const reply = (): void => {
+    setSent((all) => [...all, `Respuesta ${all.length + 1}: allí estaré.`]);
+    // The screen gives its ScrollView: the thread goes to its end once the new one is laid out.
+    setTimeout(() => scroll.current?.scrollToEnd({ animated: true }), 50);
+  };
+  return (
+    <Stack>
+      <Bubble testID="in" side="start" author="Profesora Ana" meta="10:02">
+        ¿Pudiste escuchar la explicación de la clase?
+      </Bubble>
+      <Bubble side="start" author="Profesora Ana" meta="10:02">
+        <Audio testID="audio" source={require('./assets/tono.wav')} labels={{ play: 'Reproducir', pause: 'Pausar', position: 'Avance' }} />
+      </Bubble>
+      <Bubble testID="out" side="end" meta="10:05 · Leído">
+        Sí, gracias. La repaso esta tarde.
+      </Bubble>
+      {sent.map((text) => (
+        // The one that arrives comes rising: the bubble itself is a plain view.
+        <Appear key={text}>
+          <Bubble side="end">{text}</Bubble>
+        </Appear>
+      ))}
+      <Text tone="muted">
+        Las normas del chat están en el <Link inline href="https://example.org/reglamento">reglamento</Link> del colegio.
+      </Text>
+      <Row wrap>
+        <Button testID="reply" variant="primary" onPress={reply}>
+          Responder
+        </Button>
+        <Link testID="web" href="https://example.org/pagos">
+          Hazlo en la web
+        </Link>
+      </Row>
+    </Stack>
+  );
+}
+
 function Demo({ name, setName, mode, setMode }: { name: string; setName: (n: string) => void; mode: Mode | undefined; setMode: (m: Mode | undefined) => void }) {
   const theme = useTheme();
   const [view, setView] = useState('piezas');
+  const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   return (
-    <Screen scroll>
+    <Screen scroll scrollRef={scroll} scrollProps={{ testID: 'page' }}>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
       <Text variant="heading">Fluxus Native</Text>
       <Text tone="muted">Cambia el tema y el modo, y sube el tamaño de letra del sistema.</Text>
@@ -415,7 +463,7 @@ function Demo({ name, setName, mode, setMode }: { name: string; setName: (n: str
       {/* «Lista» has to load: its tab waits, and what is shown gives way to it when it comes. */}
       <Tabs testID="views" label="Qué ver" items={VIEWS} value={view} onChange={(key) => (key === 'lista' ? later(900).then(() => setView(key)) : setView(key))} />
       <Swap testID="view" id={view}>
-        {view === 'piezas' ? <Pieces /> : view === 'lista' ? <List /> : view === 'form' ? <Form /> : view === 'estados' ? <States /> : <Overlays />}
+        {view === 'piezas' ? <Pieces /> : view === 'lista' ? <List /> : view === 'form' ? <Form /> : view === 'estados' ? <States /> : view === 'capas' ? <Overlays /> : <Chat scroll={scroll} />}
       </Swap>
     </Screen>
   );

@@ -4,7 +4,7 @@ const path = require('path');
 const { getDefaultConfig } = require('expo/metro-config');
 
 const config = getDefaultConfig(__dirname);
-const ONE_OF_EACH = ['react', 'react-native', 'react-native-reanimated', 'react-native-worklets', 'react-native-svg', 'react-native-safe-area-context', 'expo-blur'];
+const ONE_OF_EACH = ['react', 'react-native', 'react-native-reanimated', 'react-native-worklets', 'react-native-svg', 'react-native-safe-area-context', 'expo-blur', 'expo-audio'];
 const here = path.join(__dirname, 'index.ts');
 
 config.resolver.resolveRequest = (context, name, platform) => {

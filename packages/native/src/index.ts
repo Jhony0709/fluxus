@@ -28,3 +28,6 @@ export { Popover, place, type PopoverProps, type Placement, type Rect } from './
 export { Menu, MenuItem, MenuSeparator, type MenuProps, type MenuItemProps } from './Menu';
 export { Disclosure, Accordion, type DisclosureProps, type AccordionProps, type AccordionItem } from './Disclosure';
 export { Select, type SelectProps, type SelectOption } from './Select';
+export { Link, type LinkProps } from './Link';
+export { Bubble, type BubbleProps } from './Bubble';
+export { AudioPlayer, clock, type AudioPlayerProps } from './AudioPlayer';

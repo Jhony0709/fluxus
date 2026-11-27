@@ -9,7 +9,17 @@ jest.mock('expo-blur', () => {
   const { View } = require('react-native');
   return { BlurView: View, BlurTargetView: View };
 });
-import { Accordion, BottomSheet, ConfirmDialog, Dialog, Disclosure, Menu, MenuItem, MenuSeparator, Popover, Select, place, settle, Appear, presence, Checkbox, RadioGroup, SearchField, Slider, Switch, TextArea, Swap, Card as PressCard, Avatar, Divider, EmptyState, ListItem, Row, Skeleton, Spinner, Stack, Tabs, ToastProvider, announce, initials, useToast, Badge, Button, Card, Message, Progress, RISE, STAGGER, Text, TextField, ThemeProvider, buttonStyle, cardStyle, enter, exit, motion, shift, textStyle, themes, toneColors, useAsyncPress, useTheme, type Theme, type ThemeTokens } from '../src';
+import { Audio } from '../src/audio';
+
+const mockAudio = { player: { play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()) }, status: { playing: false, currentTime: 0, duration: 64, didJustFinish: false, error: null as string | null }, sources: [] as unknown[] };
+jest.mock('expo-audio', () => ({
+  useAudioPlayer: (source: unknown) => {
+    mockAudio.sources.push(source);
+    return mockAudio.player;
+  },
+  useAudioPlayerStatus: () => ({ ...mockAudio.status }),
+}));
+import { AudioPlayer, Bubble, Link, clock, Accordion, BottomSheet, ConfirmDialog, Dialog, Disclosure, Menu, MenuItem, MenuSeparator, Popover, Select, place, settle, Appear, presence, Checkbox, RadioGroup, SearchField, Slider, Switch, TextArea, Swap, Card as PressCard, Avatar, Divider, EmptyState, ListItem, Row, Skeleton, Spinner, Stack, Tabs, ToastProvider, announce, initials, useToast, Badge, Button, Card, Message, Progress, RISE, STAGGER, Text, TextField, ThemeProvider, buttonStyle, cardStyle, enter, exit, motion, shift, textStyle, themes, toneColors, useAsyncPress, useTheme, type Theme, type ThemeTokens } from '../src';
 
 const themeOf = (name: keyof typeof themes, mode: 'light' | 'dark'): Theme => ({ ...themes[name], mode, color: themes[name].color[mode] });
 const flat = (style: unknown) => ReactNative.StyleSheet.flatten(style as ReactNative.StyleProp<ReactNative.ViewStyle>) as Record<string, unknown>;
@@ -1313,5 +1323,154 @@ describe('what opens above', () => {
     });
     expect(expanded(field())).toBe(false);
     expect(field().props.accessibilityLabel ?? field().props['aria-label']).toBe('Grado, Noveno');
+  });
+});
+
+describe('what the first app asked for', () => {
+  const busy = (el: { props: Record<string, any> }) => el.props.accessibilityState?.busy ?? el.props['aria-busy'];
+  it('Screen gives its ScrollView, and passes it what the app says, keeping its own padding', async () => {
+    const ref = { current: null as unknown };
+    const scrolled = jest.fn();
+    await wrap(
+      <Screen scroll scrollRef={ref as never} scrollProps={{ testID: 'sv', onScroll: scrolled, contentContainerStyle: { paddingBottom: 99 } }}>
+        <Text>Dentro</Text>
+      </Screen>,
+    );
+    expect(ref.current).not.toBeNull();
+    const sv = screen.getByTestId('sv');
+    expect(sv.props.keyboardShouldPersistTaps).toBe('handled');
+    expect(flat(sv.props.contentContainerStyle)).toMatchObject({ padding: themes.base.size['layout.gutter'], gap: themes.base.size['space.4'], paddingBottom: 99 });
+    await fireEvent.scroll(sv, { nativeEvent: { contentOffset: { y: 10 } } });
+    expect(scrolled).toHaveBeenCalled();
+  });
+
+  it('Link is a link: pressed alone with a target of 44 points, or a nested text in a sentence', async () => {
+    const press = jest.fn();
+    const open = jest.spyOn(ReactNative.Linking, 'openURL').mockResolvedValue(undefined as never);
+    await wrap(
+      <>
+        <Link onPress={press}>Hazlo en la web</Link>
+        <Text>
+          Lee el <Link inline href="https://example.org/reglamento">reglamento</Link>.
+        </Text>
+      </>,
+      { mode: 'light' },
+    );
+    const alone = screen.getByRole('link', { name: 'Hazlo en la web' });
+    const text = screen.getByText('Hazlo en la web');
+    expect(flat(text.props.style)).toMatchObject({ color: themes.base.color.light['text.accent'], textDecorationLine: 'underline' });
+    // What its line lacks to be 44 points, half above and half below.
+    expect((flat(text.props.style).lineHeight as number) + 2 * alone.props.hitSlop).toBe(44);
+    await fireEvent.press(alone);
+    expect(press).toHaveBeenCalledTimes(1);
+    expect(open).not.toHaveBeenCalled();
+    const inline = screen.getByRole('link', { name: 'reglamento' });
+    expect(inline.props.hitSlop).toBeUndefined();
+    await fireEvent.press(inline);
+    expect(open).toHaveBeenCalledWith('https://example.org/reglamento');
+    open.mockRestore();
+  });
+
+  it('Bubble is on the side of who wrote it, with who above and when below, and is a plain view', async () => {
+    const t = themeOf('base', 'light');
+    await wrap(
+      <>
+        <Bubble testID="in" side="start" author="Ana" meta="10:02">
+          ¿A qué hora es la clase?
+        </Bubble>
+        <Bubble testID="out" side="end" meta="10:05">
+          <Text>A las 10.</Text>
+        </Bubble>
+      </>,
+      { mode: 'light' },
+    );
+    const incoming = screen.getByTestId('in');
+    const own = screen.getByTestId('out');
+    expect(flat(incoming.props.style)).toMatchObject({ alignSelf: 'flex-start', maxWidth: '88%', backgroundColor: t.color['surface.raised'], borderColor: t.color['border.default'], borderBottomStartRadius: t.size['radius.1'] });
+    expect(flat(own.props.style)).toMatchObject({ alignSelf: 'flex-end', backgroundColor: t.color['accent.subtle'], borderBottomEndRadius: t.size['radius.1'] });
+    expect(incoming.props.jestAnimatedStyle).toBeUndefined();
+    expect(incoming.props.accessible).toBeUndefined();
+    expect(incoming.children.map((c) => (c as { children: unknown[] }).children.join(''))).toEqual(['Ana', '¿A qué hora es la clase?', '10:02']);
+    expect(own.children).toHaveLength(2);
+  });
+
+  it('AudioPlayer names its button by what it would do, shows how far it is, and is dragged only if it can seek', async () => {
+    const toggle = jest.fn();
+    const seek = jest.fn();
+    expect([clock(0), clock(64), clock(605.9), clock(-3)]).toEqual(['0:00', '1:04', '10:05', '0:00']);
+    const view = await wrap(<AudioPlayer playing={false} position={12} duration={64} onToggle={toggle} labels={{ play: 'Reproducir', pause: 'Pausar', position: 'Avance' }} />);
+    const button = screen.getByRole('button', { name: 'Reproducir' });
+    expect(flat(button.props.style)).toMatchObject({ width: 44, height: 44, borderRadius: 22 });
+    // In a bubble its row is as wide as what it holds: the bar asks for its own width, and gives it up where there is none.
+    let around = screen.getByRole('progressbar', { name: 'Avance' }).parent;
+    while (around && flat(around.props.style)?.flexBasis === undefined) around = around.parent;
+    expect(flat(around?.props.style)).toMatchObject({ flexGrow: 1, flexShrink: 1, flexBasis: 'auto', width: 160, minWidth: themes.base.size['space.16'] });
+    await fireEvent.press(button);
+    expect(toggle).toHaveBeenCalledTimes(1);
+    expect(screen.getByText('0:12 / 1:04')).toBeTruthy();
+    const bar = screen.getByRole('progressbar', { name: 'Avance' });
+    expect([bar.props['aria-valuenow'], bar.props['aria-valuemax']]).toEqual([12, 64]);
+    expect(screen.queryByRole('slider')).toBeNull();
+    await view.rerender(<ThemeProvider><AudioPlayer playing position={12} duration={64} onToggle={toggle} onSeek={seek} labels={{ play: 'Reproducir', pause: 'Pausar', position: 'Avance' }} /></ThemeProvider>);
+    expect(screen.getByRole('button', { name: 'Pausar' })).toBeTruthy();
+    const slider = screen.getByRole('slider', { name: 'Avance' });
+    expect([slider.props['aria-valuenow'], slider.props['aria-valuemax'], slider.props['aria-valuetext']]).toEqual([12, 64, '0:12 / 1:04']);
+    await fireEvent(slider, 'accessibilityAction', { nativeEvent: { actionName: 'increment' } });
+    expect(seek).toHaveBeenCalledWith(13);
+    expect(JSON.stringify(view.toJSON())).not.toContain('ActivityIndicator');
+    // Asked to play and the sound is not here: it waits with the spinner of the system, and is still pressed.
+    await view.rerender(<ThemeProvider><AudioPlayer loading playing position={0} duration={64} onToggle={toggle} labels={{ play: 'Reproducir', pause: 'Pausar' }} /></ThemeProvider>);
+    expect(busy(screen.getByRole('button', { name: 'Pausar' }))).toBe(true);
+    expect(JSON.stringify(view.toJSON())).toContain('ActivityIndicator');
+    await fireEvent.press(screen.getByRole('button', { name: 'Pausar' }));
+    expect(toggle).toHaveBeenCalledTimes(2);
+    // Nothing to play yet: it takes no press, and says so.
+    await view.rerender(<ThemeProvider><AudioPlayer disabled playing={false} position={0} duration={0} onToggle={toggle} labels={{ play: 'Reproducir', pause: 'Pausar' }} /></ThemeProvider>);
+    await fireEvent.press(screen.getByRole('button', { name: 'Reproducir' }));
+    expect(toggle).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('progressbar', { name: 'Position' }).props['aria-valuemax']).toBe(1);
+  });
+
+  it('Audio plays with expo-audio: it waits from the press until the sound comes, pauses, starts again at the end, and says when it cannot', async () => {
+    const labels = { play: 'Reproducir', pause: 'Pausar' };
+    const { player, status } = mockAudio;
+    const failed = jest.fn();
+    const source = { uri: 'https://example.org/a.m4a' };
+    const again = () => view.rerender(<ThemeProvider><Audio source={source} labels={labels} onError={failed} /></ThemeProvider>);
+    const view = await wrap(<Audio source={null} labels={labels} />);
+    await fireEvent.press(screen.getByRole('button', { name: 'Reproducir' }));
+    expect(player.play).not.toHaveBeenCalled();
+    await again();
+    expect(mockAudio.sources.at(-1)).toEqual(source);
+    await fireEvent.press(screen.getByRole('button', { name: 'Reproducir' }));
+    expect(player.play).toHaveBeenCalledTimes(1);
+    expect(player.seekTo).not.toHaveBeenCalled();
+    // The sound is not here yet: the button already says what a press would do, and that it waits.
+    expect(busy(screen.getByRole('button', { name: 'Pausar' }))).toBe(true);
+    Object.assign(status, { playing: true, currentTime: 20 });
+    await again();
+    expect(busy(screen.getByRole('button', { name: 'Pausar' }))).toBeFalsy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Pausar' }));
+    expect(player.pause).toHaveBeenCalledTimes(1);
+    await fireEvent(screen.getByRole('slider'), 'accessibilityAction', { nativeEvent: { actionName: 'decrement' } });
+    expect(player.seekTo).toHaveBeenLastCalledWith(19);
+    Object.assign(status, { playing: false, currentTime: 64, didJustFinish: true });
+    await again();
+    await fireEvent.press(screen.getByRole('button', { name: 'Reproducir' }));
+    expect(player.seekTo).toHaveBeenLastCalledWith(0);
+    await Promise.resolve();
+    expect(player.play).toHaveBeenCalledTimes(2);
+    // A press while it waits calls it off.
+    await fireEvent.press(screen.getByRole('button', { name: 'Pausar' }));
+    expect(player.pause).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('button', { name: 'Reproducir' })).toBeTruthy();
+    // It cannot be played: it stops waiting, and the app is told once.
+    await fireEvent.press(screen.getByRole('button', { name: 'Reproducir' }));
+    Object.assign(status, { error: 'No se pudo cargar' });
+    await again();
+    await again();
+    expect(busy(screen.getByRole('button', { name: 'Reproducir' }))).toBeFalsy();
+    expect(failed.mock.calls).toEqual([['No se pudo cargar']]);
+    Object.assign(status, { error: null, didJustFinish: false, currentTime: 0 });
   });
 });

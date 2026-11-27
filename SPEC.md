@@ -162,9 +162,11 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Tercera tanda, `DatePicker` (hecho, 2026-11-23):** un calendario en la capa superior, de día o de semana; la agenda de social-studio lo usa para saltar de semana. Ver §14.47.
 - **Tercera tanda, `DataTable` (hecho, 2026-11-23):** una tabla de columnas ordenables cuyas filas viajan al reordenarse; «Episodios» de social-studio gana la vista «Tabla». Ver §14.48.
 - **`DatePicker` con fechas marcadas (hecho, 2026-11-27):** el calendario subraya los días, o las semanas, que tienen algo; la agenda de social-studio marca las semanas con publicaciones previstas. Ver §14.49.
-- **Listos para publicar (hecho, 2026-11-27; sin publicar):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
+- **Publicados en npm (2026-11-27):** `@fluxus-ui/core` 0.13.0, `react` 0.13.0, `icons` 0.2.0, `ui` 0.18.0 y `native` 0.1.0, instalados desde el registro y probados en un proyecto web y en una app de Expo. Ver §16.3.
+- **Listos para publicar (hecho, 2026-11-27):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
 - **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
+- **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. Ver §15.10.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
 - **Fluxus para React Native, catálogo competitivo, tanda 2 (hecho, 2026-11-27; sin ver en un teléfono):** los formularios: `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `TextArea` y `SearchField`. `Select` pasa a la tanda 3. Ver §15.7.
 - **Fluxus para React Native, la espera y el relevo (hecho, 2026-11-27; Jhonny lo vio):** lo pulsado que espera se llena desde el dedo, y el contenido que cambia se disuelve y condensa, con desenfoque. Ver §15.6.
@@ -3983,6 +3985,86 @@ Al preparar el prompt para el chat de ALBA leí su `docs/estado.md`, que en «Ap
 
 **Mi error en los dos mensajes anteriores:** dije que el chat de ALBA tenía que «arrancar el M1». No había mirado el repositorio: M0 y M1 ya están construidos allí (`docs/estado.md`, «App móvil, M1: el equipo y Mensajes»), con la copia de Fluxus de §15.4, y el M1 es «Mensajes» para el equipo, no el del estudiante. Lo que toca es actualizar la copia, adaptar lo construido y seguir con M2.
 
+### 15.10 Cuatro peticiones de la app de ALBA (2026-11-27)
+
+Jhonny pegó la lista «Para Fluxus» que dejó el chat de ALBA: que `Screen` exponga su `ScrollView`, un enlace de texto, una burbuja de chat y un reproductor de audio. Cada una tiene hoy un apaño en la app, y de ahí sale lo que hace falta:
+
+| Petición | El apaño en la app | Qué necesita |
+|---|---|---|
+| `Screen` y su scroll | `colombia-estudia/apps/mobile/src/messages/Thread.tsx:71-72`, `:98`, `:135-139`: monta su propio `ScrollView` dentro de un `Screen` sin relleno para poder bajar al último mensaje. `src/learn/Lesson.tsx:147` hace lo mismo para oír el scroll | La referencia al `ScrollView`, y poder pasarle props |
+| Enlace de texto | `src/ui/WebLink.tsx:8-14`: un botón `ghost` con `role="link"` | Algo que se lea como enlace y se pulse como uno |
+| Burbuja | `Thread.tsx:24-59`: a un lado u otro, 88 % de ancho, autor arriba y hora abajo | Eso mismo, con los tokens |
+| Audio | `src/messages/MediaMessage.tsx:32-64`: un botón que dice «Reproducir» o «Pausar» y un texto con el tiempo, sobre `expo-audio` | Un reproductor de verdad: botón, avance y tiempo |
+
+**Diseño.**
+
+- **`Screen` gana `scrollRef` y `scrollProps`.** Lo que la app pase en `scrollProps` va al `ScrollView`; el relleno y el hueco siguen siendo los del tema.
+- **`Link`.** Texto con el color del acento, subrayado y `role="link"`.
+  - Suelto es un elemento que se pulsa, con 44 puntos de zona de toque aunque el texto sea más bajo.
+  - Con `inline` va dentro de una frase, como texto anidado.
+  - `href` abre la dirección con `Linking`; `onPress` hace lo que la app quiera, por ejemplo abrir el navegador de la app.
+  - Pulsado, baja su opacidad: no cambia de tamaño ni de sitio.
+- **`Bubble`.** `side="start"` es lo que llega, sobre la superficie elevada con borde; `side="end"` es lo propio, sobre el acento suave. Ocupa el 88 % como máximo, con `author` arriba y `meta` abajo. La esquina inferior de su lado es más cerrada, para que se lea de quién es.
+  - **Es una vista sin animación:** un chat tiene muchas, y el presupuesto de vistas animadas es de unas cien (§15.5). El mensaje que llega se envuelve en `Appear`.
+  - No es un solo elemento para el lector de pantalla: puede llevar dentro un reproductor o un enlace.
+- **El reproductor, en dos piezas,** como el desenfoque:
+  - **`AudioPlayer`, en el paquete principal, sin ninguna librería.** Recibe `playing`, `position`, `duration`, `onToggle` y, si se puede saltar, `onSeek`. Pinta un botón redondo con el triángulo o las dos barras, el avance y el tiempo. Con `onSeek` el avance es un `Slider`; sin él, un `Progress`.
+  - **`@fluxus-ui/native/audio`, con `expo-audio`** como dependencia opcional: `<Audio source labels />` lo conecta. La API usada es la instalada (`expo-audio` 58.0.12: `build/ExpoAudio.d.ts:44`, `:72`; `build/AudioModule.types.d.ts:135`, `:139`, `:150`).
+  - El triángulo y las barras se dibujan con bordes, sin iconos, y se relevan con opacidad y escala.
+- **La versión de `native` sube a 0.2.0:** la 0.1.0 ya está publicada y esto añade piezas.
+
+**Lo construido.**
+
+| Fichero | Qué hace |
+|---|---|
+| `packages/native/src/screen.tsx` | `scrollRef` y `scrollProps`. El `contentContainerStyle` de la app se suma al relleno del tema, sin sustituirlo |
+| `packages/native/src/Link.tsx` | `Link`. Suelto, un `Pressable` con `role="link"` dentro de una fila propia; `inline`, un `Text` anidado |
+| `packages/native/src/Bubble.tsx` | `Bubble`: una `View`, sin Reanimated |
+| `packages/native/src/AudioPlayer.tsx` | `AudioPlayer` y `clock` (segundos como `1:04`) |
+| `packages/native/src/audio.tsx` | La entrada `@fluxus-ui/native/audio`: `Audio`, sobre `expo-audio` |
+| `packages/native/package.json` | Versión 0.2.0, la entrada `./audio` en `exports` y en `publishConfig.exports`, y `expo-audio >=58` como dependencia opcional |
+| `examples/native/App.tsx` | Una sexta vista, «Chat», con las cuatro cosas. `assets/tono.wav` es un tono de cuatro segundos generado para el ejemplo |
+| `verify-native.mjs` | Una comprobación nueva, `whatTheFirstAppAskedFor`, y las de entradas opcionales cuentan `expo-audio` |
+
+**Tres cosas que no estaban en el diseño y salieron al construir:**
+
+1. **El reproductor espera desde el dedo.** `AudioPlayer` gana `loading`: mientras el sonido no llega, el botón muestra el indicador del sistema en el sitio de la marca y sigue aceptando la pulsación, que cancela. `Audio` lo activa al pulsar y lo apaga cuando el sonido avanza o cuando `expo-audio` da un error. El botón dice «Pausar» desde la pulsación, sin esperar al estado de la librería.
+2. **`Audio` gana `onError`.** Si no se puede reproducir, la app recibe el mensaje una vez y decide cómo contarlo. Sigue la regla de §15.9: la espera que falla se ve.
+3. **Al terminar, la pulsación vuelve al principio y reproduce** cuando el salto ha terminado (`seekTo(0).then(play)`).
+
+**Cómo se comprobó.**
+
+- **Tipos y Jest:** `tsc` sin errores en el paquete y en el ejemplo. Jest, 75 de 75 (cinco pruebas nuevas, con `expo-audio` simulado).
+- **`node verify-native.mjs`:** 28 de 28.
+- **Empaquetado:** `bob build` compila 39 ficheros. El paquete 0.2.0 trae `lib/module/audio.js` y `lib/typescript/audio.d.ts`, y las diez rutas de `publishConfig.exports` existen dentro.
+- **En un navegador** (el ejemplo exportado para web, Chromium sin pantalla, 390 × 844, claro y oscuro), sin errores en la consola:
+  - La burbuja que llega queda a la izquierda con 315 px de ancho (el 88 % de 358) y la propia a la derecha. Las esquinas son `12 12 12 4` y `12 12 4 12`.
+  - El reproductor de verdad suena y avanza: de `0:00` a `0:02` en tres segundos, se queda en `0:03` en pausa, llega a `0:04 / 0:04` y vuelve a «Reproducir», y al pulsar de nuevo arranca desde `0:00`.
+  - Los dos enlaces abren su dirección.
+  - Tras seis respuestas, el `ScrollView` de `Screen` está en su final (198 de 198).
+
+**Auditoría.**
+
+Errores míos encontrados al revisar, ya corregidos:
+
+1. **La barra del reproductor quedaba en 64 px dentro de una burbuja.** La burbuja mide lo que mide su contenido y la barra no tenía ancho propio. Es el mismo fallo del menú de §15.8, con otra causa: probé `flexBasis: 160` y el navegador lo ignora al calcular el ancho del contenedor. Ahora lleva `width: 160` y encoge si no cabe. Con eso el reproductor ocupa los 289 px que deja la burbuja.
+2. **El enlace suelto se pegaba arriba en una fila.** Llevaba `alignSelf: 'flex-start'` para no ocupar todo el ancho de una columna, y en una fila eso lo sube. Ahora va dentro de una fila propia: en columna mide lo que su texto y en fila la alinea la fila.
+3. **La zona de toque del enlace se calculaba con la línea del texto normal** aunque el enlace usara otra variante. Ahora sale de la línea de su variante.
+4. **Las seis pestañas del ejemplo cortaban dos nombres** («Cam…», «Esta…»). Las acorté a «Datos» y «Estado». `Tabs` reparte el ancho a partes iguales (§15.8) y no parte los nombres: con seis pestañas a 390 px no caben los de más de seis letras. Queda como deuda.
+
+Lo que queda sin comprobar o abierto:
+
+1. **Nada de esto se ha visto en un teléfono.** El sonido solo se ha probado con la versión web de `expo-audio`, que es otro código que el de iOS y Android.
+2. **El parpadeo que motivó `loading` es de la versión web.** Al volver a reproducir, `expo-audio` avisa de que suena (`build/AudioPlayer.web.js:275-284`) y enseguida de que no, porque en el segundo 0 calcula `playing` como falso (`build/AudioUtils.web.js:43`). Por eso `Audio` da la espera por terminada cuando el sonido ha avanzado. Qué estados da en iOS y Android no lo he visto.
+3. **Volver al principio al terminar no está probado en un teléfono.** En web, `seekTo` resuelve sin esperar al salto (`build/AudioPlayer.web.js:127-129`).
+4. **Si la reproducción no arranca y la librería no da error, el botón se queda esperando** hasta que se pulsa otra vez. Pasa en web si el audio de la app está desactivado (`build/AudioPlayer.web.js:82-84`).
+5. **Varios `Audio` suenan a la vez** si se pulsan: ninguno para a los demás. Y cada uno crea su reproductor nativo aunque no se pulse; en un hilo largo son muchos.
+6. **La zona de toque del enlace suelto no sale de su contenedor:** React Native no deja que `hitSlop` pase de los límites de la vista padre (`node_modules/react-native/Libraries/Components/View/ViewPropTypes.js:524`). Pegado al borde de una tarjeta, la zona se corta ahí.
+7. **`href` abre con el navegador del sistema** (`Linking`). ALBA abre la web con `expo-web-browser`, así que usará `onPress`.
+8. **Las cifras del tiempo usan `tabular-nums`,** para que el texto no cambie de ancho al correr. Depende de que la letra de la app las tenga; con la letra del sistema no lo he visto en un teléfono.
+9. **El triángulo no se invierte en idiomas de derecha a izquierda.** Es a propósito: los controles de reproducción no se invierten.
+10. **Con `scrollProps` la app puede cambiar `keyboardShouldPersistTaps` y los otros dos ajustes de teclado** de `Screen`. Es a propósito; el relleno es lo único que no puede quitar.
+
 ## 16. Publicación en npm
 
 ### 16.1 El scope `@fluxus-ui` y el renombrado (2026-11-27)
@@ -4062,3 +4144,28 @@ Jhonny, tras intentar crear la organización `fluxus` y ver que no está disponi
 6. **El lockfile no va en esta entrega.** La dependencia nueva lo cambia y el de la nube no es el de Jhonny: lo rehace su `pnpm install`.
 7. **Sin ejecutar en un teléfono.** Que los worklets estén transformados en el paquete de iOS es buena señal, no una prueba de que la app instalada anima: eso se ve arrancándola.
 8. **Sin publicar.** Nada de esto ha ido a npm: la cuenta, la llave de acceso y la primera publicación son de Jhonny.
+
+### 16.3 Publicados (2026-11-27)
+
+Jhonny publicó los cinco paquetes y pegó la página de la organización `fluxus-ui` en npm.
+
+| Paquete | Versión | `latest` |
+|---|---|---|
+| `@fluxus-ui/core` | 0.13.0 | 0.13.0 |
+| `@fluxus-ui/react` | 0.13.0 | 0.13.0 |
+| `@fluxus-ui/icons` | 0.2.0 | 0.2.0 |
+| `@fluxus-ui/ui` | 0.18.0 | 0.18.0 |
+| `@fluxus-ui/native` | 0.1.0 | 0.1.0 |
+
+**Cómo fue.** Pasaron por la publicación por etapas de npm: primero quedó en cada paquete un marcador `0.0.0-stage` («Temporary package placeholder for staged publishing») y las versiones de verdad en una cola, hasta que Jhonny las aprobó con su segundo factor. No sé qué orden las mandó a la cola: la documentación dice que eso lo hace `npm stage publish`, no un `publish` normal, y Jhonny no lo ha dicho.
+
+**Lo que la documentación no decía y ahora se sabe:** tras aprobar, el marcador `0.0.0-stage` sigue en la lista de versiones de cada paquete, y `latest` pasa sola a la versión aprobada.
+
+**Auditoría, instalando desde el registro** (no desde un `.tgz`):
+
+1. **Proyecto web limpio:** `npm install` de los cuatro de la web sin conflicto; las trece entradas se importan; los ejemplos de los README compilan con `tsc`; `npx fluxus-native-theme` da el mismo tema que el ejemplo.
+2. **App de Expo limpia:** con `@fluxus-ui/native@0.1.0`, `icons@0.2.0` y `core@0.13.0` del registro, pasan los tipos, se empaqueta para web y para iOS, y en el navegador funcionan la hoja, el menú y el selector, sin errores en la consola.
+3. Lo publicado coincide con lo preparado: licencia MIT, `repository`, los rangos entre paquetes, el comando de `ui` y `main` de `native` apuntando a `lib/`.
+4. **Sin ver en un teléfono,** como todo lo de `native`.
+
+**Lo que sigue:** el publicador de confianza y el workflow de GitHub Actions, Changesets, y cambiar las copias de social-studio y colombia-estudia por los paquetes.

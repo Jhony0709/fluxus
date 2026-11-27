@@ -73,7 +73,7 @@ const oaf = json('themes/oaf.tokens.json');
   const files = readdirSync(join(native, 'src')).filter((f) => /\.tsx?$/.test(f));
   const src = files.map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
   const pkg = JSON.parse(readFileSync(join(native, 'package.json'), 'utf8'));
-  check('package', 'theEightPieces', ['ThemeProvider', 'useTheme', 'Text', 'Button', 'TextField', 'Card', 'Badge', 'Progress', 'Message', 'Appear', 'presence', 'Stack', 'Row', 'Divider', 'Spinner', 'Skeleton', 'ListItem', 'EmptyState', 'Avatar', 'Tabs', 'ToastProvider', 'useToast', 'Swap', 'usePending', 'useAsyncPress', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'TextArea', 'SearchField', 'BottomSheet', 'Dialog', 'ConfirmDialog', 'Popover', 'Menu', 'MenuItem', 'MenuSeparator', 'Disclosure', 'Accordion', 'Select', 'settle', 'place', 'ToastLayer', 'AppToken'].every((n) => new RegExp(`\\b${n}\\b`).test(readFileSync(join(native, 'src/index.ts'), 'utf8'))));
+  check('package', 'theEightPieces', ['ThemeProvider', 'useTheme', 'Text', 'Button', 'TextField', 'Card', 'Badge', 'Progress', 'Message', 'Appear', 'presence', 'Stack', 'Row', 'Divider', 'Spinner', 'Skeleton', 'ListItem', 'EmptyState', 'Avatar', 'Tabs', 'ToastProvider', 'useToast', 'Swap', 'usePending', 'useAsyncPress', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'TextArea', 'SearchField', 'BottomSheet', 'Dialog', 'ConfirmDialog', 'Popover', 'Menu', 'MenuItem', 'MenuSeparator', 'Disclosure', 'Accordion', 'Select', 'settle', 'place', 'ToastLayer', 'AppToken', 'Link', 'Bubble', 'AudioPlayer', 'clock'].every((n) => new RegExp(`\\b${n}\\b`).test(readFileSync(join(native, 'src/index.ts'), 'utf8'))));
   check('package', 'noDomNorCore', !/@fluxus-ui\/core|\bdocument\.|\bwindow\./.test(src));
   const optional = Object.keys(pkg.peerDependenciesMeta ?? {}).filter((p) => pkg.peerDependenciesMeta[p].optional).sort();
   check('package', 'onlyPeersAtRuntime', !pkg.dependencies && ['react', 'react-native', 'react-native-reanimated', 'react-native-worklets'].every((p) => pkg.peerDependencies[p]) && Object.keys(pkg.peerDependencies).length === 4 + optional.length);
@@ -88,8 +88,8 @@ const oaf = json('themes/oaf.tokens.json');
   rmSync(made, { force: true });
   check('build', 'theThemeCommand', uiPkg.bin?.['fluxus-native-theme'] === './bin/native-theme.mjs' && uiPkg.files.includes('bin') && same && spawnSync('node', [join(ui, 'bin/native-theme.mjs')], { encoding: 'utf8' }).status === 2);
   // What needs another library is an entry of its own, and the main one never imports it.
-  const main = files.filter((f) => !['icon.tsx', 'screen.tsx', 'blur.tsx'].includes(f)).map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
-  check('package', 'optionalLibrariesOnlyInTheirEntries', optional.join() === 'expo-blur,react-native-safe-area-context,react-native-svg' && !/react-native-svg|react-native-safe-area-context|expo-blur|\.\/icon'|\.\/screen'|\.\/blur'/.test(main) && pkg.exports['./icon'] === './src/icon.tsx' && pkg.exports['./screen'] === './src/screen.tsx' && pkg.exports['./blur'] === './src/blur.tsx');
+  const main = files.filter((f) => !['icon.tsx', 'screen.tsx', 'blur.tsx', 'audio.tsx'].includes(f)).map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
+  check('package', 'optionalLibrariesOnlyInTheirEntries', optional.join() === 'expo-audio,expo-blur,react-native-safe-area-context,react-native-svg' && !/react-native-svg|react-native-safe-area-context|expo-blur|expo-audio|\.\/icon'|\.\/screen'|\.\/blur'|\.\/audio'/.test(main) && pkg.exports['./icon'] === './src/icon.tsx' && pkg.exports['./screen'] === './src/screen.tsx' && pkg.exports['./blur'] === './src/blur.tsx' && pkg.exports['./audio'] === './src/audio.tsx');
   // Rows of a list carry no animated view, and nothing animates a layout property: only Disclosure, its height (SPEC §15.8).
   const animated = (text) => [...text.matchAll(/useAnimatedStyle\(([\s\S]*?)\);\n/g)].map((m) => m[1]);
   const layout = /\b(width|height|top|bottom|left|right|start|end|margin\w*|padding\w*|flex\w*):/;
@@ -107,6 +107,9 @@ const oaf = json('themes/oaf.tokens.json');
   // What opens above is a window of React Native, with no library for it, and Back closes every one.
   const overlay = readFileSync(join(native, 'src/overlay.tsx'), 'utf8');
   check('package', 'overlaysAreOneModal', (src.match(/<Modal\b/g) ?? []).length === 1 && /<Modal transparent visible animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose=\{onClose\}/.test(overlay) && /onAccessibilityEscape=\{onClose\}/.test(overlay) && !/bottom-sheet|react-native-modal|portal/i.test(JSON.stringify(pkg)));
+  // What the first app asked for (SPEC §15.10): the screen gives its ScrollView and keeps its padding, and a bubble is a plain view.
+  const read = (f) => readFileSync(join(native, 'src', f), 'utf8');
+  check('package', 'whatTheFirstAppAskedFor', /\{\.\.\.scrollProps\} ref=\{scrollRef\} contentContainerStyle=\{\[inner, scrollProps\?\.contentContainerStyle\]\}/.test(read('screen.tsx')) && /role="link"/.test(read('Link.tsx')) && !/reanimated/.test(read('Bubble.tsx')) && !/expo-audio/.test(read('AudioPlayer.tsx')) && /from 'expo-audio'/.test(read('audio.tsx')));
   // The slider takes the touch with React Native's responder: no gesture library, whatever its version.
   check('package', 'noGestureLibrary', !/gesture-handler/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')) && !pkg.peerDependencies['react-native-gesture-handler']);
   // React Native cannot animate a blur on a phone: `filter` is only set for the browser.
@@ -121,7 +124,7 @@ const oaf = json('themes/oaf.tokens.json');
     report = JSON.parse(jest.stdout.slice(jest.stdout.indexOf('{')));
   } catch {}
   results.jest = { passed: report.numPassedTests, failed: report.numFailedTests, total: report.numTotalTests };
-  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 70);
+  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 75);
 }
 
 const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
