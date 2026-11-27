@@ -107,9 +107,9 @@ const oaf = json('themes/oaf.tokens.json');
   // What opens above is a window of React Native, with no library for it, and Back closes every one.
   const overlay = readFileSync(join(native, 'src/overlay.tsx'), 'utf8');
   check('package', 'overlaysAreOneModal', (src.match(/<Modal\b/g) ?? []).length === 1 && /<Modal transparent visible animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose=\{onClose\}/.test(overlay) && /onAccessibilityEscape=\{onClose\}/.test(overlay) && !/bottom-sheet|react-native-modal|portal/i.test(JSON.stringify(pkg)));
-  // What the first app asked for (SPEC §15.10): the screen gives its ScrollView and keeps its padding, and a bubble is a plain view.
+  // What the first app asked for (SPEC §15.10, §15.11): the screen gives its ScrollView and keeps its padding, a link waits as the rest does, and a bubble is a plain view.
   const read = (f) => readFileSync(join(native, 'src', f), 'utf8');
-  check('package', 'whatTheFirstAppAskedFor', /\{\.\.\.scrollProps\} ref=\{scrollRef\} contentContainerStyle=\{\[inner, scrollProps\?\.contentContainerStyle\]\}/.test(read('screen.tsx')) && /role="link"/.test(read('Link.tsx')) && !/reanimated/.test(read('Bubble.tsx')) && !/expo-audio/.test(read('AudioPlayer.tsx')) && /from 'expo-audio'/.test(read('audio.tsx')));
+  check('package', 'whatTheFirstAppAskedFor', /\{\.\.\.scrollProps\} ref=\{scrollRef\} contentContainerStyle=\{\[inner, scrollProps\?\.contentContainerStyle\]\}/.test(read('screen.tsx')) && /role="link"/.test(read('Link.tsx')) && /useAsyncPress<void>\(/.test(read('Link.tsx')) && !/reanimated/.test(read('Bubble.tsx')) && !/expo-audio/.test(read('AudioPlayer.tsx')) && /from 'expo-audio'/.test(read('audio.tsx')));
   // The slider takes the touch with React Native's responder: no gesture library, whatever its version.
   check('package', 'noGestureLibrary', !/gesture-handler/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')) && !pkg.peerDependencies['react-native-gesture-handler']);
   // React Native cannot animate a blur on a phone: `filter` is only set for the browser.
@@ -124,7 +124,7 @@ const oaf = json('themes/oaf.tokens.json');
     report = JSON.parse(jest.stdout.slice(jest.stdout.indexOf('{')));
   } catch {}
   results.jest = { passed: report.numPassedTests, failed: report.numFailedTests, total: report.numTotalTests };
-  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 75);
+  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 76);
 }
 
 const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);

@@ -431,7 +431,8 @@ function Chat({ scroll }: { scroll: Scroll }) {
         <Button testID="reply" variant="primary" onPress={reply}>
           Responder
         </Button>
-        <Link testID="web" href="https://example.org/pagos">
+        {/* What its press returns takes a while: the link waits for it, faded. */}
+        <Link testID="web" onPress={() => later(1500)}>
           Hazlo en la web
         </Link>
       </Row>

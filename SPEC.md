@@ -166,7 +166,7 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Listos para publicar (hecho, 2026-11-27):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
 - **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
-- **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. Ver §15.10.
+- **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. `Link` espera la promesa de su pulsación. Ver §15.10 y §15.11.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
 - **Fluxus para React Native, catálogo competitivo, tanda 2 (hecho, 2026-11-27; sin ver en un teléfono):** los formularios: `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `TextArea` y `SearchField`. `Select` pasa a la tanda 3. Ver §15.7.
 - **Fluxus para React Native, la espera y el relevo (hecho, 2026-11-27; Jhonny lo vio):** lo pulsado que espera se llena desde el dedo, y el contenido que cambia se disuelve y condensa, con desenfoque. Ver §15.6.
@@ -4064,6 +4064,50 @@ Lo que queda sin comprobar o abierto:
 8. **Las cifras del tiempo usan `tabular-nums`,** para que el texto no cambie de ancho al correr. Depende de que la letra de la app las tenga; con la letra del sistema no lo he visto en un teléfono.
 9. **El triángulo no se invierte en idiomas de derecha a izquierda.** Es a propósito: los controles de reproducción no se invierten.
 10. **Con `scrollProps` la app puede cambiar `keyboardShouldPersistTaps` y los otros dos ajustes de teclado** de `Screen`. Es a propósito; el relleno es lo único que no puede quitar.
+
+### 15.11 `Link` espera lo que devuelve su pulsación (2026-11-27)
+
+Pedido del chat de ALBA, anotado en `colombia-estudia/apps/mobile/src/ui/WebLink.tsx:8`: «`Link` no espera la promesa de `onPress`». Su enlace abre la web en el navegador de la app, y esa llamada devuelve una promesa que en iOS acaba al cerrarlo (`WebLink.tsx:5-6`). Hoy la descarta con `void` (`WebLink.tsx:10`).
+
+Es la única pieza que se pulsa y no espera: botón, tarjeta, fila, pestaña y opción ya lo hacen (§15.6).
+
+**Diseño.**
+
+- **`onPress` puede devolver una promesa.** Hasta que acaba, el enlace no acepta otra pulsación y dice que está ocupado (`aria-busy`).
+- **Mientras espera se queda atenuado,** con la misma opacidad que tiene pulsado. Es el estado de pulsado que dura: no aparece nada nuevo y nada se mueve.
+  - **No lleva el relleno que nace del dedo** de las otras piezas. El relleno necesita una caja que lo recorte, y un enlace dentro de una frase es texto anidado, sin caja. Los dos enlaces se comportan igual.
+  - Por eso tampoco necesita el retardo de 150 ms: la atenuación ya está puesta desde que el dedo toca.
+- **Si la promesa falla, vuelve a su estado normal.** El rechazo no sale del enlace: la app tiene su propio `catch`, como en el resto (§15.9).
+- **`href` espera igual:** abrir la dirección también devuelve una promesa, y dos pulsaciones seguidas ya no la abren dos veces.
+- **Usa `useAsyncPress`,** lo mismo que las demás piezas. No hay código nuevo de espera.
+- **La versión sigue en 0.2.0:** todavía no está publicada (`npm view @fluxus-ui/native version` da 0.1.0).
+
+**Lo construido.**
+
+| Fichero | Qué cambia |
+|---|---|
+| `packages/native/src/Link.tsx` | `onPress` admite una promesa. Con `useAsyncPress`, mientras espera lleva `aria-busy`, `disabled` y la opacidad de pulsado, suelto o dentro de una frase |
+| `packages/native/__tests__/native.test.tsx` | Una prueba nueva: espera, una sola llamada con dos pulsaciones, vuelta al acabar y al fallar, y `href` abierto una vez |
+| `examples/native/App.tsx` | «Hazlo en la web», en la vista «Chat», tarda 1,5 s |
+| `verify-native.mjs`, `packages/native/README.md` | La comprobación `whatTheFirstAppAskedFor` exige `useAsyncPress` en `Link`; el README lo cuenta |
+
+**Cómo se comprobó.**
+
+- `tsc` sin errores en el paquete y en el ejemplo. Jest, 76 de 76. `node verify-native.mjs`, 28 de 28.
+- **En un navegador** (el ejemplo para web, Chromium sin pantalla, claro y oscuro): el enlace suelto pasa a `aria-busy="true"`, `aria-disabled="true"` y opacidad 0,6 mientras espera, y vuelve al acabar. Mide 105 px y está en el mismo sitio antes, durante y después. Sin errores en la consola.
+
+**Auditoría.**
+
+1. **Un defecto mío de la entrega de §15.10, corregido aquí.** `Link` llamaba a `void Linking.openURL(href)`: si la dirección no se podía abrir, el rechazo quedaba sin atender. Ahora pasa por la misma espera y no sale del enlace.
+   - La consecuencia es que una dirección que no se abre falla en silencio. La app que tenga que contarlo usa `onPress`, con su `catch`.
+2. **La segunda pulsación se descarta dentro del enlace,** además de con `disabled`. En Jest, una pulsación sobre el enlace en frase mientras esperaba volvía a llamar a `onPress`, con `disabled` puesto. En React Native un texto con `disabled` no se pulsa (`react-native/Libraries/Text/Text.js:150-154`), pero no lo he visto en un teléfono, así que el enlace no depende de eso.
+3. **Dos toques dentro del mismo fotograma podrían pasar los dos:** el estado de espera no se ha pintado todavía. Les pasa igual a las demás piezas que esperan.
+4. **La atenuación del enlace en frase es opacidad sobre texto anidado.** React Native la aplica en iOS (`ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm:170-172`) y en Android (`ReactAndroid/src/main/java/com/facebook/react/views/text/TextLayoutManager.kt:306-307`). Leído en el código, sin ver en un teléfono.
+5. **En el navegador solo se vio esperar al enlace suelto.** El de la frase abre una dirección, y en web esa promesa acaba en el acto. Sus estados los cubre Jest.
+6. **Un fallo no deja señal propia:** el enlace vuelve a su estado normal. Las otras piezas vacían el relleno hacia el dedo (§15.9); aquí no hay relleno.
+7. **Mientras espera, el lector de pantalla lo da por desactivado y ocupado,** como la fila (`packages/native/src/ListItem.tsx:55`, `:66`).
+8. **En la app de ALBA la espera solo dura en iOS:** según su propio comentario, la promesa acaba al cerrar el navegador «en iOS» (`colombia-estudia/apps/mobile/src/ui/WebLink.tsx:5`). Qué hace en Android no lo he comprobado.
+9. **El enlace en frase sigue sin señal al pulsarlo** (`suppressHighlighting`); solo se atenúa si espera. Ya era así en §15.10.
 
 ## 16. Publicación en npm
 

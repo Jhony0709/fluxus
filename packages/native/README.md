@@ -54,7 +54,7 @@ A notice of `useToast` called while one of them is open is painted inside it too
 
 `Screen` with `scroll` gives its `ScrollView`: `scrollRef` to take it somewhere (`scrollToEnd` in a chat), `scrollProps` for what else it takes (`onScroll`). Its padding stays the one of the theme.
 
-`Link` is a link in text: alone, with a target of 44 points; `inline`, inside a sentence. It opens `href` with the system, or calls `onPress` (the browser of the app, a screen). `Bubble` is a message of a chat, on the side of who wrote it (`side="start"` or `"end"`), with `author` and `meta`.
+`Link` is a link in text: alone, with a target of 44 points; `inline`, inside a sentence. It opens `href` with the system, or calls `onPress` (the browser of the app, a screen). If `onPress` returns a promise the link waits for it: faded, and taking no other press. `Bubble` is a message of a chat, on the side of who wrote it (`side="start"` or `"end"`), with `author` and `meta`.
 
 `AudioPlayer` is a button, how far it is and the time; it plays nothing by itself (`playing`, `position`, `duration`, `onToggle`, `onSeek`, and `loading` while the sound is not here yet). `<Audio source={…} labels={{ play, pause }} />`, from `@fluxus-ui/native/audio`, is the same playing with `expo-audio`: it waits from the press until the sound comes, and tells `onError` if it cannot.
 

@@ -1371,6 +1371,52 @@ describe('what the first app asked for', () => {
     open.mockRestore();
   });
 
+  it('Link waits for what its press returns: faded, busy and taking no other press, alone or in a sentence', async () => {
+    const settle: Record<string, { ok: () => void; no: () => void }> = {};
+    const press = (name: string) => jest.fn(() => new Promise<void>((ok, no) => (settle[name] = { ok, no: () => no(new Error('no')) })));
+    const [alone, inline] = [press('alone'), press('inline')];
+    const open = jest.spyOn(ReactNative.Linking, 'openURL').mockResolvedValue(undefined as never);
+    await wrap(
+      <>
+        <Link testID="alone" onPress={alone}>
+          Hazlo en la web
+        </Link>
+        <Text>
+          Lee el{' '}
+          <Link inline testID="inline" href="https://example.org/reglamento" onPress={inline}>
+            reglamento
+          </Link>
+          .
+        </Text>
+      </>,
+    );
+    const state = (id: string) => {
+      const el = screen.getByTestId(id);
+      return [!!busy(el), !!(el.props.accessibilityState?.disabled ?? el.props['aria-disabled'] ?? el.props.disabled), flat(el.props.style).opacity ?? 1];
+    };
+    expect([state('alone'), state('inline')]).toEqual([[false, false, 1], [false, false, 1]]);
+    await fireEvent.press(screen.getByTestId('alone'));
+    await fireEvent.press(screen.getByTestId('alone'));
+    expect(alone).toHaveBeenCalledTimes(1);
+    expect([state('alone'), state('inline')]).toEqual([[true, true, 0.6], [false, false, 1]]);
+    await act(async () => settle.alone?.ok());
+    expect(state('alone')).toEqual([false, false, 1]);
+    // It failed: it is a link again, and the rejection goes no further.
+    await fireEvent.press(screen.getByTestId('alone'));
+    await act(async () => settle.alone?.no());
+    expect(state('alone')).toEqual([false, false, 1]);
+    await fireEvent.press(screen.getByTestId('alone'));
+    expect(alone).toHaveBeenCalledTimes(3);
+    // In a sentence, and with an address: it waits for both, and opens the address once.
+    await fireEvent.press(screen.getByTestId('inline'));
+    await fireEvent.press(screen.getByTestId('inline'));
+    expect([inline.mock.calls.length, open.mock.calls.length]).toEqual([1, 1]);
+    expect(state('inline')).toEqual([true, true, 0.6]);
+    await act(async () => settle.inline?.ok());
+    expect(state('inline')).toEqual([false, false, 1]);
+    open.mockRestore();
+  });
+
   it('Bubble is on the side of who wrote it, with who above and when below, and is a plain view', async () => {
     const t = themeOf('base', 'light');
     await wrap(
