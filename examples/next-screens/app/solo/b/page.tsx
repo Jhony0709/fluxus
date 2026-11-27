@@ -1,4 +1,4 @@
-import { Cell } from '@fluxus/react/markup';
+import { Cell } from '@fluxus-ui/react/markup';
 import { StageLink } from '@/components/StageLink';
 export const dynamic = 'force-dynamic';
 export default function SoloB() {

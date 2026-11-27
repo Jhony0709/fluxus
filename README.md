@@ -6,16 +6,16 @@
 
 | Paquete | Estado | Descripción |
 |---|---|---|
-| `@fluxus/core` | ✅ v0.12 | Core en TypeScript puro, cero dependencias, opera sobre el DOM |
-| `@fluxus/react` | ✅ v0.12 | Hooks y componentes (`'use client'`) |
-| `@fluxus/ui` | 🚧 v0.18 | Capa de interfaz. Hoy: tokens con temas como datos (`docs/tokens.html`); layouts configurables por usuario (`docs/layout.html`); navegación: barra lateral plegable, cabecera, barra inferior, pestañas y migas (`docs/navigation.html`); átomos: botones, insignias, indicador de carga y progreso (`docs/atoms.html`); formularios: campos, selección, casillas e interruptores (`docs/forms.html`); y lo que se abre: tooltip, menú, diálogo y desplegable (`docs/overlays.html`). El resto, en camino (SPEC §14) |
-| `@fluxus/vue` | 🔜 | Directivas y componentes |
-| `@fluxus/svelte` | 🔜 | Actions y transitions |
+| `@fluxus-ui/core` | ✅ v0.12 | Core en TypeScript puro, cero dependencias, opera sobre el DOM |
+| `@fluxus-ui/react` | ✅ v0.12 | Hooks y componentes (`'use client'`) |
+| `@fluxus-ui/ui` | 🚧 v0.18 | Capa de interfaz. Hoy: tokens con temas como datos (`docs/tokens.html`); layouts configurables por usuario (`docs/layout.html`); navegación: barra lateral plegable, cabecera, barra inferior, pestañas y migas (`docs/navigation.html`); átomos: botones, insignias, indicador de carga y progreso (`docs/atoms.html`); formularios: campos, selección, casillas e interruptores (`docs/forms.html`); y lo que se abre: tooltip, menú, diálogo y desplegable (`docs/overlays.html`). El resto, en camino (SPEC §14) |
+| `@fluxus-ui/vue` | 🔜 | Directivas y componentes |
+| `@fluxus-ui/svelte` | 🔜 | Actions y transitions |
 
 ## Los tres recursos del MVP
 
 ```ts
-import { createMorph, staggerIn, attachPress } from '@fluxus/core';
+import { createMorph, staggerIn, attachPress } from '@fluxus-ui/core';
 
 // 1) Morph de contenedor — la tarjeta se estira y transforma su contenido
 const morph = createMorph(container, { spring: 'smooth' });
@@ -36,7 +36,7 @@ const press = attachPress(button, { spring: 'snappy' });
 ## Valores y controles
 
 ```ts
-import { createSwap, createCounter, attachSwitch, attachIndicator, attachMenu, attachDialog } from '@fluxus/core';
+import { createSwap, createCounter, attachSwitch, attachIndicator, attachMenu, attachDialog } from '@fluxus-ui/core';
 
 createSwap(statusEl).to('En curso');            // un valor releva al anterior
 createCounter(viewsEl, { value: 1284 }).set(1321); // las cifras ruedan
@@ -47,7 +47,7 @@ attachDialog(trigger, dialogEl);                // un <dialog> modal que crece d
 ```
 
 ```tsx
-import { Swap, Counter, Switch, useIndicator, useMenu } from '@fluxus/react';
+import { Swap, Counter, Switch, useIndicator, useMenu } from '@fluxus-ui/react';
 
 <Swap direction="up">{status}</Swap>
 <Counter value={views} />
@@ -61,7 +61,7 @@ Solo pagas lo que importas: un control suelto pesa entre 2 y 3,5 kB (min+gzip) y
 El layout es un dato; al cambiarlo, las células viajan, se dividen o se fusionan. Dividir, fusionar y añadir una caja es líquido: la caja nueva brota como una gota, por un cuello que se afina y se rompe, y después se infla (mitosis). La membrana es un trazado SVG por color, sin filtros: dibuja también el borde y la sombra de las tarjetas. El contenido se coloca desde el primer fotograma como va a quedar: el texto no cambia de líneas mientras su tarjeta cambia de tamaño.
 
 ```tsx
-import { Cells, Cell, FluxusLayout } from '@fluxus/react';
+import { Cells, Cell, FluxusLayout } from '@fluxus-ui/react';
 
 <Cells className="grid">
   {panels.map((p) => (
@@ -78,7 +78,7 @@ import { Cells, Cell, FluxusLayout } from '@fluxus/react';
 Dentro de una célula, lo que lleva nombre conserva su identidad: viaja y cambia de tamaño desde donde estaba en vez de disolverse, aunque el contenido cambie de estructura o de pantalla.
 
 ```tsx
-import { Cell, Part } from '@fluxus/react';
+import { Cell, Part } from '@fluxus-ui/react';
 
 <Cell id={ep.id} className="card">
   <Part id="icon" className="icon" />
@@ -111,22 +111,22 @@ El motor de las células es más de la mitad de la librería. Las entradas por s
 
 ```tsx
 // Server component: no envía JavaScript al cliente
-import { Cell, Part, Bone } from '@fluxus/react/markup';
+import { Cell, Part, Bone } from '@fluxus-ui/react/markup';
 
 // Client component: el motor se descarga al montar el primer <Cells>
-import { Cells, Skeleton, preloadCells } from '@fluxus/react/lazy';
-import { usePress, Swap } from '@fluxus/react/base';
+import { Cells, Skeleton, preloadCells } from '@fluxus-ui/react/lazy';
+import { usePress, Swap } from '@fluxus-ui/react/base';
 ```
 
 | Entrada | Qué trae |
 |---|---|
-| `@fluxus/core` · `@fluxus/react` | Todo. |
-| `@fluxus/core/base` · `@fluxus/react/base` | Todo menos las células. |
-| `@fluxus/core/cells` | `createCellLayout`, para `import()`. |
-| `@fluxus/react/lazy` | Las células con el motor en diferido. |
-| `@fluxus/react/markup` | `Cell`, `Part` y `Bone` sin `'use client'`. |
+| `@fluxus-ui/core` · `@fluxus-ui/react` | Todo. |
+| `@fluxus-ui/core/base` · `@fluxus-ui/react/base` | Todo menos las células. |
+| `@fluxus-ui/core/cells` | `createCellLayout`, para `import()`. |
+| `@fluxus-ui/react/lazy` | Las células con el motor en diferido. |
+| `@fluxus-ui/react/markup` | `Cell`, `Part` y `Bone` sin `'use client'`. |
 
-Una página con células baja de 16,2 kB a 3,1 kB de primera carga, con 13,7 kB después (min+gzip, sin React). En Next.js, importa `Cell` y `Part` desde `/markup` en los server components: desde `@fluxus/react` Next envía al cliente todos los hooks y controles. Con `/lazy`, un cambio declarativo anterior a la llegada del motor no se anima; `layoutTo` espera.
+Una página con células baja de 16,2 kB a 3,1 kB de primera carga, con 13,7 kB después (min+gzip, sin React). En Next.js, importa `Cell` y `Part` desde `/markup` en los server components: desde `@fluxus-ui/react` Next envía al cliente todos los hooks y controles. Con `/lazy`, un cambio declarativo anterior a la llegada del motor no se anima; `layoutTo` espera.
 
 ## Esqueletos
 
@@ -136,8 +136,8 @@ El esqueleto de una pantalla es otro layout con los mismos bloques y huesos dond
 // app/episodios/[id]/loading.tsx, dentro del escenario
 'use client';
 import { useParams } from 'next/navigation';
-import { Skeleton } from '@fluxus/react';
-import { Bone, Cell, Part } from '@fluxus/react/markup';
+import { Skeleton } from '@fluxus-ui/react';
+import { Bone, Cell, Part } from '@fluxus-ui/react/markup';
 
 export default function Loading() {
   const { id } = useParams<{ id: string }>();
@@ -158,7 +158,7 @@ export default function Loading() {
 
 ```bash
 pnpm install
-pnpm build                  # compila @fluxus/core y @fluxus/react (ESM + CJS + tipos)
+pnpm build                  # compila @fluxus-ui/core y @fluxus-ui/react (ESM + CJS + tipos)
 pnpm typecheck
 node build-playground.mjs   # genera playground/index.html
 node verify.mjs             # morph, stagger y press

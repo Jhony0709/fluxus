@@ -1,5 +1,5 @@
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode, type RefObject } from 'react';
-import { preloadCells, useCellLayout } from '@fluxus/react/lazy';
+import { preloadCells, useCellLayout } from '@fluxus-ui/react/lazy';
 import { Button, type ButtonProps } from './atoms';
 
 export interface ConfirmButtonProps {

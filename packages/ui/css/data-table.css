@@ -1,4 +1,4 @@
-/* @fluxus/ui — data table (SPEC §14.48). */
+/* Fluxus — data table (SPEC §14.48). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

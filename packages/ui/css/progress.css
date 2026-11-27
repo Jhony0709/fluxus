@@ -1,4 +1,4 @@
-/* @fluxus/ui — progress (SPEC §14.19). The value is --fx-progress, from 0 to 1: the server writes it, a spring moves it. */
+/* Fluxus — progress (SPEC §14.19). The value is --fx-progress, from 0 to 1: the server writes it, a spring moves it. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

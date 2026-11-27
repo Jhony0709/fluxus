@@ -10,14 +10,14 @@ const ui = join(root, 'packages/ui');
 execFileSync('node', ['scripts/build-styles.mjs'], { cwd: ui, stdio: 'inherit' });
 const src = (pkg, file) => `${join(root, 'packages', pkg, 'src', file)}`;
 const aliases = {
-  '@fluxus/core/base': src('core', 'base.ts'),
-  '@fluxus/core/cells': src('core', 'cells.ts'),
-  '@fluxus/core': src('core', 'index.ts'),
-  '@fluxus/react/base': src('react', 'base.ts'),
-  '@fluxus/react/lazy': src('react', 'lazy.ts'),
-  '@fluxus/react/markup': src('react', 'markup.tsx'),
-  '@fluxus/icons/react': src('icons', 'react.tsx'),
-  '@fluxus/icons': src('icons', 'index.ts'),
+  '@fluxus-ui/core/base': src('core', 'base.ts'),
+  '@fluxus-ui/core/cells': src('core', 'cells.ts'),
+  '@fluxus-ui/core': src('core', 'index.ts'),
+  '@fluxus-ui/react/base': src('react', 'base.ts'),
+  '@fluxus-ui/react/lazy': src('react', 'lazy.ts'),
+  '@fluxus-ui/react/markup': src('react', 'markup.tsx'),
+  '@fluxus-ui/icons/react': src('icons', 'react.tsx'),
+  '@fluxus-ui/icons': src('icons', 'index.ts'),
 };
 const bundle = execFileSync(
   'npx',
@@ -52,7 +52,7 @@ h2{font-size:var(--fx-type-heading-size);font-weight:var(--fx-type-heading-weigh
 </head>
 <body>
 <main class="c-page">
-<header class="c-section"><h1>Combobox</h1><p class="c-lead"><code>@fluxus/ui</code> ${version}. Un campo que filtra una lista mientras se escribe, sin distinguir mayúsculas ni tildes; lo que envía es siempre una de sus opciones (SPEC §14.45).</p></header>
+<header class="c-section"><h1>Combobox</h1><p class="c-lead"><code>@fluxus-ui/ui</code> ${version}. Un campo que filtra una lista mientras se escribe, sin distinguir mayúsculas ni tildes; lo que envía es siempre una de sus opciones (SPEC §14.45).</p></header>
 ${section('combo', 'Buscar y elegir', 'Flechas para moverse, Enter para elegir, Escape para cerrar. Al salir del campo vuelve el texto de la elegida.')}
 ${section('right', 'Contra el borde derecho', 'Una lista más ancha que su campo no se sale de la ventana.')}
 <div style="block-size:60vh"></div>

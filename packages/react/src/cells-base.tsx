@@ -1,6 +1,6 @@
 'use client';
 /**
- * @fluxus/react — cell layouts, without the engine.
+ * @fluxus-ui/react — cell layouts, without the engine.
  *
  * `<Cells>` is a container that never jumps: whenever a render changes which
  * cells it holds, where they sit or how big they are, every cell travels to
@@ -38,7 +38,7 @@ import {
   type SkeletonHandle,
   type SkeletonOptions,
   type StaggerOptions,
-} from '@fluxus/core/base';
+} from '@fluxus-ui/core/base';
 import { useIsomorphicLayoutEffect } from './iso';
 
 import { Cell } from './markup';

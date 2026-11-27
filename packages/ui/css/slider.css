@@ -1,4 +1,4 @@
-/* @fluxus/ui — slider (SPEC §14.46). A native range over a drawn one: --fx-slider (0 → 1) moves what is drawn. */
+/* Fluxus — slider (SPEC §14.46). A native range over a drawn one: --fx-slider (0 → 1) moves what is drawn. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

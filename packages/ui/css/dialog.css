@@ -1,4 +1,4 @@
-/* @fluxus/ui — dialog (SPEC §14.24). A native <dialog>; attachDialog grows it out of what opened it. */
+/* Fluxus — dialog (SPEC §14.24). A native <dialog>; attachDialog grows it out of what opened it. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

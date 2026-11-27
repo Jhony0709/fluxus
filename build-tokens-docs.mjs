@@ -1,4 +1,4 @@
-// Builds @fluxus/ui and its tokens page: docs/tokens.html, self-contained.
+// Builds @fluxus-ui/ui and its tokens page: docs/tokens.html, self-contained.
 // verify-tokens.mjs checks what this writes.
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -9,9 +9,9 @@ const root = dirname(fileURLToPath(import.meta.url));
 const ui = join(root, 'packages/ui');
 const run = (cwd, ...args) => execFileSync('npx', args, { cwd, stdio: 'inherit' });
 run(join(root, 'packages/core'), 'tsup', '--silent');
-// @fluxus/ui draws its icons with @fluxus/icons (SPEC §14.37).
+// @fluxus-ui/ui draws its icons with @fluxus-ui/icons (SPEC §14.37).
 run(join(root, 'packages/icons'), 'tsup', '--silent');
-// The harness of the React suites imports @fluxus/react from its dist.
+// The harness of the React suites imports @fluxus-ui/react from its dist.
 run(join(root, 'packages/react'), 'tsup', '--silent');
 run(ui, 'tsup', '--silent');
 execFileSync('node', ['scripts/build-tokens.mjs'], { cwd: ui, stdio: 'inherit' });
@@ -149,7 +149,7 @@ th{font-size:var(--fx-type-caption-size);color:var(--fx-text-muted);font-weight:
 <body>
 <div class="t-shell">
 <h1>Tokens</h1>
-<p class="t-lead"><code>@fluxus/ui</code> ${version}. El aspecto es un dato: cada valor de esta página es un token, y un tema solo dice en qué se diferencia de la base. Cambia el modo, el tema o el acento: los colores cruzan, nada salta.</p>
+<p class="t-lead"><code>@fluxus-ui/ui</code> ${version}. El aspecto es un dato: cada valor de esta página es un token, y un tema solo dice en qué se diferencia de la base. Cambia el modo, el tema o el acento: los colores cruzan, nada salta.</p>
 <div class="t-panel">
 <div class="t-field"><span class="t-label">Modo</span>${seg(['mode', 'Modo'], [['system', 'Sistema', true], ['light', 'Claro'], ['dark', 'Oscuro']])}</div>
 <div class="t-field"><span class="t-label">Tema</span>${seg(['theme', 'Tema'], names.map((name, i) => [name, name, i === 0]))}</div>
@@ -164,7 +164,7 @@ th{font-size:var(--fx-type-caption-size);color:var(--fx-text-muted);font-weight:
 <div class="t-card" data-fx-cell="d"><h3>Densidad</h3><p>Cambia alturas y espacios, así que es un cambio de layout: lo anima el motor de células.</p></div>
 </div>
 ${tables}
-<section class="t-section"><h2>Movimiento</h2><p class="t-note">Salen de <code>@fluxus/core</code> y van en un solo sentido: un tema no los cambia. Los springs no existen en CSS.</p><div class="t-scroll"><table><tbody>${motionRows}</tbody></table></div></section>
+<section class="t-section"><h2>Movimiento</h2><p class="t-note">Salen de <code>@fluxus-ui/core</code> y van en un solo sentido: un tema no los cambia. Los springs no existen en CSS.</p><div class="t-scroll"><table><tbody>${motionRows}</tbody></table></div></section>
 <section class="t-section"><h2>Lo que comprueba el validador</h2><p class="t-note">Contraste de cada par del contrato, por tema y modo. Un tema que no llega al mínimo no se construye.</p><div class="t-scroll"><table><thead><tr><th>Par</th><th>Mínimo</th>${names.map((name) => `<th>${name} claro</th><th>${name} oscuro</th>`).join('')}</tr></thead><tbody>${pairs}</tbody></table></div></section>
 </div>
 <script>${bundle}</script>

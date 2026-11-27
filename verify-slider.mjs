@@ -1,4 +1,4 @@
-// Checks docs/slider.html: the slider of @fluxus/ui and attachSlider of the core (SPEC §14.46).
+// Checks docs/slider.html: the slider of @fluxus-ui/ui and attachSlider of the core (SPEC §14.46).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -30,10 +30,10 @@ const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 {
   const forms = read('src/react/forms.tsx');
   // As RadioGroup, FileDrop and Combobox: on forms.tsx without them, what it gains with it alone.
-  const head = forms.slice(0, forms.indexOf('export interface RadioOption')).replace(/^import \{[^}]*\} from '@fluxus\/core\/base';\n/m, '');
-  const size = (src) => gz(esbuild(src, '--external:@fluxus/*', '--sourcefile=forms.tsx'));
+  const head = forms.slice(0, forms.indexOf('export interface RadioOption')).replace(/^import \{[^}]*\} from '@fluxus-ui\/core\/base';\n/m, '');
+  const size = (src) => gz(esbuild(src, '--external:@fluxus-ui/*', '--sourcefile=forms.tsx'));
   results.weight = {
-    slider: size("import { attachSlider, type SliderHandle } from '@fluxus/core/base';\n" + head + forms.slice(forms.indexOf('export interface SliderProps'), forms.indexOf('export interface DatePickerProps'))) - size(head),
+    slider: size("import { attachSlider, type SliderHandle } from '@fluxus-ui/core/base';\n" + head + forms.slice(forms.indexOf('export interface SliderProps'), forms.indexOf('export interface DatePickerProps'))) - size(head),
     attachSlider: gz(esbuild(`export { attachSlider } from './packages/core/src/base.ts';`, '--loader=ts')),
     css: gz(readFileSync(join(ui, 'css/slider.css'))),
   };
@@ -50,7 +50,7 @@ let serverMarkup;
   const dir = mkdtempSync(join(tmpdir(), 'fx-slider-'));
   const src = (pkg, file) => join(root, 'packages', pkg, 'src', file);
   const out = join(dir, 'server.mjs');
-  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus/icons=${src('icons', 'index.ts')}`], {
+  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus-ui/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus-ui/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus-ui/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus-ui/icons=${src('icons', 'index.ts')}`], {
     cwd: root,
     input: `export { Slider, Field } from './packages/ui/src/react/index.ts';`,
   });

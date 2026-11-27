@@ -1,4 +1,4 @@
-/* @fluxus/ui — button (SPEC §14.19). A variant only sets the properties below. */
+/* Fluxus — button (SPEC §14.19). A variant only sets the properties below. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

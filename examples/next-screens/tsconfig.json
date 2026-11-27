@@ -4,7 +4,7 @@
     "noEmit": true, "esModuleInterop": true, "module": "esnext", "moduleResolution": "bundler", "resolveJsonModule": true,
     "isolatedModules": true, "jsx": "preserve", "incremental": true, "plugins": [{ "name": "next" }],
     "baseUrl": ".",
-    "paths": { "@/*": ["./*"], "@fluxus/core": ["./vendor/fluxus-core/src/index.ts"], "@fluxus/core/*": ["./vendor/fluxus-core/src/*"], "@fluxus/react": ["./vendor/fluxus-react/src/index.ts"], "@fluxus/react/*": ["./vendor/fluxus-react/src/*"] }
+    "paths": { "@/*": ["./*"], "@fluxus-ui/core": ["./vendor/fluxus-core/src/index.ts"], "@fluxus-ui/core/*": ["./vendor/fluxus-core/src/*"], "@fluxus-ui/react": ["./vendor/fluxus-react/src/index.ts"], "@fluxus-ui/react/*": ["./vendor/fluxus-react/src/*"] }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]

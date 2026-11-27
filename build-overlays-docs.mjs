@@ -1,4 +1,4 @@
-// Builds docs/overlays.html, self-contained: tooltip, menu, dialog and disclosure of @fluxus/ui.
+// Builds docs/overlays.html, self-contained: tooltip, menu, dialog and disclosure of @fluxus-ui/ui.
 // It builds everything first (`build-forms-docs.mjs`). verify-overlays.mjs checks what this writes.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +12,7 @@ const { version } = JSON.parse(readFileSync(join(ui, 'package.json'), 'utf8'));
 const styles = readFileSync(join(ui, 'css/styles.css'), 'utf8');
 const bundle = readFileSync(join(ui, 'dist-docs/ui.global.js'), 'utf8');
 
-// What the React components render, written as HTML. The chevron is the one of @fluxus/icons (SPEC §14.37).
+// What the React components render, written as HTML. The chevron is the one of @fluxus-ui/icons (SPEC §14.37).
 const { chevron: chevronIcon, iconMarkup } = await import(pathToFileURL(join(root, 'packages/icons/dist/index.js')).href);
 const svg = (inner, w = 2) => `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
 const ICON = { copy: svg('<rect x="5" y="5" width="8" height="8" rx="1.5"/><path d="M3 10.5V4a1 1 0 0 1 1-1h6.5"/>', 1.5), archive: svg('<rect x="2.5" y="3" width="11" height="3" rx="1"/><path d="M3.5 6v6.5a1 1 0 0 0 1 1h7a1 1 0 0 0 1-1V6M6.5 9h3"/>', 1.5) };
@@ -46,7 +46,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="o-page">
-<header class="o-section"><h1>Lo que se abre</h1><p class="o-lead"><code>@fluxus/ui</code> ${version}. Cada pieza nace de lo que la abre y vuelve a ello: el tooltip es <code>attachTooltip</code>, el menú <code>attachMenu</code>, el diálogo <code>attachDialog</code>, y el cuerpo de un desplegable toma su alto con <code>createMorph</code>.</p></header>
+<header class="o-section"><h1>Lo que se abre</h1><p class="o-lead"><code>@fluxus-ui/ui</code> ${version}. Cada pieza nace de lo que la abre y vuelve a ello: el tooltip es <code>attachTooltip</code>, el menú <code>attachMenu</code>, el diálogo <code>attachDialog</code>, y el cuerpo de un desplegable toma su alto con <code>createMorph</code>.</p></header>
 
 <section class="o-section" id="tooltips"><h2>Tooltip</h2>
 <div class="o-row">${anchor(iconButton('Duplicar', 'copy', 'tt-copy'))}<div class="fx-tooltip" role="tooltip" id="tip-copy" hidden>Duplica el episodio con su guion y sus imágenes</div>${anchor(iconButton('Archivar', 'archive', 'tt-archive'))}<div class="fx-tooltip" role="tooltip" id="tip-archive" hidden>Sale del tablero; se recupera desde el archivo</div>${anchor(button('Debajo', { id: 'tt-below' }))}<div class="fx-tooltip" role="tooltip" id="tip-below" hidden>Este se abre debajo</div></div>

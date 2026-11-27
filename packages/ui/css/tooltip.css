@@ -1,4 +1,4 @@
-/* @fluxus/ui — tooltip (SPEC §14.24). attachTooltip opens it from its trigger, in the top layer. */
+/* Fluxus — tooltip (SPEC §14.24). attachTooltip opens it from its trigger, in the top layer. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

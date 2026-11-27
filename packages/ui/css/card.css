@@ -1,4 +1,4 @@
-/* @fluxus/ui — card and link card (SPEC §14.26). A surface; the cells and attachPress move it. */
+/* Fluxus — card and link card (SPEC §14.26). A surface; the cells and attachPress move it. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

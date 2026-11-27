@@ -1,4 +1,4 @@
-// Checks docs/datatable.html: the data table of @fluxus/ui, and reorder and sortRows of the core (SPEC §14.48).
+// Checks docs/datatable.html: the data table of @fluxus-ui/ui, and reorder and sortRows of the core (SPEC §14.48).
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -29,7 +29,7 @@ const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 /* ---- What is shipped ---- */
 {
   results.weight = {
-    dataTable: gz(esbuild(read('src/react/table.tsx'), '--external:@fluxus/*', '--sourcefile=table.tsx')),
+    dataTable: gz(esbuild(read('src/react/table.tsx'), '--external:@fluxus-ui/*', '--sourcefile=table.tsx')),
     reorder: gz(esbuild(`export { reorder } from './packages/core/src/base.ts';`, '--loader=ts')),
     sortRows: gz(esbuild(`export { sortRows, nextSort } from './packages/core/src/base.ts';`, '--loader=ts')),
     css: gz(readFileSync(join(ui, 'css/data-table.css'))),
@@ -49,7 +49,7 @@ let serverTitles = [];
   const dir = mkdtempSync(join(tmpdir(), 'fx-table-'));
   const src = (pkg, file) => join(root, 'packages', pkg, 'src', file);
   const out = join(dir, 'server.mjs');
-  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus/icons=${src('icons', 'index.ts')}`], {
+  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus-ui/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus-ui/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus-ui/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus-ui/icons=${src('icons', 'index.ts')}`], {
     cwd: root,
     input: `export { DataTable } from './packages/ui/src/react/index.ts';`,
   });

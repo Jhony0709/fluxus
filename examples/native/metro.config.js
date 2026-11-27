@@ -1,4 +1,4 @@
-// In the monorepo, @fluxus/native has its own copies of React, Reanimated and the rest for its tests.
+// In the monorepo, @fluxus-ui/native has its own copies of React, Reanimated and the rest for its tests.
 // An app must run one of each: these always resolve from here.
 const path = require('path');
 const { getDefaultConfig } = require('expo/metro-config');

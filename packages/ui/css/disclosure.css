@@ -1,4 +1,4 @@
-/* @fluxus/ui — disclosure (SPEC §14.24). createMorph moves the body; the button does not move. */
+/* Fluxus — disclosure (SPEC §14.24). createMorph moves the body; the button does not move. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

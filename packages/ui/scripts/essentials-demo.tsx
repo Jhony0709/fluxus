@@ -1,7 +1,7 @@
 // The page docs/essentials.html, in React (production) and StrictMode: what verify-essentials.mjs checks.
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Counter } from '@fluxus/react/base';
+import { Counter } from '@fluxus-ui/react/base';
 import { Button, Field, FileDrop, RadioGroup, Steps, type Step } from '../src/react';
 import { Avatar, DescriptionList, Message, Stat, Tag } from '../src/markup';
 

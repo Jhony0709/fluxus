@@ -1,4 +1,4 @@
-/* @fluxus/ui — badge (SPEC §14.19). A tone only sets the properties below: each pair is one the validator checks. */
+/* Fluxus — badge (SPEC §14.19). A tone only sets the properties below: each pair is one the validator checks. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

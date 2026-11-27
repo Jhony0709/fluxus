@@ -66,7 +66,7 @@ h1{font-size:var(--fx-type-title-size);font-weight:var(--fx-type-heading-weight)
 <div class="fx-shell-host">
 <div class="fx-shell" id="shell" data-fx-shell="${START.shell}" data-fx-content="${START.content}" data-fx-grid="${START.grid}" data-fx-detail="${START.detail}" data-fx-density="${START.density}">
 <div class="fx-shell__nav" data-fx-cell="fx-nav">${nav}</div>
-<header class="fx-shell__header" data-fx-cell="fx-header"><h1>Layout</h1><p class="l-lead"><code>@fluxus/ui</code> ${version} · el layout es un dato que la aplicación guarda por usuario</p></header>
+<header class="fx-shell__header" data-fx-cell="fx-header"><h1>Layout</h1><p class="l-lead"><code>@fluxus-ui/ui</code> ${version} · el layout es un dato que la aplicación guarda por usuario</p></header>
 <main class="fx-shell__main" data-fx-cell="fx-main">
 <div class="l-panel">${AXES.map(seg).join('')}</div>
 <div class="fx-grid" id="grid">${cards}</div>

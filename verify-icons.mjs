@@ -37,8 +37,8 @@ const statesOf = (def) => ['rest', ...new Set(def.parts.flatMap((p) => Object.ke
 const esbuild = (code, ...flags) => execFileSync('npx', ['esbuild', '--bundle', '--minify', '--format=esm', ...flags], { cwd: root, input: code });
 const gz = (buf) => execFileSync('gzip', ['-9c'], { input: buf }).length;
 {
-  const own = gz(esbuild(`export { attachIcon } from './packages/icons/src/attach.ts';`, '--external:@fluxus/core'));
-  const whole = gz(esbuild(`export { attachIcon } from './packages/icons/src/attach.ts';`, '--alias:@fluxus/core/base=./packages/core/src/base.ts'));
+  const own = gz(esbuild(`export { attachIcon } from './packages/icons/src/attach.ts';`, '--external:@fluxus-ui/core'));
+  const whole = gz(esbuild(`export { attachIcon } from './packages/icons/src/attach.ts';`, '--alias:@fluxus-ui/core/base=./packages/core/src/base.ts'));
   const markup = gz(esbuild(`export { iconMarkup } from './packages/icons/src/pose.ts';`));
   const each = Object.fromEntries(defs.map((d) => [d.name, gz(esbuild(`export * from './packages/icons/src/icons/${d.name}.ts';`))]));
   results.weight = { own, whole, markup, heaviest: Object.entries(each).sort((a, b) => b[1] - a[1])[0], mean: Math.round(Object.values(each).reduce((a, b) => a + b, 0) / defs.length) };
@@ -333,7 +333,7 @@ const maxStep = (frames) => Math.max(0, ...frames.slice(1).map((f, i) => Math.ma
   check('state', 'attachedToAnOpenControlItLooksOpen', results.late.bar === 'translate(1.5 0)' && results.late.arrow === 'M10.75 6.25 L9 8 L10.75 9.75');
 
   /* ---- React, under StrictMode ---- */
-  const harness = execFileSync('npx', ['esbuild', 'packages/icons/scripts/harness.tsx', '--bundle', '--minify', '--format=iife', '--alias:@fluxus/core/base=./packages/core/src/base.ts', '--define:process.env.NODE_ENV="production"', '--jsx=automatic'], { cwd: root, maxBuffer: 1 << 26 });
+  const harness = execFileSync('npx', ['esbuild', 'packages/icons/scripts/harness.tsx', '--bundle', '--minify', '--format=iife', '--alias:@fluxus-ui/core/base=./packages/core/src/base.ts', '--define:process.env.NODE_ENV="production"', '--jsx=automatic'], { cwd: root, maxBuffer: 1 << 26 });
   await page.addScriptTag({ content: harness.toString() });
   results.react = await page.evaluate(async () => {
     const host = document.createElement('div');

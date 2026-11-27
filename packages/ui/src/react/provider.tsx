@@ -42,7 +42,7 @@ export function LayoutProvider({ initial, tenant, onChange, children }: LayoutPr
         : { ...now, screens: { ...now.screens, [options.screen]: { ...now.screens?.[options.screen], ...patch } } },
     );
     // The engine the page already loads after its first paint: a transition waits for it.
-    const { layoutTransaction } = await import('@fluxus/core/cells');
+    const { layoutTransaction } = await import('@fluxus-ui/core/cells');
     await layoutTransaction(() => flushSync(() => setConfig(next)), { scheme: 'standard' });
     saved.current?.(next);
   }, []);

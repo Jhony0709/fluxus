@@ -3,7 +3,7 @@
  * radius only repaint, so their colours cross over in `duration.normal`.
  * Density and anything else that moves boxes is a layout transition, not this.
  */
-import { prefersReducedMotion, tokens } from '@fluxus/core/base';
+import { prefersReducedMotion, tokens } from '@fluxus-ui/core/base';
 
 export interface Appearance {
   /** 'system' follows the device. */

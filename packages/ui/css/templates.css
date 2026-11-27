@@ -1,4 +1,4 @@
-/* @fluxus/ui — list and detail, three panels (SPEC §14.28). Their zones are cells; the width of the host sets the tracks. */
+/* Fluxus — list and detail, three panels (SPEC §14.28). Their zones are cells; the width of the host sets the tracks. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.layout {

@@ -44,7 +44,7 @@ const own = esbuild.buildSync({
   format: 'esm',
   write: false,
   jsx: 'automatic',
-  external: ['react', 'react/jsx-runtime', '@fluxus/core', '@fluxus/core/*', '@fluxus/react', '@fluxus/react/*'],
+  external: ['react', 'react/jsx-runtime', '@fluxus-ui/core', '@fluxus-ui/core/*', '@fluxus-ui/react', '@fluxus-ui/react/*'],
 }).outputFiles[0].text;
 results.size = {
   ...Object.fromEntries(SHEETS.map((name) => [`${name}CssGzip`, gz(sheets[name])])),
@@ -58,7 +58,7 @@ check('budget', 'linkCardAndDataListUnderHalfAkB', results.size.contentJsMinGzip
 // One component at a time, as the budget of SPEC §14.6 is read.
 const piece = (name) =>
   gzipSync(
-    esbuild.buildSync({ entryPoints: [join(ui, `src/react/${name}.tsx`)], bundle: true, minify: true, format: 'esm', write: false, jsx: 'automatic', external: ['react', 'react/jsx-runtime', '@fluxus/core', '@fluxus/core/*', '@fluxus/react', '@fluxus/react/*'] }).outputFiles[0].text,
+    esbuild.buildSync({ entryPoints: [join(ui, `src/react/${name}.tsx`)], bundle: true, minify: true, format: 'esm', write: false, jsx: 'automatic', external: ['react', 'react/jsx-runtime', '@fluxus-ui/core', '@fluxus-ui/core/*', '@fluxus-ui/react', '@fluxus-ui/react/*'] }).outputFiles[0].text,
     { level: 9 },
   ).length;
 results.size.segmentedJsMinGzip = piece('segmented');
@@ -69,7 +69,7 @@ check('contract', 'nothingLoopsAndTransitionsOnlyPaint', !/@keyframes|animation\
 check('contract', 'noRowSelectsByPosition', !/:first-child|:last-child|:nth-child|:only-child/.test(all));
 check('build', 'noImportantAndInOneSheet', !all.includes('!important') && ['fx-card', 'fx-data-list', 'fx-row', 'fx-empty'].every((c) => read('css/styles.css').includes(c)));
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
-check('build', 'engineStaysLazyAndMarkupHasNoDirective', !imports('dist/react.js').some((i) => i === '@fluxus/core' || i === '@fluxus/core/cells' || i === '@fluxus/react') && !read('dist/markup.js').includes('use client'));
+check('build', 'engineStaysLazyAndMarkupHasNoDirective', !imports('dist/react.js').some((i) => i === '@fluxus-ui/core' || i === '@fluxus-ui/core/cells' || i === '@fluxus-ui/react') && !read('dist/markup.js').includes('use client'));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', SHEETS.every((s) => `./${s}.css` in pkg.exports));
 
@@ -92,7 +92,7 @@ check('build', 'entries', SHEETS.every((s) => `./${s}.css` in pkg.exports));
   const { renderToStaticMarkup: html } = local('react-dom/server');
   const M = await import(pathToFileURL(join(ui, 'dist/markup.js')).href);
   const R = await import(pathToFileURL(join(ui, 'dist/react.js')).href);
-  const { Cell } = await import(pathToFileURL(realpathSync(join(ui, 'node_modules/@fluxus/react/dist/markup.js'))).href);
+  const { Cell } = await import(pathToFileURL(realpathSync(join(ui, 'node_modules/@fluxus-ui/react/dist/markup.js'))).href);
   results.server = {
     card: html(h(M.Card, { id: 'k' }, 'x')),
     falsy: html(h(M.DataRow, { id: 'ep-3', title: 'Tres', lead: false, meta: false, actions: false })),

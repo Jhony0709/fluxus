@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState, type ComponentPropsWithoutRef, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
-import { useIndicator, useMorph } from '@fluxus/react/base';
-import type { PressOptions } from '@fluxus/core/base';
-import { sidebar } from '@fluxus/icons';
-import { Icon as LiveIcon } from '@fluxus/icons/react';
+import { useIndicator, useMorph } from '@fluxus-ui/react/base';
+import type { PressOptions } from '@fluxus-ui/core/base';
+import { sidebar } from '@fluxus-ui/icons';
+import { Icon as LiveIcon } from '@fluxus-ui/icons/react';
 import { attachNav, tabForKey } from '../nav/attach';
 import { useLayout } from './provider';
 
@@ -55,7 +55,7 @@ export const TopBar = (props: Shaped) => <Nav shape="top" {...props} />;
 /** A `<Nav>` that is a bottom bar wherever it is. */
 export const BottomBar = (props: Shaped) => <Nav shape="bottom" {...props} />;
 
-// The live `sidebar` of @fluxus/icons: it reads aria-expanded and says if the bar is open (SPEC §14.37).
+// The live `sidebar` of @fluxus-ui/icons: it reads aria-expanded and says if the bar is open (SPEC §14.37).
 const SIDEBAR = <LiveIcon icon={sidebar} />;
 
 export interface NavCollapseButtonProps extends Omit<ComponentPropsWithoutRef<'button'>, 'onClick' | 'type'> {

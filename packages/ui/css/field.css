@@ -1,4 +1,4 @@
-/* @fluxus/ui — field (SPEC §14.20): label, hint, control and messages. The messages are a value that createSwap relays. */
+/* Fluxus — field (SPEC §14.20): label, hint, control and messages. The messages are a value that createSwap relays. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

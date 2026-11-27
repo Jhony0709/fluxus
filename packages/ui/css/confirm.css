@@ -1,4 +1,4 @@
-/* @fluxus/ui — a button that asks before it acts (SPEC §14.39). Its cells are the buttons. */
+/* Fluxus — a button that asks before it acts (SPEC §14.39). Its cells are the buttons. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

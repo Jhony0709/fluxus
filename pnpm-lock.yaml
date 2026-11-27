@@ -17,10 +17,10 @@ importers:
       '@expo/metro-runtime':
         specifier: ~58.0.17
         version: 58.0.17(@expo/log-box@58.0.15)(expo@58.1.0)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13)(@react-native/metro-config@0.88.1(@babel/core@7.29.13))(@types/react@19.3.3)(react@19.3.0))(react@19.3.0)
-      '@fluxus/icons':
+      '@fluxus-ui/icons':
         specifier: workspace:*
         version: link:../../packages/icons
-      '@fluxus/native':
+      '@fluxus-ui/native':
         specifier: workspace:*
         version: link:../../packages/native
       expo:
@@ -75,8 +75,8 @@ importers:
 
   packages/icons:
     dependencies:
-      '@fluxus/core':
-        specifier: workspace:*
+      '@fluxus-ui/core':
+        specifier: workspace:^
         version: link:../core
     devDependencies:
       '@types/react':
@@ -148,7 +148,7 @@ importers:
 
   packages/react:
     devDependencies:
-      '@fluxus/core':
+      '@fluxus-ui/core':
         specifier: workspace:*
         version: link:../core
       '@types/react':
@@ -172,13 +172,13 @@ importers:
 
   packages/ui:
     devDependencies:
-      '@fluxus/core':
+      '@fluxus-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@fluxus/icons':
+      '@fluxus-ui/icons':
         specifier: workspace:*
         version: link:../icons
-      '@fluxus/react':
+      '@fluxus-ui/react':
         specifier: workspace:*
         version: link:../react
       '@types/react':

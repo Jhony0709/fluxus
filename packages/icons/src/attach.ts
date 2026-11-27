@@ -5,7 +5,7 @@
  * At rest it leaves exactly what `iconMarkup` writes. (SPEC §14.36)
  */
 
-import { prefersReducedMotion, spring, type SpringHandle } from '@fluxus/core/base';
+import { prefersReducedMotion, spring, type SpringHandle } from '@fluxus-ui/core/base';
 import { REST, attrsOf, mix, parse, poseOf, type Full, type IconDef, type IconPart, type Kick } from './pose';
 
 export interface IconOptions {

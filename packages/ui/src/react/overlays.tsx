@@ -21,10 +21,10 @@ import {
   type MenuPlacement,
   type TooltipHandle,
   type TooltipPlacement,
-} from '@fluxus/core/base';
-import { useMorph } from '@fluxus/react/base';
-import { chevron } from '@fluxus/icons';
-import { Icon as LiveIcon } from '@fluxus/icons/react';
+} from '@fluxus-ui/core/base';
+import { useMorph } from '@fluxus-ui/react/base';
+import { chevron } from '@fluxus-ui/icons';
+import { Icon as LiveIcon } from '@fluxus-ui/icons/react';
 
 const join = (...names: (string | false | undefined)[]): string => names.filter(Boolean).join(' ');
 

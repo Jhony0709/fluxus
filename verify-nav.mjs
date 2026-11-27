@@ -59,7 +59,7 @@ check('build', 'everySheetInOne', ['fx-nav-item', 'fx-tabs__list', 'fx-crumbs__l
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
 // What the first paint loads never brings the cell engine with it.
 const eager = [...imports('dist/nav.js'), ...imports('dist/react.js'), ...imports('dist/markup.js')];
-check('build', 'engineStaysLazy', !eager.includes('@fluxus/core') && !eager.includes('@fluxus/react') && !eager.includes('@fluxus/core/cells'));
+check('build', 'engineStaysLazy', !eager.includes('@fluxus-ui/core') && !eager.includes('@fluxus-ui/react') && !eager.includes('@fluxus-ui/core/cells'));
 check('build', 'clientDirectiveOnlyWhereNeeded', read('dist/react.js').startsWith("'use client'") && !read('dist/markup.js').includes('use client') && !read('dist/nav.js').includes('use client'));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', ['./nav', './styles.css', './nav.css', './tabs.css', './breadcrumbs.css'].every((entry) => entry in pkg.exports));

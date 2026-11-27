@@ -1,4 +1,4 @@
-/* @fluxus/ui — spinner (SPEC §14.19): the one loop of CSS in Fluxus. Where there is a layout to show, a skeleton. */
+/* Fluxus — spinner (SPEC §14.19): the one loop of CSS in Fluxus. Where there is a layout to show, a skeleton. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

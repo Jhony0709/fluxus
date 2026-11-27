@@ -1,4 +1,4 @@
-// Builds docs/content.html, self-contained: cards, link cards, data lists and empty states of @fluxus/ui.
+// Builds docs/content.html, self-contained: cards, link cards, data lists and empty states of @fluxus-ui/ui.
 // It builds everything first (`build-overlays-docs.mjs`). verify-content.mjs checks what this writes.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -74,7 +74,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="o-page">
-<header class="o-section"><h1>Contenido</h1><p class="o-lead"><code>@fluxus/ui</code> ${version}. Lo que muestra contenido se mueve con las células: una tarjeta viaja con su contenedor, una fila pasa de una lista a otra y una lista vacía deja sitio a su estado vacío. Solo la tarjeta que es un enlace tiene movimiento propio: se hunde al pulsarla (<code>attachPress</code>).</p></header>
+<header class="o-section"><h1>Contenido</h1><p class="o-lead"><code>@fluxus-ui/ui</code> ${version}. Lo que muestra contenido se mueve con las células: una tarjeta viaja con su contenedor, una fila pasa de una lista a otra y una lista vacía deja sitio a su estado vacío. Solo la tarjeta que es un enlace tiene movimiento propio: se hunde al pulsarla (<code>attachPress</code>).</p></header>
 
 <section class="o-section" id="cards"><h2>Tarjetas</h2>
 <div class="o-cards">${card}${linkCard('lc-1', 'Ciencia para curiosos', '8 episodios', ' aria-current="true"')}${linkCard('lc-2', 'Historias de la Tierra', '5 episodios')}${linkCard('lc-3', 'Cómo funcionan las cosas', 'Pulsa: navega 1,2 s')}</div>

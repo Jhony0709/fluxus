@@ -44,6 +44,6 @@ export function ThemeProvider({ theme = themes.base, mode, fonts, children }: Th
 /** The theme, in the mode it is in. `useTheme<typeof theme>()` gives the app its own tokens (`app.…`), checked by name. */
 export function useTheme<T extends ThemeTokens = ThemeTokens>(): Theme<T> {
   const theme = useContext(Context);
-  if (!theme) throw new Error('@fluxus/native: no theme. Wrap the app in <ThemeProvider>.');
+  if (!theme) throw new Error('@fluxus-ui/native: no theme. Wrap the app in <ThemeProvider>.');
   return theme as Theme<T>;
 }

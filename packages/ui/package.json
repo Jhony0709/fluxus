@@ -1,5 +1,5 @@
 {
-  "name": "@fluxus/ui",
+  "name": "@fluxus-ui/ui",
   "version": "0.18.0",
   "description": "Fluxus interface layer: design tokens with themes as data, layouts a user configures, navigation, atoms, form fields, what opens over the page, what shows content, toasts and templates. More components follow (SPEC §14).",
   "license": "MIT",
@@ -7,6 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
     "directory": "packages/ui"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "exports": {
@@ -209,9 +212,9 @@
     "ui"
   ],
   "devDependencies": {
-    "@fluxus/core": "workspace:*",
-    "@fluxus/icons": "workspace:*",
-    "@fluxus/react": "workspace:*",
+    "@fluxus-ui/core": "workspace:*",
+    "@fluxus-ui/icons": "workspace:*",
+    "@fluxus-ui/react": "workspace:*",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "react": "^18.3.0",
@@ -220,14 +223,14 @@
     "typescript": "^5.5.0"
   },
   "peerDependencies": {
-    "@fluxus/core": "^0.13.0",
-    "@fluxus/icons": "^0.2.0",
-    "@fluxus/react": "^0.13.0",
+    "@fluxus-ui/core": "^0.13.0",
+    "@fluxus-ui/icons": "^0.2.0",
+    "@fluxus-ui/react": "^0.13.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "peerDependenciesMeta": {
-    "@fluxus/react": {
+    "@fluxus-ui/react": {
       "optional": true
     },
     "react": {

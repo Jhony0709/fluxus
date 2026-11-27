@@ -55,13 +55,13 @@ check('contract', 'transitionsNeverLayOut', transitioned.length > 0 && transitio
 check('contract', 'messagesUncoverWhatComesIn', /\.fx-field__messages\s*{\s*overflow:\s*clip;/.test(sheets.field));
 check('build', 'everySheetInOne', ['fx-input', 'fx-select', 'fx-checkbox', 'fx-switch', 'fx-field'].every((c) => read('css/styles.css').includes(c)));
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
-check('build', 'engineStaysLazy', ![...imports('dist/forms.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus/core' || i === '@fluxus/core/cells' || i === '@fluxus/react'));
+check('build', 'engineStaysLazy', ![...imports('dist/forms.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus-ui/core' || i === '@fluxus-ui/core/cells' || i === '@fluxus-ui/react'));
 check('build', 'formsHasNoClientDirective', !read('dist/forms.js').includes('use client') && read('dist/react.js').startsWith("'use client'"));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', ['./forms', ...SHEETS.map((s) => `./${s}.css`)].every((e) => e in pkg.exports));
-// The page and the components draw the same marks: the tick and the chevron of @fluxus/icons (SPEC §14.37).
+// The page and the components draw the same marks: the tick and the chevron of @fluxus-ui/icons (SPEC §14.37).
 const pageSource = readFileSync(join(root, 'build-forms-docs.mjs'), 'utf8');
-check('build', 'thePageDrawsTheSameMarks', pageSource.includes('iconMarkup(tick') && pageSource.includes('iconMarkup(chevron)') && /from '@fluxus\/icons'/.test(read('src/forms/attach.ts')) && /from '@fluxus\/icons'/.test(read('src/react/forms.tsx')));
+check('build', 'thePageDrawsTheSameMarks', pageSource.includes('iconMarkup(tick') && pageSource.includes('iconMarkup(chevron)') && /from '@fluxus-ui\/icons'/.test(read('src/forms/attach.ts')) && /from '@fluxus-ui\/icons'/.test(read('src/react/forms.tsx')));
 
 // Rendered on a server: the state is in the markup before any script.
 {

@@ -1,5 +1,5 @@
 {
-  "name": "@fluxus/react",
+  "name": "@fluxus-ui/react",
   "version": "0.13.0",
   "description": "React bindings for Fluxus — Fluent Motion / Dynamic UI primitives: layout morphing, staggered entrances/exits, physical press feedback.",
   "license": "MIT",
@@ -7,6 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
     "directory": "packages/react"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "main": "./dist/index.cjs",
@@ -88,12 +91,12 @@
     "ripple"
   ],
   "peerDependencies": {
-    "@fluxus/core": "^0.13.0",
+    "@fluxus-ui/core": "^0.13.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
   "devDependencies": {
-    "@fluxus/core": "workspace:*",
+    "@fluxus-ui/core": "workspace:*",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
     "react": "^18.3.0",

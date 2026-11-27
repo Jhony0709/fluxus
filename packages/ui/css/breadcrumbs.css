@@ -1,4 +1,4 @@
-/* @fluxus/ui — breadcrumbs (SPEC §14.16). */
+/* Fluxus — breadcrumbs (SPEC §14.16). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

@@ -1,8 +1,8 @@
 /**
  * The motion of the form controls, without a framework (SPEC §14.20). The
- * mark of a checkbox is the live `tick` of @fluxus/icons (SPEC §14.37).
+ * mark of a checkbox is the live `tick` of @fluxus-ui/icons (SPEC §14.37).
  */
-import { attachIcon, iconMarkup, tick, type IconHandle } from '@fluxus/icons';
+import { attachIcon, iconMarkup, tick, type IconHandle } from '@fluxus-ui/icons';
 
 export interface CheckboxOptions {
   /** Honor prefers-reduced-motion (default: true). */

@@ -373,7 +373,7 @@ export function DescriptionList({ items, layout = 'columns', className, ...rest 
 
 export type StatProps = {
   label: ReactNode;
-  /** A number, or a Counter of @fluxus/react when it has to roll. */
+  /** A number, or a Counter of @fluxus-ui/react when it has to roll. */
   value: ReactNode;
   hint?: ReactNode;
   /** 'accent' when the figure asks for attention. Default: 'neutral'. */

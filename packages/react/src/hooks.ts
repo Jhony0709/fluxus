@@ -1,8 +1,8 @@
 'use client';
 /**
- * @fluxus/react — hooks.
+ * @fluxus-ui/react — hooks.
  *
- * Thin React bindings over @fluxus/core. Every hook returns a ref you attach
+ * Thin React bindings over @fluxus-ui/core. Every hook returns a ref you attach
  * to a DOM element; the core operates on the real node, so there is no
  * virtual-DOM overhead and animations survive re-renders.
  */
@@ -41,7 +41,7 @@ import {
   type SwitchOptions,
   type TooltipHandle,
   type TooltipOptions,
-} from '@fluxus/core/base';
+} from '@fluxus-ui/core/base';
 
 import { useIsomorphicLayoutEffect } from './iso';
 

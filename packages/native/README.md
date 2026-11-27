@@ -1,4 +1,4 @@
-# @fluxus/native
+# @fluxus-ui/native
 
 Fluxus for React Native: the same tokens and motion vocabulary as the web, on Reanimated. Design and decisions: `SPEC.md` §15.
 
@@ -13,7 +13,7 @@ module.exports = { presets: ['module:@react-native/babel-preset'], plugins: ['re
 Inside a monorepo, the app must run one copy of React and of Reanimated: see `examples/native/metro.config.js`.
 
 ```tsx
-import { Button, Text, ThemeProvider, themes } from '@fluxus/native';
+import { Button, Text, ThemeProvider, themes } from '@fluxus-ui/native';
 
 export default function App() {
   return (
@@ -27,14 +27,14 @@ export default function App() {
 }
 ```
 
-`src/generated/tokens.ts` is written by `pnpm --filter @fluxus/ui tokens:native` from `packages/ui/tokens/*.tokens.json`: a theme is the same file for the web and for here.
+`src/generated/tokens.ts` is written by `pnpm --filter @fluxus-ui/ui tokens:native` from `packages/ui/tokens/*.tokens.json`: a theme is the same file for the web and for here.
 
 Two pieces need a library of their own, and live in their own entry so that nobody else installs it:
 
 ```tsx
-import { Icon } from '@fluxus/native/icon'; // react-native-svg
-import { Screen } from '@fluxus/native/screen'; // react-native-safe-area-context
-import { Swap } from '@fluxus/native/blur'; // expo-blur: the Swap that loses focus on a phone too
+import { Icon } from '@fluxus-ui/native/icon'; // react-native-svg
+import { Screen } from '@fluxus-ui/native/screen'; // react-native-safe-area-context
+import { Swap } from '@fluxus-ui/native/blur'; // expo-blur: the Swap that loses focus on a phone too
 ```
 
 What is pressed can wait: if `onPress` of a `Button`, a `Card` or a `ListItem`, or `onChange` of `Tabs`, returns a promise, it fills from where it was pressed until the promise settles. If the promise is rejected, the fill goes back to the finger: the app says why, in its own `catch`. `<Swap id={what}>` makes what is shown give way to what comes.

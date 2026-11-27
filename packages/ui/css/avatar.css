@@ -1,4 +1,4 @@
-/* @fluxus/ui — avatar (SPEC §14.42): initials, or a picture over them. */
+/* Fluxus — avatar (SPEC §14.42): initials, or a picture over them. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

@@ -1,4 +1,4 @@
-/* @fluxus/ui — date picker (SPEC §14.47). */
+/* Fluxus — date picker (SPEC §14.47). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

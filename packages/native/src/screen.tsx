@@ -1,5 +1,5 @@
 /**
- * `@fluxus/native/screen`: the ground of a screen, inside the safe area. Its own entry, so that an app that
+ * `@fluxus-ui/native/screen`: the ground of a screen, inside the safe area. Its own entry, so that an app that
  * lays out its screens some other way does not need react-native-safe-area-context. (SPEC §15.5)
  */
 import { ScrollView, View, type ViewProps } from 'react-native';

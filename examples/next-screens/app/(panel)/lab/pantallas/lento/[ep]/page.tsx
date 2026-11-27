@@ -1,4 +1,4 @@
-import { Cell, Part } from '@fluxus/react/markup';
+import { Cell, Part } from '@fluxus-ui/react/markup';
 import { StageLink } from '@/components/StageLink';
 import { EPISODES, wait } from '@/lib';
 /** A screen that takes a while: `loading.tsx` stands in for it, and it arrives out of that skeleton. */

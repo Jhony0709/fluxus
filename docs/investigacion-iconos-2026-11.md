@@ -14,7 +14,7 @@ Qué estudié: con qué formato y con qué técnica se hacen hoy los iconos anim
 
 - **Las fuentes que no venden un formato coinciden:** para microinteracciones de interfaz, SVG y CSS; Lottie para animación de marca hecha en After Effects; Rive para animación con muchos estados y un equipo que sepa Rive [1][7]. La que presenta Rive y Lottie como «la elección de casi todos los equipos» es un vendedor de iconos [4].
 - **Se contradicen** en el tamaño de Rive (50 frente a 200 kB, probablemente paquetes distintos), en cuánto ahorra `.lottie` frente al JSON (30–50 % [1] frente a 70–80 % [7]) y en si Lottie tiene máquinas de estados (sí en `.lottie` [1]; no [4][7]).
-- Ningún motor de terceros baja de unos 40 kB. Todo `@fluxus/core` pesaba 24 kB en la v0.11 (SPEC §10.4).
+- Ningún motor de terceros baja de unos 40 kB. Todo `@fluxus-ui/core` pesaba 24 kB en la v0.11 (SPEC §10.4).
 
 ## 2. La plataforma: qué se puede animar y cómo
 
@@ -85,7 +85,7 @@ No pude leer la guía de iconos animados de Material 2 (la página exige JavaScr
 7. **Dibujar solo donde significa algo** (un visto bueno que se escribe, una subida que avanza), no como efecto genérico de todos.
 8. **Sin JavaScript, el icono es su SVG estático** pintado en el servidor, en su estado correcto. Con movimiento reducido cambia de estado sin recorrido.
 9. **Reglas de dibujo, comprobadas al construir:** rejilla y trazo fijos, solo trazo y `currentColor`, coordenadas en medios píxeles, y los estados de un trazo que se deforma con la misma secuencia de comandos. Los trazados se escriben a mano y no pasan por un optimizador (§2).
-10. **Paquete aparte, `@fluxus/icons`:** un módulo por icono (objetivo: 200–400 B cada uno) y el motor una vez (objetivo: 1,5 kB). `@fluxus/ui` sigue sin imponer iconos (SPEC §14.5): su `Icon` acepta estos o los de la aplicación. Son objetivos, sin medir.
+10. **Paquete aparte, `@fluxus-ui/icons`:** un módulo por icono (objetivo: 200–400 B cada uno) y el motor una vez (objetivo: 1,5 kB). `@fluxus-ui/ui` sigue sin imponer iconos (SPEC §14.5): su `Icon` acepta estos o los de la aplicación. Son objetivos, sin medir.
 11. **Pruebas:** el reposo de cada icono es idéntico, píxel a píxel, a su SVG estático; cada cambio de estado pasa por formas intermedias y da la vuelta si se interrumpe; y una pantalla con treinta iconos animándose a la vez no pierde fotogramas (el número a partir del cual una fuente dice que Lottie sufre [4]).
 
 ## 7. Decisiones abiertas

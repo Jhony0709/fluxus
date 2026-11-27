@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { attachIndicator } from '@fluxus/core/base';
+import { attachIndicator } from '@fluxus-ui/core/base';
 
 export interface Step {
   key: string;

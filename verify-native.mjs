@@ -1,4 +1,4 @@
-// Checks @fluxus/native: the tokens for React Native, and the package (SPEC §15).
+// Checks @fluxus-ui/native: the tokens for React Native, and the package (SPEC §15).
 // Jest does not run native code nor paint: what passes here says nothing of how it looks on a phone.
 import { execFileSync, spawnSync } from 'node:child_process';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -73,7 +73,7 @@ const oaf = json('themes/oaf.tokens.json');
   const src = files.map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
   const pkg = JSON.parse(readFileSync(join(native, 'package.json'), 'utf8'));
   check('package', 'theEightPieces', ['ThemeProvider', 'useTheme', 'Text', 'Button', 'TextField', 'Card', 'Badge', 'Progress', 'Message', 'Appear', 'presence', 'Stack', 'Row', 'Divider', 'Spinner', 'Skeleton', 'ListItem', 'EmptyState', 'Avatar', 'Tabs', 'ToastProvider', 'useToast', 'Swap', 'usePending', 'useAsyncPress', 'Checkbox', 'Switch', 'RadioGroup', 'Slider', 'TextArea', 'SearchField', 'BottomSheet', 'Dialog', 'ConfirmDialog', 'Popover', 'Menu', 'MenuItem', 'MenuSeparator', 'Disclosure', 'Accordion', 'Select', 'settle', 'place', 'ToastLayer', 'AppToken'].every((n) => new RegExp(`\\b${n}\\b`).test(readFileSync(join(native, 'src/index.ts'), 'utf8'))));
-  check('package', 'noDomNorCore', !/@fluxus\/core|\bdocument\.|\bwindow\./.test(src));
+  check('package', 'noDomNorCore', !/@fluxus-ui\/core|\bdocument\.|\bwindow\./.test(src));
   const optional = Object.keys(pkg.peerDependenciesMeta ?? {}).filter((p) => pkg.peerDependenciesMeta[p].optional).sort();
   check('package', 'onlyPeersAtRuntime', !pkg.dependencies && ['react', 'react-native', 'react-native-reanimated', 'react-native-worklets'].every((p) => pkg.peerDependencies[p]) && Object.keys(pkg.peerDependencies).length === 4 + optional.length);
   // What needs another library is an entry of its own, and the main one never imports it.

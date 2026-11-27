@@ -1,4 +1,4 @@
-// Builds the standalone playground: IIFE bundle of @fluxus/core inlined into the template.
+// Builds the standalone playground: IIFE bundle of @fluxus-ui/core inlined into the template.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

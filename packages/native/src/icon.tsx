@@ -1,11 +1,11 @@
 /**
- * `@fluxus/native/icon`: an icon of @fluxus/icons, drawn with react-native-svg. Its own entry, so that an app
+ * `@fluxus-ui/native/icon`: an icon of @fluxus-ui/icons, drawn with react-native-svg. Its own entry, so that an app
  * that draws no icons does not need the library. Still: the motion of the icons is not here yet. (SPEC §15.5)
  */
 import Svg, { Path } from 'react-native-svg';
 import { useTheme } from './theme';
 
-/** What an icon of @fluxus/icons is, as far as drawing it at rest goes: outlines on a 16 × 16 grid. */
+/** What an icon of @fluxus-ui/icons is, as far as drawing it at rest goes: outlines on a 16 × 16 grid. */
 export interface IconData {
   parts: readonly { id: string; d: string; fill?: boolean; rest?: { d?: string; o?: number; draw?: number | 'p' } }[];
 }

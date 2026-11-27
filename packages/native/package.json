@@ -1,5 +1,5 @@
 {
-  "name": "@fluxus/native",
+  "name": "@fluxus-ui/native",
   "version": "0.1.0",
   "description": "Fluxus for React Native: the same tokens and motion vocabulary, on Reanimated.",
   "license": "MIT",
@@ -7,6 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
     "directory": "packages/native"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "sideEffects": false,
   "main": "./src/index.ts",

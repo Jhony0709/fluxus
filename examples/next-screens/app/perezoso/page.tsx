@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
-import { Cells, Cell, useCellLayout } from '@fluxus/react/lazy';
-import { usePress } from '@fluxus/react/base';
+import { Cells, Cell, useCellLayout } from '@fluxus-ui/react/lazy';
+import { usePress } from '@fluxus-ui/react/base';
 
 /** Cells whose engine is not in the first load: it is fetched when the page mounts. */
 export default function Perezoso() {

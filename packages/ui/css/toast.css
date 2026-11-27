@@ -1,4 +1,4 @@
-/* @fluxus/ui — toasts (SPEC §14.28). The stack is a container of cells: a toast buds from the one before. */
+/* Fluxus — toasts (SPEC §14.28). The stack is a container of cells: a toast buds from the one before. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

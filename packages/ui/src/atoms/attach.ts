@@ -1,9 +1,9 @@
 /**
  * The motion of the atoms, without a framework (SPEC §14.19). Everything that
- * moves is a primitive of @fluxus/core: the press is `attachPress`, the value
+ * moves is a primitive of @fluxus-ui/core: the press is `attachPress`, the value
  * of a progress bar is a `spring`.
  */
-import { prefersReducedMotion, spring, type SpringHandle } from '@fluxus/core/base';
+import { prefersReducedMotion, spring, type SpringHandle } from '@fluxus-ui/core/base';
 
 export interface ProgressOptions {
   /** Honor prefers-reduced-motion (default: true). */

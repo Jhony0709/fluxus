@@ -1,4 +1,4 @@
-/* @fluxus/ui — the look of the core's switch (SPEC §14.20). attachSwitch moves the thumb and writes --fx-on (0 → 1). */
+/* Fluxus — the look of the core's switch (SPEC §14.20). attachSwitch moves the thumb and writes --fx-on (0 → 1). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

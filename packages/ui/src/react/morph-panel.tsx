@@ -1,5 +1,5 @@
 import { useState, type ComponentPropsWithoutRef, type ElementType, type ReactNode, type RefObject } from 'react';
-import { useMorph } from '@fluxus/react/base';
+import { useMorph } from '@fluxus-ui/react/base';
 
 export type MorphPanelProps<V extends string, T extends ElementType = 'div'> = {
   /** The view it starts with, when it keeps the view itself. */

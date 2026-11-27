@@ -4,8 +4,8 @@
  * rest travel to the gap. What is said goes to two hidden live regions.
  * (SPEC §14.28)
  */
-import type { CellLayoutHandle as CellLayout } from '@fluxus/core/base';
-import { attachIcon, close as closeIcon, iconMarkup, type IconHandle } from '@fluxus/icons';
+import type { CellLayoutHandle as CellLayout } from '@fluxus-ui/core/base';
+import { attachIcon, close as closeIcon, iconMarkup, type IconHandle } from '@fluxus-ui/icons';
 
 export type ToastTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info';
 
@@ -74,7 +74,7 @@ export function createToaster(options: ToasterOptions = {}): Toaster {
     else region.hidePopover();
   };
   const change = (mutate: () => void): Promise<void> => {
-    engine ??= import('@fluxus/core/cells').then((m) => m.createCellLayout(list, { scheme: 'standard' }));
+    engine ??= import('@fluxus-ui/core/cells').then((m) => m.createCellLayout(list, { scheme: 'standard' }));
     return engine.then((layout) => layout.to(mutate));
   };
   const clock = (id: string): void => {

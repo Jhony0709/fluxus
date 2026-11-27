@@ -1,4 +1,4 @@
-/* @fluxus/ui — navigation (SPEC §14.16). One component for the three bars: it takes the shape of the shell
+/* Fluxus — navigation (SPEC §14.16). One component for the three bars: it takes the shape of the shell
    it is in (rail, header, bottom bar), or the one `data-fx-nav` says. A shape only sets the properties below. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 

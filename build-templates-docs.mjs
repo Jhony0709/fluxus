@@ -1,4 +1,4 @@
-// Builds docs/templates.html, self-contained: the toasts and the templates ListDetail and ThreePanel of @fluxus/ui.
+// Builds docs/templates.html, self-contained: the toasts and the templates ListDetail and ThreePanel of @fluxus-ui/ui.
 // It builds everything first (`build-content-docs.mjs`). verify-templates.mjs checks what this writes.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -71,7 +71,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="o-page">
-<header class="o-section"><h1>Avisos y plantillas</h1><p class="o-lead"><code>@fluxus/ui</code> ${version}. La pila de avisos y las plantillas son contenedores de células: un aviso brota del anterior, el detalle nace de su fila y los paneles viajan a su sitio cuando cambia el ancho.</p></header>
+<header class="o-section"><h1>Avisos y plantillas</h1><p class="o-lead"><code>@fluxus-ui/ui</code> ${version}. La pila de avisos y las plantillas son contenedores de células: un aviso brota del anterior, el detalle nace de su fila y los paneles viajan a su sitio cuando cambia el ancho.</p></header>
 
 <section class="o-section" id="toasts"><h2>Avisos</h2>
 <p class="o-lead">Abajo a la derecha. Se van solos a los 5 s, salvo el de error y el que tiene una acción; el reloj se para con el puntero encima.</p>

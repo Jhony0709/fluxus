@@ -45,10 +45,10 @@ Estilo Fluent 2: pocas duraciones y curvas con nombre, reutilizadas en toda la l
 ```
 fluxus/
 ├─ packages/
-│  ├─ core/        @fluxus/core     — TS puro, cero dependencias, opera sobre DOM
-│  ├─ react/       @fluxus/react    — (futuro) hooks + componentes
-│  ├─ vue/         @fluxus/vue      — (futuro) directivas + componentes
-│  └─ svelte/      @fluxus/svelte   — (futuro) actions + transitions
+│  ├─ core/        @fluxus-ui/core     — TS puro, cero dependencias, opera sobre DOM
+│  ├─ react/       @fluxus-ui/react    — (futuro) hooks + componentes
+│  ├─ vue/         @fluxus-ui/vue      — (futuro) directivas + componentes
+│  └─ svelte/      @fluxus-ui/svelte   — (futuro) actions + transitions
 └─ playground/     demo interactiva (vite, sin framework)
 ```
 
@@ -63,7 +63,7 @@ Regla de decisión: si la animación puede ser interrumpida o su destino es din�
 
 ```ts
 // Tokens
-import { tokens } from '@fluxus/core';
+import { tokens } from '@fluxus-ui/core';
 
 // 1) Morph de contenedor
 const morph = createMorph(containerEl, { spring: 'smooth' });
@@ -117,9 +117,9 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 
 ## 6. Roadmap
 
-- **v0.1 (MVP, ahora):** `@fluxus/core` con morph + stagger + press/ripple, tokens, playground.
+- **v0.1 (MVP, ahora):** `@fluxus-ui/core` con morph + stagger + press/ripple, tokens, playground.
 - **v0.1.1 (hecho):** exit animations de primera clase — `staggerOut()` y salida con trayectoria + entrada en cascada dentro del morph.
-- **v0.2 (hecho, 2026-11-12):** layout por células — `createCellLayout` (mover, redimensionar, dividir, fusionar, entrar, salir), documento de layout como dato y bindings de React (`<Cells>`, `<Cell>`, `<FluxusLayout>`, `useCellLayout`). `@fluxus/react` existe desde v0.1 (`useMorph`, `useStagger`, `usePress`). Ver §8.
+- **v0.2 (hecho, 2026-11-12):** layout por células — `createCellLayout` (mover, redimensionar, dividir, fusionar, entrar, salir), documento de layout como dato y bindings de React (`<Cells>`, `<Cell>`, `<FluxusLayout>`, `useCellLayout`). `@fluxus-ui/react` existe desde v0.1 (`useMorph`, `useStagger`, `usePress`). Ver §8.
 - **v0.3 (hecho, 2026-11-12):** mitosis líquida — membrana con filtro goo para divisiones y fusiones (pinzamiento, cuello que se rompe, asentamiento elástico), contenido que se disuelve y condensa con desenfoque, gemación (una caja nueva nace de su vecina) y reanudación de la transición ante renders ajenos. Ver §8.4.
 - **v0.4 (hecho, 2026-11-12):** gemación en lágrima — la célula nueva sale como un bulbo pequeño por un cuello que se afina y se rompe junto a ella, saltan gotitas por la ranura, el bulbo se infla y la cola de la madre se recoge; aplastar y estirar al asentarse; contenido con inercia; `clock()` para la fase de tensión. Referencia estudiada en `docs/investigacion-motion-2026-11.md`.
 - **v0.5 (hecho, 2026-11-12):** membrana vectorial — las envolturas las dibuja un trazado SVG por color en vez de bloques bajo un filtro: cuello con curvas reales, borde y sombra dibujados durante la mitosis, puente entre gotas que se funden, y ningún filtro. Corrige el parpadeo de envolturas en tarjetas con `transition` propia y disuelve la membrana de una transición interrumpida. Medición en §8.8.
@@ -129,9 +129,9 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **v0.9 (hecho, 2026-11-13):** vuelo entre células — un elemento con nombre que en el layout nuevo está en otra célula vuela de una a otra por encima de las tarjetas, sin que ninguna lo recorte; se empareja por procedencia (`from`) o porque el nombre es único. Las células que salen solas lo hacen por debajo de las que se quedan. Una transición solo se reanuda si el interior de cada célula va al mismo sitio, y un elemento con nombre conserva su impulso al interrumpirla. Ver §8.4.
 - **v0.10 (hecho, 2026-11-13):** valores y controles — `createSwap` (un valor releva al anterior, con dirección; también iconos), `createCounter` (cifras que ruedan), `attachSwitch` (interruptor con peso), `attachIndicator` (la marca del elemento activo se desliza) y `attachMenu` (un panel que nace de su disparador), con sus componentes y hooks de React. Página de documentación con todo en vivo (`docs/index.html`). Ver §10.
 - **v0.11 (hecho, 2026-11-13):** esquemas `expressive` y `standard` para las divisiones y gancho `onSnap`; `attachDialog` (un modal que nace de lo que lo abrió, sobre `<dialog>` nativo); submenús, búsqueda al teclear y colocación lateral en `attachMenu`; el interruptor se arrastra y se lanza. El movimiento de «nacer de una caja» pasa a un módulo compartido (`reveal.ts`). Ver §8.5 y §10.
-- **v0.12 (hecho, 2026-11-13):** carga por niveles — entradas por subruta (`@fluxus/core/base`, `@fluxus/core/cells`, `@fluxus/react/base`, `@fluxus/react/lazy`, `@fluxus/react/markup`) para que el motor de las células llegue después del primer pintado y los server components no envíen JavaScript; y esqueletos como layout — `attachSkeleton`, `<Bone>`, `<Skeleton>` y `useSkeleton`: el esqueleto llega como una transición y el contenido sale de él, también cuando lo sustituye un `Suspense` o un `loading.tsx`. Ver §11 y §12.
+- **v0.12 (hecho, 2026-11-13):** carga por niveles — entradas por subruta (`@fluxus-ui/core/base`, `@fluxus-ui/core/cells`, `@fluxus-ui/react/base`, `@fluxus-ui/react/lazy`, `@fluxus-ui/react/markup`) para que el motor de las células llegue después del primer pintado y los server components no envíen JavaScript; y esqueletos como layout — `attachSkeleton`, `<Bone>`, `<Skeleton>` y `useSkeleton`: el esqueleto llega como una transición y el contenido sale de él, también cuando lo sustituye un `Suspense` o un `loading.tsx`. Ver §11 y §12.
 - **v0.13 (hecho, 2026-11-14):** regiones — un `<Cells>` dentro de una célula anima lo suyo y la identidad es de la página: una célula pasa de una región a otra, o al escenario, viajando; scroll de cualquier antepasado compensado; cambios de ancho sin render animados (`followWidth`); y `data-fx-version` / `<Cell version>` para relevar el contenido de un mismo nodo. Ver §13.
-- **v0.14 (hecho, 2026-11-20):** tokens — paquete `@fluxus/ui` con el contrato, la fuente en formato DTCG, el generador de `tokens.css`, tema base y tema OAF, densidad y radio como variantes, validador (contraste, objetivo táctil, tipografía y membrana) y `applyAppearance` para que cambiar de modo, tema, acento o radio se vea en vez de saltar. Página `docs/tokens.html`. Ver §14.3 y §14.13.
+- **v0.14 (hecho, 2026-11-20):** tokens — paquete `@fluxus-ui/ui` con el contrato, la fuente en formato DTCG, el generador de `tokens.css`, tema base y tema OAF, densidad y radio como variantes, validador (contraste, objetivo táctil, tipografía y membrana) y `applyAppearance` para que cambiar de modo, tema, acento o radio se vea en vez de saltar. Página `docs/tokens.html`. Ver §14.3 y §14.13.
 - **v0.15, primera mitad (hecho, 2026-11-20):** el core para el layout configurable — una transición del contenedor arrastra a las regiones que lleva dentro, `layoutTransaction` para un cambio que alcanza a varios contenedores, esquema por transición, y prueba de células `sticky` y `fixed`. Ver §14.14.
 - **v0.15, segunda mitad (hecho, 2026-11-20):** layout configurable — `LayoutConfig` con `parseLayoutConfig` y `resolveLayout`, `layout.css` con los cinco armazones, las cinco rejillas y las primitivas `Stack`, `Cluster` y `Split`, `applyLayout`, y para React `LayoutProvider`, `AppShell` y `Grid`. Página `docs/layout.html`. Dos arreglos más en el core: células ancladas al borde lejano y cambios de ancho que alcanzan a contenedores anidados. Ver §14.15.
 - **v0.16 (hecho, 2026-11-20; social-studio la usa desde ese día, §14.18):** navegación — un `Nav` que toma la forma del armazón (`NavRail`, `TopBar`, `BottomBar`), `NavItem`, `NavCollapseButton`, `Tabs`, `Breadcrumbs`, enlace de salto en `AppShell`, `attachNav` y `attachTabs` sin framework, y `styles.css`. En el core, el aviso `fluxus:measure` para que la marca de un indicador viaje con su elemento. Página `docs/navigation.html`. Ver §14.16.
@@ -148,8 +148,8 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **v0.18, lo que quedaba (hecho, 2026-11-21):** `Toast` (`createToaster`, `ToastProvider`, `useToast`) y las plantillas `ListDetail` y `ThreePanel`; página `docs/templates.html`. Ver §14.28.
 - **`Segmented` y `MorphPanel` (hecho, 2026-11-21):** las dos piezas que el panel tenía y Fluxus no. Ver §14.29.
 - **Criterio de la v0.18 (cumplido, 2026-11-21):** `apps/web/components/ui` de social-studio ya no existe. Ver §14.30.
-- **Iconos vivos (hechos, 2026-11-22):** `@fluxus/icons`, veinte iconos como datos y un motor que los lleva de un estado a otro. Ver §14.36.
-- **Todos los iconos, de `@fluxus/icons` (hecho, 2026-11-22):** `@fluxus/icons` 0.2.0, con once iconos más (31), y `@fluxus/ui` dibuja los suyos con el paquete. Ver §14.37.
+- **Iconos vivos (hechos, 2026-11-22):** `@fluxus-ui/icons`, veinte iconos como datos y un motor que los lleva de un estado a otro. Ver §14.36.
+- **Todos los iconos, de `@fluxus-ui/icons` (hecho, 2026-11-22):** `@fluxus-ui/icons` 0.2.0, con once iconos más (31), y `@fluxus-ui/ui` dibuja los suyos con el paquete. Ver §14.37.
 - **El hover de un botón, encima de su superficie (hecho, 2026-11-22):** un primario con degradado ya no parpadea. Ver §14.38.
 - **`ConfirmButton` (hecho, 2026-11-22):** el botón que pide confirmación se divide como una célula; tiene una excepción de peso de 768 B. Ver §14.39 y §14.41.
 - **Core, el contenido pierde el foco también sin membrana (hecho, 2026-11-22):** una división o una fusión con una envoltura que no se vierte (un degradado) desenfoca y condensa su texto como las demás. Ver §14.40.
@@ -162,6 +162,7 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Tercera tanda, `DatePicker` (hecho, 2026-11-23):** un calendario en la capa superior, de día o de semana; la agenda de social-studio lo usa para saltar de semana. Ver §14.47.
 - **Tercera tanda, `DataTable` (hecho, 2026-11-23):** una tabla de columnas ordenables cuyas filas viajan al reordenarse; «Episodios» de social-studio gana la vista «Tabla». Ver §14.48.
 - **`DatePicker` con fechas marcadas (hecho, 2026-11-27):** el calendario subraya los días, o las semanas, que tienen algo; la agenda de social-studio marca las semanas con publicaciones previstas. Ver §14.49.
+- **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Falta la licencia, los README, el generador de temas como comando y compilar `native`. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
 - **Fluxus para React Native, catálogo competitivo, tanda 2 (hecho, 2026-11-27; sin ver en un teléfono):** los formularios: `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `TextArea` y `SearchField`. `Select` pasa a la tanda 3. Ver §15.7.
@@ -169,10 +170,10 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Fluxus para React Native, catálogo competitivo, tanda 1 (hecho, 2026-11-27; Jhonny la dio por buena):** las prácticas de hoy que se adoptan, y la base de cualquier pantalla: `Icon`, `Screen`, `Stack`, `Row`, `Divider`, `Spinner`, `Skeleton`, `ListItem`, `EmptyState`, `Avatar`, `Toast`, `Tabs` y la contraseña de `TextField`. Ver §15.5.
 - **Fluxus para React Native, fase 4, primera parte (hecho, 2026-11-27; sin ver en un teléfono):** lo que llega, se va y se mueve no salta; la letra propia de la app; el anillo de foco del botón. Ver §15.4.
 - **Fluxus para React Native, fase 2 (hecho, 2026-11-27; Jhonny verificó el ejemplo):** el resto del catálogo mínimo, el tema propio de una app y una app de ejemplo con Expo. Ver §15.3.
-- **Fluxus para React Native, fase 1 (hecho, 2026-11-27):** `@fluxus/native`: los tokens para nativo desde la misma fuente, el tema, el movimiento, `Text` y `Button`. Ver §15.
+- **Fluxus para React Native, fase 1 (hecho, 2026-11-27):** `@fluxus-ui/native`: los tokens para nativo desde la misma fuente, el tema, el movimiento, `Text` y `Button`. Ver §15.
 - **La espera (hecha, 2026-11-22):** `attachPending`, lo pulsado que espera se llena desde el dedo. Ver §14.35.
 - **Pendiente de v0.12, fuera del código:** medición en móvil real y en Safari/Firefox (hacen falta los dispositivos) y publicación en npm. **El scope `@fluxus` está ocupado** (comprobado el 2026-11-27 con `npm search`: `@fluxus/sdk`, `@fluxus/http` y `@fluxus/constants`, del usuario `garyhe`): hay que elegir otro nombre. La guía, con el estado de cada paquete, está en el documento «Publicar Fluxus en npm» del proyecto.
-- **v0.13:** gestos (drag con física de lanzamiento), scroll-driven animations; `@fluxus/vue`.
+- **v0.13:** gestos (drag con física de lanzamiento), scroll-driven animations; `@fluxus-ui/vue`.
 - **v1.0:** docs site con playground embebido, presets temáticos (Fluent, iOS-like, Material-like).
 
 ## 7. Restricciones técnicas
@@ -354,7 +355,7 @@ Mismo guion en las dos versiones (dividir, añadir dos veces, dividir, fusionar,
 | Fotogramas de más de 25 ms | 153 | 21 |
 | Raster total | 7,28 s | 3,57 s |
 | Hilo principal por fotograma | 6,9 ms | 5,7 ms |
-| `@fluxus/core` min+gzip | 9,17 kB | 11,08 kB |
+| `@fluxus-ui/core` min+gzip | 9,17 kB | 11,08 kB |
 
 La reordenación sin membrana ya iba a 16,8 ms de p95 con la CPU ×4 (2 fotogramas largos de 356), así que no se añadió la ruta de `translate` con capa propia: no hacía falta y cambia el antialiasing del texto en algunas plataformas. `snapshot()` + `play()` sin cambios cuesta 0,24 ms con 24 células, así que tampoco se cachean las envolturas: una caché daría colores obsoletos tras un cambio de tema.
 
@@ -520,18 +521,18 @@ El motor de las células pesa más que todo lo demás junto (14,5 de 23,9 kB). U
 
 | Entrada | Qué trae |
 |---|---|
-| `@fluxus/core` | Todo, como siempre. |
-| `@fluxus/core/base` | Todo menos `createCellLayout`: springs, tokens, morph, stagger, press, valores, controles, esqueletos y el documento de layout. Los tipos de las células también. |
-| `@fluxus/core/cells` | `createCellLayout`. |
-| `@fluxus/react` | Todo, con el motor en el mismo bundle. |
-| `@fluxus/react/base` | Hooks y componentes sin células, `Bone` y `useSkeleton`. |
-| `@fluxus/react/lazy` | `Cells`, `Cell`, `Part`, `Bone`, `Skeleton`, `FluxusLayout`, `useCellLayout` con el motor en diferido, y `preloadCells()`. |
-| `@fluxus/react/markup` | `Cell`, `Part` y `Bone` **sin** `'use client'`: un server component los renderiza y no envía JavaScript. |
+| `@fluxus-ui/core` | Todo, como siempre. |
+| `@fluxus-ui/core/base` | Todo menos `createCellLayout`: springs, tokens, morph, stagger, press, valores, controles, esqueletos y el documento de layout. Los tipos de las células también. |
+| `@fluxus-ui/core/cells` | `createCellLayout`. |
+| `@fluxus-ui/react` | Todo, con el motor en el mismo bundle. |
+| `@fluxus-ui/react/base` | Hooks y componentes sin células, `Bone` y `useSkeleton`. |
+| `@fluxus-ui/react/lazy` | `Cells`, `Cell`, `Part`, `Bone`, `Skeleton`, `FluxusLayout`, `useCellLayout` con el motor en diferido, y `preloadCells()`. |
+| `@fluxus-ui/react/markup` | `Cell`, `Part` y `Bone` **sin** `'use client'`: un server component los renderiza y no envía JavaScript. |
 
 ### 11.2 Técnica
 
-- **Chunks compartidos.** En ESM las entradas de cada paquete comparten chunks (`splitting`), así que mezclarlas nunca carga un módulo dos veces: `spring` es el mismo objeto venga de `@fluxus/core` o de `@fluxus/core/base` (comprobado). El core queda en tres: lo común (springs y tokens), los controles y el motor.
-- **El motor se entrega, no se importa.** `cells-base.tsx` tiene los componentes sin motor y lo recibe como dato (`CellEngine`: `ready()` y `load()`). `cells.tsx` lo enlaza al momento; `lazy.ts` hace `import('@fluxus/core/cells')` al montar el primer `<Cells>` y lo guarda para los siguientes. Un fallo de red se reintenta en el siguiente contenedor.
+- **Chunks compartidos.** En ESM las entradas de cada paquete comparten chunks (`splitting`), así que mezclarlas nunca carga un módulo dos veces: `spring` es el mismo objeto venga de `@fluxus-ui/core` o de `@fluxus-ui/core/base` (comprobado). El core queda en tres: lo común (springs y tokens), los controles y el motor.
+- **El motor se entrega, no se importa.** `cells-base.tsx` tiene los componentes sin motor y lo recibe como dato (`CellEngine`: `ready()` y `load()`). `cells.tsx` lo enlaza al momento; `lazy.ts` hace `import('@fluxus-ui/core/cells')` al montar el primer `<Cells>` y lo guarda para los siguientes. Un fallo de red se reintenta en el siguiente contenedor.
 - **Mientras llega.** El contenedor es DOM normal. Un cambio declarativo en ese hueco se aplica sin animación; `layoutTo` de `useCellLayout` espera al motor, así que siempre anima.
 - **Sin directiva.** `markup.tsx` no lleva `'use client'` ni comparte chunk con las entradas de cliente: se compila aparte.
 - **Tipos.** Cada entrada declara tipos para `import` (`.d.ts`) y para `require` (`.d.cts`); `typesVersions` cubre `moduleResolution: node`.
@@ -542,8 +543,8 @@ Con esbuild (min+gzip, sin React), una página con un `<Cells>`:
 
 | Importando de | Primera carga | En diferido |
 |---|---|---|
-| `@fluxus/react` | 16,18 kB | — |
-| `@fluxus/react/lazy` | 3,05 kB | 13,67 kB |
+| `@fluxus-ui/react` | 16,18 kB | — |
+| `@fluxus-ui/react/lazy` | 3,05 kB | 13,67 kB |
 | `/lazy` + `/markup` con esqueleto | 3,49 kB | 13,67 kB |
 | `/lazy` + `usePress` y `Swap` de `/base` | 5,42 kB | 13,67 kB |
 
@@ -551,16 +552,16 @@ En el ejemplo de Next.js 15.5.28 (`node sizes.mjs` tras `npm run build`: JavaScr
 
 | Ruta | Antes | Ahora |
 |---|---|---|
-| Con escenario, `Cell` importado de `@fluxus/react` en server components | 31,93 kB | — |
-| La misma, importando de `@fluxus/react/markup` | — | 21,10 kB (con esqueletos) |
+| Con escenario, `Cell` importado de `@fluxus-ui/react` en server components | 31,93 kB | — |
+| La misma, importando de `@fluxus-ui/react/markup` | — | 21,10 kB (con esqueletos) |
 | Con el motor en diferido (`/perezoso`) | — | 5,47 kB + 13,44 kB después |
 
-El primer dato es un hallazgo, no una mejora: **Next no elimina exports sin usar de un módulo `'use client'` importado desde un server component**. Importar `Cell` desde `@fluxus/react` enviaba al cliente todos los hooks y controles. La tabla de pesos por import de §10.4 sigue siendo cierta dentro del grafo de cliente, pero no cruzando esa frontera.
+El primer dato es un hallazgo, no una mejora: **Next no elimina exports sin usar de un módulo `'use client'` importado desde un server component**. Importar `Cell` desde `@fluxus-ui/react` enviaba al cliente todos los hooks y controles. La tabla de pesos por import de §10.4 sigue siendo cierta dentro del grafo de cliente, pero no cruzando esa frontera.
 
 ### 11.4 Límites conocidos
 
 1. Con `/lazy`, un cambio declarativo anterior a la llegada del motor no se anima.
-2. En CommonJS cada entrada es autónoma: mezclar `require('@fluxus/core')` y `require('@fluxus/core/base')` duplica el estado (el bucle de fotogramas, la familia de submenús). En ESM no ocurre.
+2. En CommonJS cada entrada es autónoma: mezclar `require('@fluxus-ui/core')` y `require('@fluxus-ui/core/base')` duplica el estado (el bucle de fotogramas, la familia de submenús). En ESM no ocurre.
 3. Las copias en `vendor/` o como paquete del monorepo necesitan su propio mapa de `exports` hacia `src/` y `sideEffects: false`.
 4. Medido con esbuild y con webpack (Next 15.5.28). Turbopack, Vite y Rollup no están probados.
 
@@ -671,13 +672,13 @@ Hasta la v0.13 Fluxus solo mueve. Desde aquí también da el aspecto y la estruc
 1. **El aspecto es un dato.** Colores, medidas, tipografía y movimiento son tokens. Un tema es un fichero de valores, no código.
 2. **El layout es un dato.** Qué tipo de armazón, qué rejilla y qué densidad usa una pantalla sale de una configuración que la aplicación guarda por usuario.
 3. **Aplicar es CSS; cambiar es una transición.** Una configuración guardada se aplica con atributos que escribe el servidor: sin JavaScript y sin salto. Cambiarla con la página abierta pasa siempre por el motor de células (§8): mide antes, se cambian los atributos y anima la diferencia. Un cambio de atributos que el motor no ve es un salto, y no se admite.
-4. **El movimiento es del core.** Ningún componente trae su propia animación. Todo lo que entra, sale, se mueve o cambia de tamaño usa una primitiva de `@fluxus/core` (contrato en 14.5), con entrada y salida. El CSS solo hace transiciones de pintura (color, fondo, borde, sombra) en estados de puntero y foco, con los tokens de duración y curva.
+4. **El movimiento es del core.** Ningún componente trae su propia animación. Todo lo que entra, sale, se mueve o cambia de tamaño usa una primitiva de `@fluxus-ui/core` (contrato en 14.5), con entrada y salida. El CSS solo hace transiciones de pintura (color, fondo, borde, sombra) en estados de puntero y foco, con los tokens de duración y curva.
 
 ### 14.2 Paquete
 
-Un paquete nuevo, `@fluxus/ui`, en `packages/ui`. Depende de `@fluxus/core` y `@fluxus/react`, que siguen siendo solo movimiento. Sin dependencias de terceros, como el resto.
+Un paquete nuevo, `@fluxus-ui/ui`, en `packages/ui`. Depende de `@fluxus-ui/core` y `@fluxus-ui/react`, que siguen siendo solo movimiento. Sin dependencias de terceros, como el resto.
 
-Importa del core por subruta, nunca de la raíz (§11): las piezas de servidor de `@fluxus/react/markup`, las de cliente de `@fluxus/react/base` y lo que lleva células de `@fluxus/react/lazy`. El paquete repite ese corte: `@fluxus/ui/markup` sin `'use client'` y una subruta por componente de cliente. La razón está medida en §11.3: Next no elimina los exports sin usar de un módulo `'use client'` importado desde un server component.
+Importa del core por subruta, nunca de la raíz (§11): las piezas de servidor de `@fluxus-ui/react/markup`, las de cliente de `@fluxus-ui/react/base` y lo que lleva células de `@fluxus-ui/react/lazy`. El paquete repite ese corte: `@fluxus-ui/ui/markup` sin `'use client'` y una subruta por componente de cliente. La razón está medida en §11.3: Next no elimina los exports sin usar de un módulo `'use client'` importado desde un server component.
 
 ```
 packages/ui/
@@ -720,7 +721,7 @@ Grupos del contrato semántico: superficie, texto, acento, borde, estado, radio,
 
 **Fuente y generación.** Los tokens se escriben en el formato del Design Tokens Community Group, versión 2025.10, la primera estable (28 de octubre de 2025): ficheros `.tokens.json` con `$value`, `$type` y alias entre llaves. Un generador propio, sin dependencias, emite `css/tokens.css`. El formato estándar deja la puerta abierta a herramientas de diseño; en donpepo la fuente es TypeScript. Lo que el formato no tiene campo para decir va en `$extensions['dev.fluxus']`: el nombre del tema, el valor en oscuro de un color, qué semilla sigue y las variantes. No se usa el módulo Resolver ni `$extends`.
 
-**Temas de tenant.** El tema de un cliente llega con la aplicación en marcha: es un dato, no un fichero del repositorio. Por eso el generador y el validador son funciones puras que también corren en el servidor (`@fluxus/ui/theme`): `validateTheme` rechaza al guardar y `themeToCss` emite el delta, que la aplicación sirve como hoja de estilo del tenant. No va en una etiqueta `<style>` en línea: una CSP sin `'unsafe-inline'` la bloquearía (el mismo límite de §13.4, 2).
+**Temas de tenant.** El tema de un cliente llega con la aplicación en marcha: es un dato, no un fichero del repositorio. Por eso el generador y el validador son funciones puras que también corren en el servidor (`@fluxus-ui/ui/theme`): `validateTheme` rechaza al guardar y `themeToCss` emite el delta, que la aplicación sirve como hoja de estilo del tenant. No va en una etiqueta `<style>` en línea: una CSP sin `'unsafe-inline'` la bloquearía (el mismo límite de §13.4, 2).
 
 **Estructura del CSS emitido:**
 
@@ -884,10 +885,10 @@ Objetivos, sin medir todavía. Se miden como en §10.4.
 | `layout.css` | ≤ 2 kB. **Medido: 1,83 kB** (7,6 kB sin comprimir, sin minificar) |
 | CSS de un componente medio | ≤ 1 kB |
 | JavaScript para **aplicar** una configuración guardada | 0 con SSR; un script en línea de ≤ 0,5 kB sin él |
-| JavaScript para **cambiarla** en vivo (**medido:** `@fluxus/ui/react` 2,05 kB y `@fluxus/ui/layout` 1,39 kB en gzip, sin el motor) | El motor de células en diferido (14,8 kB medidos en social-studio, 14.12; hoy el panel lo lleva en la primera carga), más `LayoutProvider`: ≤ 1 kB |
+| JavaScript para **cambiarla** en vivo (**medido:** `@fluxus-ui/ui/react` 2,05 kB y `@fluxus-ui/ui/layout` 1,39 kB en gzip, sin el motor) | El motor de células en diferido (14,8 kB medidos en social-studio, 14.12; hoy el panel lo lleva en la primera carga), más `LayoutProvider`: ≤ 1 kB |
 | JavaScript propio de un componente | 0 si es de servidor; ≤ 0,5 kB más su primitiva del core (tabla de §10.4) si es de cliente |
-| La pila de avisos (`@fluxus/ui/toast`) | ≤ 1,4 kB, minificada. **Excepción decidida por Jhonny el 2026-11-21:** trae su propio DOM, sus relojes y sus voces (14.28). Medido: 1382 B |
-| `ConfirmButton` (`@fluxus/ui/react`) | ≤ 768 B, minificado y sin sus dependencias. **Excepción decidida por Jhonny el 2026-11-22** (14.41): el tiempo que se detiene con la atención, el foco que va y vuelve, la protección del doble clic, Escape y el icono que vuela. Medido: 747 B |
+| La pila de avisos (`@fluxus-ui/ui/toast`) | ≤ 1,4 kB, minificada. **Excepción decidida por Jhonny el 2026-11-21:** trae su propio DOM, sus relojes y sus voces (14.28). Medido: 1382 B |
+| `ConfirmButton` (`@fluxus-ui/ui/react`) | ≤ 768 B, minificado y sin sus dependencias. **Excepción decidida por Jhonny el 2026-11-22** (14.41): el tiempo que se detiene con la atención, el foco que va y vuelve, la protección del doble clic, Escape y el icono que vuela. Medido: 747 B |
 | **Cómo se concede una excepción** | Ver 14.41: el presupuesto general no cambia; una excepción tiene nombre, límite medido con poco margen, motivo, fecha y el visto bueno de Jhonny, y la suite la vigila |
 | Salto de layout (CLS) al aplicar una configuración guardada | 0 |
 
@@ -918,7 +919,7 @@ Ninguna entrega se cierra con una suite de fotogramas en rojo ni con cambios en 
 
 ### 14.10 Decisiones abiertas
 
-1. ~~Paquete.~~ `@fluxus/ui`, creado en la v0.14 con el visto bueno de Jhonny para arrancar.
+1. ~~Paquete.~~ `@fluxus-ui/ui`, creado en la v0.14 con el visto bueno de Jhonny para arrancar.
 2. ~~Fuente de los tokens.~~ JSON en el formato estándar; el contrato, en TypeScript (`packages/ui/src/theme/contract.ts`).
 3. ~~Temas iniciales.~~ Base neutro y OAF (`packages/ui/tokens/themes/oaf.tokens.json`), con el yema `#ffc629` de `social-studio/apps/web/app/globals.css:22`. social-studio todavía no lo usa.
 4. **Dónde guarda la aplicación la configuración.** En social-studio, en el esquema nuevo: preferencia por usuario y defecto por tenant.
@@ -966,7 +967,7 @@ Jhonny: «audita si on-demand o lazy puede facilitarnos temas de rendimiento en 
 
 **Medido en social-studio** (compilación de producción de una copia, Next 15.5.28, JavaScript en gzip; el marco de Next y React pesa 100,3 kB y es igual en los dos casos):
 
-| Ruta | Hoy, todo de `@fluxus/react` | Con `/lazy`, `/base` y `/markup` |
+| Ruta | Hoy, todo de `@fluxus-ui/react` | Con `/lazy`, `/base` y `/markup` |
 |---|---|---|
 | Portada del panel | 37,8 kB propios, con el motor dentro (16,1 kB) | 23,0 kB; el motor llega después (14,8 kB) |
 | Episodios | 38,0 kB | 24,3 kB |
@@ -975,7 +976,7 @@ Jhonny: «audita si on-demand o lazy puede facilitarnos temas de rendimiento en 
 
 Son unos 14 kB menos de JavaScript propio por ruta, entre el 22 % y el 39 %. El cambio son solo las importaciones de 24 ficheros. Límites de la medida: cuatro páginas se sustituyeron por otras con las mismas importaciones y tres del laboratorio faltan (el puente no copia rutas tan profundas), y se compiló sin las tipografías de Google ni el cliente de Prisma. La tabla que imprime Next no sirve para esto: da 123 kB para la portada en los dos casos porque no cuenta lo que carga el layout.
 
-Lo que queda en la primera carga es `@fluxus/react/base` entero, 13,7 kB con todos los controles, porque dos módulos de servidor importan de él y Next no recorta un módulo de cliente importado desde el servidor (§11.3). `@fluxus/ui` lo evita con una subruta por componente (14.2). Sin medir cuánto ahorra.
+Lo que queda en la primera carga es `@fluxus-ui/react/base` entero, 13,7 kB con todos los controles, porque dos módulos de servidor importan de él y Next no recorta un módulo de cliente importado desde el servidor (§11.3). `@fluxus-ui/ui` lo evita con una subruta por componente (14.2). Sin medir cuánto ahorra.
 
 ### 14.13 Tokens: lo construido en la v0.14 y su auditoría (2026-11-20)
 
@@ -990,7 +991,7 @@ Lo que queda en la primera carga es `@fluxus/react/base` entero, 13,7 kB con tod
 | Cambio de apariencia | `packages/ui/src/appearance.ts:50` | `applyAppearance(el, { mode, theme, accent, radius })` |
 | Página | `docs/tokens.html` | Cada token con su valor y su color en claro y en oscuro, los controles en vivo y la tabla de contraste por tema. `node build-tokens-docs.mjs` |
 
-Entradas del paquete: `@fluxus/ui/theme` (servidor y build), `@fluxus/ui/appearance` (navegador) y `@fluxus/ui/tokens.css`.
+Entradas del paquete: `@fluxus-ui/ui/theme` (servidor y build), `@fluxus-ui/ui/appearance` (navegador) y `@fluxus-ui/ui/tokens.css`.
 
 **Nombres.** La ruta del token es el nombre de la variable: `surface.page` es `--fx-surface-page`. Una semilla pierde su grupo (`seed.accent.h` es `--fx-accent-h`) y un token llamado `default` pierde ese nombre (`accent.default` es `--fx-accent`) (`engine.ts:72`).
 
@@ -1011,7 +1012,7 @@ Entradas del paquete: `@fluxus/ui/theme` (servidor y build), `@fluxus/ui/appeara
 - Validador: base y OAF pasan sin avisos; once temas rotos se rechazan, cada uno por su regla; la tarjeta translúcida pasa a aviso cuando se declara.
 - Pintado: los 64 colores opacos de cada tema, leídos de la página en ocho situaciones (claro, oscuro, modo del sistema, OAF en los dos modos, base dentro de OAF, acento de usuario), coinciden con lo que calcula el motor con un byte de margen por canal. Es lo que garantiza que el contraste que comprueba el validador es el que se ve.
 - Variantes: densidad y radio llegan a los tokens que dependen de ellos; el objetivo táctil no cambia; tema y densidad juntos en un elemento; el CSS de la aplicación gana a los tokens aunque vaya antes.
-- Movimiento: las variables de duración y curva son las de `@fluxus/core`.
+- Movimiento: las variables de duración y curva son las de `@fluxus-ui/core`.
 - Apariencia: modo, acento, tema y radio cruzan en vez de saltar (al menos seis valores intermedios, ningún escalón grande), empiezan donde estaban y llegan al valor exacto; un cambio interrumpido da la vuelta sin salto; con `prefers-reduced-motion` no hay transición. **Control:** con `animate: false` el mismo cambio salta, así que la prueba distingue.
 - Página: lista todos los tokens, la densidad es una transición de células y no deja restos.
 
@@ -1052,7 +1053,7 @@ La inferencia de 14.11 era cierta, y había además un defecto que no se había 
 - **`layoutTransaction(mutar, { scheme })`** (`cells.ts:429`). Para un cambio que no es de ningún contenedor en particular, como la densidad: miden todos, se aplica, anotan todos su destino y se reproducen de dentro afuera.
 - **Esquema por transición.** `play` y `to` aceptan `{ scheme }` para esa vez; la siguiente vuelve al del layout.
 
-`@fluxus/core` exporta `layoutTransaction` desde la raíz y desde `/cells`. Los bindings de React no cambian: `<Cells>` sigue midiendo en `getSnapshotBeforeUpdate`, y ahora ese mismo camino da el resultado bueno.
+`@fluxus-ui/core` exporta `layoutTransaction` desde la raíz y desde `/cells`. Los bindings de React no cambian: `<Cells>` sigue midiendo en `getSnapshotBeforeUpdate`, y ahora ese mismo camino da el resultado bueno.
 
 **Auditoría.** Chromium 1243, Linux, sin GPU.
 
@@ -1060,7 +1061,7 @@ La inferencia de 14.11 era cierta, y había además un defecto que no se había 
 - **Control:** una región que no pudo medir antes salta 571 px en un fotograma, y la suite lo ve. Sin eso, las medidas de arriba no probarían nada.
 - Lo anterior, sin cambios: `verify-cells` 62/62, `verify-regions` 28/28, `verify-components` 80/80, `verify-tokens` 53/53, `verify`, `verify-exit` y `verify-nowaapi` sin errores.
 - `examples/next-screens`: 60 de 60 en producción y 60 de 60 en desarrollo, con React 19 y Next 15.5.28. La suite sale con código 1 por un recurso que responde 404; pasa igual con el motor de la v0.13, así que no es de este cambio.
-- `tsc --noEmit` de `@fluxus/core` y de `@fluxus/react`, sin errores.
+- `tsc --noEmit` de `@fluxus-ui/core` y de `@fluxus-ui/react`, sin errores.
 
 **Coste.**
 
@@ -1093,7 +1094,7 @@ El último número es el precio de arrastrar a las regiones: unos 0,05 ms por re
 | Marcado | `packages/ui/src/markup.tsx` | `Stack`, `Cluster` y `Split`, sin `'use client'` |
 | Página | `docs/layout.html` | Un armazón al que se le cambia todo en vivo. `node build-layout-docs.mjs` |
 
-Entradas nuevas: `@fluxus/ui/layout` (servidor y navegador), `@fluxus/ui/react` (cliente), `@fluxus/ui/markup` (servidor) y `@fluxus/ui/layout.css`.
+Entradas nuevas: `@fluxus-ui/ui/layout` (servidor y navegador), `@fluxus-ui/ui/react` (cliente), `@fluxus-ui/ui/markup` (servidor) y `@fluxus-ui/ui/layout.css`.
 
 **Cómo se usa en React.**
 
@@ -1191,7 +1192,7 @@ Reglas:
 | Hojas | `packages/ui/css/` | `nav.css`, `tabs.css`, `breadcrumbs.css` en `@layer fx.components`, y `styles.css` con todas, que genera `scripts/build-styles.mjs` |
 | Página | `docs/navigation.html` | La barra en un armazón al que se le cambia la forma, las tres formas sueltas, pestañas y migas. `node build-nav-docs.mjs`. `docs/layout.html` usa ya la barra de verdad |
 
-Entradas nuevas: `@fluxus/ui/nav` (navegador, sin framework), `@fluxus/ui/styles.css`, `@fluxus/ui/nav.css`, `@fluxus/ui/tabs.css` y `@fluxus/ui/breadcrumbs.css`. `Nav`, `NavRail`, `TopBar`, `BottomBar`, `NavCollapseButton` y `Tabs` salen de `@fluxus/ui/react`; `NavItem` y `Breadcrumbs`, de `@fluxus/ui/markup`.
+Entradas nuevas: `@fluxus-ui/ui/nav` (navegador, sin framework), `@fluxus-ui/ui/styles.css`, `@fluxus-ui/ui/nav.css`, `@fluxus-ui/ui/tabs.css` y `@fluxus-ui/ui/breadcrumbs.css`. `Nav`, `NavRail`, `TopBar`, `BottomBar`, `NavCollapseButton` y `Tabs` salen de `@fluxus-ui/ui/react`; `NavItem` y `Breadcrumbs`, de `@fluxus-ui/ui/markup`.
 
 **Cómo se usa en React.**
 
@@ -1228,7 +1229,7 @@ Con eso, `attachNav` crea la marca como **parte con nombre** (`attach.ts:26-32`)
 
 **Auditoría.** `node build-nav-docs.mjs && node verify-nav.mjs`, 111 de 111 en Chromium 1243 (Linux, sin GPU), cuatro pasadas seguidas iguales tras el último cambio. Una pasada anterior dio 110: la prueba de React dejaba pasar un fotograma antes de empezar a mirar y medía 1,4 px de más en el primero; se corrigió la prueba, no el código.
 
-- **Lo que se envía:** las tres hojas pesan 3,26 kB gzip (`nav.css` 2,10; `tabs.css` 0,63; `breadcrumbs.css` 0,52) y `styles.css` entera 6,16; `@fluxus/ui/nav` 1,40 kB; `@fluxus/ui/react` pasa de 2,05 a 4,18 kB. Ninguna entrada importa la raíz de `@fluxus/core` ni de `@fluxus/react`: el motor sigue en diferido. `'use client'` solo en `/react`. Sin `!important`, sin `@keyframes` ni `animation`, y la única `transition` es de `color`. La única container query es la del anfitrión.
+- **Lo que se envía:** las tres hojas pesan 3,26 kB gzip (`nav.css` 2,10; `tabs.css` 0,63; `breadcrumbs.css` 0,52) y `styles.css` entera 6,16; `@fluxus-ui/ui/nav` 1,40 kB; `@fluxus-ui/ui/react` pasa de 2,05 a 4,18 kB. Ninguna entrada importa la raíz de `@fluxus-ui/core` ni de `@fluxus-ui/react`: el motor sigue en diferido. `'use client'` solo en `/react`. Sin `!important`, sin `@keyframes` ni `animation`, y la única `transition` es de `color`. La única container query es la del anfitrión.
 - **En servidor** (`react-dom/server`, sin navegador): `NavItem` es un enlace dentro de un `<li>`, solo el actual lleva `aria-current`, las partes de cada elemento tienen nombres distintos, y `Breadcrumbs` no enlaza la página actual.
 - **Nombres y papeles, como los recibe un lector de pantalla** (localizadores por papel y nombre): cada navegación tiene su nombre; los enlaces se llaman como su etiqueta; hay una sola página actual; la marca no cuenta como elemento de la lista. **Plegada, los mismos enlaces siguen con los mismos nombres**, las seis etiquetas siguen en el DOM y ninguna se ve. El botón de plegar dice su estado. En las migas el separador se dibuja, no se escribe.
 - **Teclado, con teclas de verdad:** el primer tabulador cae en el enlace de salto, que se hace visible, y con Intro el foco va al contenido. El tabulador recorre la barra en orden. Intro sigue un enlace. Intro en el botón pliega la barra y el foco se queda en él. El anillo de foco rodea lo que se ve del elemento: 219 px abierta, 43 px plegada.
@@ -1265,7 +1266,7 @@ Lo anterior, con el core modificado: `verify-cells` 62/62, `verify-regions` 28/2
 9. Las pruebas de nombres usan los localizadores por papel de Playwright, que calculan el árbol de accesibilidad de Chromium. No se probó con un lector de pantalla.
 10. Sin ejecutar en el Mac de Jhonny, ni en Safari ni en Firefox. Las unidades `cqi`, `clip-path: inset(… round …)`, `outline` en un pseudo-elemento y `:focus-visible` se dieron por Baseline.
 
-**Lo que queda de la v0.16.** Su criterio (14.8) tenía dos mitades. La primera, las barras con sus pruebas de teclado y de nombres, está. La segunda, que social-studio sustituya su `Sidebar`, **no**: falta copiar `@fluxus/ui` al panel. El menú en la capa superior, que también faltaba (límite 3), se adelantó y está en 14.17.
+**Lo que queda de la v0.16.** Su criterio (14.8) tenía dos mitades. La primera, las barras con sus pruebas de teclado y de nombres, está. La segunda, que social-studio sustituya su `Sidebar`, **no**: falta copiar `@fluxus-ui/ui` al panel. El menú en la capa superior, que también faltaba (límite 3), se adelantó y está en 14.17.
 
 ### 14.17 Core: el menú en la capa superior (2026-11-20, adelantado de la v0.18)
 
@@ -1334,7 +1335,7 @@ social-studio sustituyó su `Sidebar` por `AppShell`, `LayoutProvider` y `Nav` (
 
 1. **`inert` no llegaba al DOM con React 19 (defecto de la v0.15).** `AppShell` escribía `inert=""` en la navegación del armazón `focus`. React 18 lo pasa tal cual; React 19 trata `inert` como booleano y una cadena vacía la descarta, con un aviso. Comprobado con `renderToStaticMarkup` de cada versión: 19.3.1 da `<div></div>` para `''` y `<div inert="">` para `true`; 18.3.1, al revés. En 14.15 se dio por hecho que «en `focus` la navegación lleva `inert`»: era cierto en HTML y en React 18, no en React 19. Ahora el valor depende de la versión de React (`shell.tsx:9`). `verify-layout` lo comprueba en React 18 (`react.focusMakesTheBarInert`, 67 de 67) y la prueba del panel en React 19, en el HTML del servidor y en vivo.
 2. **El icono de cualquier elemento con `aria-expanded` se daba la vuelta (defecto de la v0.16).** La regla que gira la flecha del botón de plegar seleccionaba `.fx-nav-item[aria-expanded='false']`, y un disparador de menú también lleva ese atributo: la «S» del selector de marca salía en espejo. Ahora el botón lleva `fx-nav-collapse` y la regla solo lo mira a él (`nav.css:119`). `verify-nav` comprueba que el icono de un disparador de menú en la barra no gira y el del botón plegado sí (114 de 114).
-3. **`@fluxus/ui` no compilaba con los tipos de React 19**, por el mismo `inert`. Visto con `tsc` en la copia del panel.
+3. **`@fluxus-ui/ui` no compilaba con los tipos de React 19**, por el mismo `inert`. Visto con `tsc` en la copia del panel.
 
 **La regla que faltaba: una regla de elemento de la aplicación va en una capa.** El panel tenía `a { color: inherit }` sin capa. Lo que no tiene capa gana a cualquier capa, así que la página actual de la barra salía en gris como las demás. Es la cascada funcionando como se diseñó en 14.3 (la aplicación gana siempre), pero una regla de elemento no es una personalización: es un reset. La solución está en la aplicación: sus reglas de elemento van en una capa declarada antes que las de Fluxus (en el panel, `@layer base`). El orden que queda, leído de la página: `fx.reset`, `base`, `fx.tokens`, `fx.layout`, `fx.components`, `fx.utilities`.
 
@@ -1418,7 +1419,7 @@ Reglas:
 | `Badge` | `src/markup.tsx:144` | `tone` y `dot`. Sin `'use client'` |
 | `Spinner` | `src/markup.tsx:160` | Decorativo sin `label`; con él, `role="status"` (`:161`) |
 | `attachProgress` | `src/atoms/attach.ts:22` | Lee `aria-valuenow`, `-min` y `-max` con un `MutationObserver` (`:49`), mueve `--fx-progress` con un spring `smooth` (`:47`) y un valor nuevo a mitad de camino lo redirige (`:45`). Con `prefers-reduced-motion`, salta (`:42-44`) |
-| Entrada | `@fluxus/ui/atoms` (`tsup.config.ts`, `package.json`) | `attachProgress` sin React: 504 B minificado y en gzip |
+| Entrada | `@fluxus-ui/ui/atoms` (`tsup.config.ts`, `package.json`) | `attachProgress` sin React: 504 B minificado y en gzip |
 | Documentación | `build-atoms-docs.mjs` → `docs/atoms.html` | Cada pieza en vivo: botón que pasa a ocupado, insignia cuyo valor cambia, barra con cuatro valores |
 
 Detalles que cuentan:
@@ -1431,7 +1432,7 @@ Detalles que cuentan:
 
 **Auditoría** (`verify-atoms.mjs`, 49 comprobaciones; 49 de 49 tres veces. Aquí decía también «49 de 49 con la CPU seis veces más lenta», y no era cierto: ver 14.20):
 
-1. **Peso en gzip:** `button.css` 1000 B (presupuesto 1024), `badge.css` 698, `spinner.css` 462, `progress.css` 385, `icon.css` 281; `@fluxus/ui/markup` 1002 B. `@fluxus/ui/react` pasa a 5506 B. `@fluxus/ui/atoms`, minificado como pide el presupuesto de JavaScript propio de un componente de cliente (14.6, ≤ 0,5 kB), 504 B. La primera versión daba 515: la comprobación medía sin minificar contra 1 kB, más flojo que 14.6, y se corrigió la comprobación y se recortó `attachProgress`.
+1. **Peso en gzip:** `button.css` 1000 B (presupuesto 1024), `badge.css` 698, `spinner.css` 462, `progress.css` 385, `icon.css` 281; `@fluxus-ui/ui/markup` 1002 B. `@fluxus-ui/ui/react` pasa a 5506 B. `@fluxus-ui/ui/atoms`, minificado como pide el presupuesto de JavaScript propio de un componente de cliente (14.6, ≤ 0,5 kB), 504 B. La primera versión daba 515: la comprobación medía sin minificar contra 1 kB, más flojo que 14.6, y se corrigió la comprobación y se recortó `attachProgress`.
 2. **Marcado de servidor:** `Icon`, `Badge` y `Spinner` se pintan con `renderToStaticMarkup` y salen con sus atributos de accesibilidad.
 3. **Nombres:** los 18 botones de la página tienen nombre; los tres botones de icono, `aria-label` y `title`; los iconos decorativos, `aria-hidden`; el enlace con aspecto de botón sigue siendo un `<a>`.
 4. **Contraste tal como se pinta**, leído del navegador después de que terminen las transiciones de color: en claro, el mínimo es 4,92 (texto sobre el botón principal) y en las insignias 6,15; en oscuro, 6,99 y 8,09.
@@ -1453,7 +1454,7 @@ Detalles que cuentan:
 4. No hay progreso indeterminado: para eso está `Spinner`.
 5. `button.css` está a 24 bytes de su presupuesto. Una variante más obliga a recortar o a subir el presupuesto, y eso se decide aquí antes.
 6. Solo Chromium. Con React 19 al principio solo se comprobó que compilaban; desde 14.20 la suite pasa también con el arnés empaquetado con React 19 (49 de 49).
-7. `@fluxus/ui/atoms` está a 8 bytes del presupuesto de 0,5 kB. El JavaScript de `Button`, `IconButton` y `Progress` dentro de `@fluxus/ui/react` no se mide por separado: solo la entrada entera.
+7. `@fluxus-ui/ui/atoms` está a 8 bytes del presupuesto de 0,5 kB. El JavaScript de `Button`, `IconButton` y `Progress` dentro de `@fluxus-ui/ui/react` no se mide por separado: solo la entrada entera.
 
 ### 14.20 Formularios, segunda mitad de la v0.17 (2026-11-21)
 
@@ -1465,7 +1466,7 @@ Contrato de movimiento (14.5):
 |---|---|---|
 | `Input`, `Textarea`, `Select` | ninguna: pintura | Borde y anillo en foco, borde de error; transición de color de `duration.fast` |
 | Marca de `Checkbox` | `createSwap` con `effect: 'scale'` | La marca vieja encoge y se va, la nueva crece; el fondo de la caja cambia de color |
-| `Switch` con aspecto | `attachSwitch` (el `Switch` de `@fluxus/react`) | El del core: el pulgar cruza con peso y se arrastra. Aquí solo se le da aspecto |
+| `Switch` con aspecto | `attachSwitch` (el `Switch` de `@fluxus-ui/react`) | El del core: el pulgar cruza con peso y se arrastra. Aquí solo se le da aspecto |
 | Mensajes de `Field` | `createSwap` | El conjunto de mensajes es un valor: el viejo sale, el nuevo entra y la caja toma su alto nuevo con spring; lo de debajo baja o sube con ella |
 | Etiqueta y ayuda de `Field` | ninguna | Marcado |
 
@@ -1491,9 +1492,9 @@ Reglas:
 | El `id` del control | `forms.tsx:99` | Si el control es el único hijo y trae su `id`, la etiqueta apunta a él; si no, a uno propio de `Field` |
 | `Input`, `Textarea`, `Select` | `forms.tsx:150`, `:159`, `:172` | Los nativos con `fx-input`, `size` (`data-size`) y `ref`. `Textarea` con `mono`. `Select` dentro de `.fx-select` con su flecha (`aria-hidden`); `className` y `style` van a esa caja |
 | `Checkbox` | `forms.tsx:198` | La casilla nativa y la caja dibujada. La marca se pinta en el servidor según `checked`, `defaultChecked` o `indeterminate`, y `useSwap` la releva (`:203`). Controlada o no (`:218`); `indeterminate` se escribe en la propiedad antes de pintar (`:205`) y como `data-indeterminate` (`:216`) para que la caja se rellene sin esperar al script |
-| `Switch` | `forms.tsx:245` | El `Switch` de `@fluxus/react` con `fx-switch`, `size`, controlado o no, `children` como etiqueta y `name`/`value`: un `<input type="hidden">` mientras está encendido (`:264`) |
+| `Switch` | `forms.tsx:245` | El `Switch` de `@fluxus-ui/react` con `fx-switch`, `size`, controlado o no, `children` como etiqueta y `name`/`value`: un `<input type="hidden">` mientras está encendido (`:264`) |
 | `attachCheckbox` | `src/forms/attach.ts:27` | Sin React: sigue `change` (`:40`) y releva la marca con `createSwap` (`:29`); `update()` para un cambio hecho desde un script, que no lanza evento |
-| Entrada | `@fluxus/ui/forms` | `attachCheckbox`: 499 B minificado y en gzip |
+| Entrada | `@fluxus-ui/ui/forms` | `attachCheckbox`: 499 B minificado y en gzip |
 | Documentación | `build-forms-docs.mjs` → `docs/forms.html` | Un campo que se valida al escribir, los tamaños, los estados, casillas sueltas y en grupo, e interruptores |
 
 Detalles que cuentan:
@@ -1506,7 +1507,7 @@ Detalles que cuentan:
 
 **Auditoría** (`verify-forms.mjs`, 60 comprobaciones; 60 de 60 tres veces, 60 de 60 con la CPU seis veces más lenta y 60 de 60 con el arnés empaquetado con React 19):
 
-1. **Peso en gzip:** `input.css` 969 B, `checkbox.css` 815, `switch.css` 814, `field.css` 528 (presupuesto 1024 cada una); `@fluxus/ui/forms` minificado, 499 B (presupuesto 512); `@fluxus/ui/react` pasa a 7143 B y `styles.css` entera a 8772 B.
+1. **Peso en gzip:** `input.css` 969 B, `checkbox.css` 815, `switch.css` 814, `field.css` 528 (presupuesto 1024 cada una); `@fluxus-ui/ui/forms` minificado, 499 B (presupuesto 512); `@fluxus-ui/ui/react` pasa a 7143 B y `styles.css` entera a 8772 B.
 2. **Contrato:** nada en bucle, solo transiciones de pintura, sin `!important`, y la caja de mensajes recorta.
 3. **Servidor** (`renderToStaticMarkup`): la etiqueta apunta al control; la ayuda y los mensajes lo describen; un error lo marca inválido y un aviso no; un control con su propio `id` lo conserva; la marca de una casilla y el estado de un interruptor, con su valor de formulario, salen en el HTML; un grupo es un `fieldset` y sus casillas no salen obligatorias.
 4. **Sin script, nada se mueve después:** con JavaScript desactivado, el pulgar encendido y el apagado están en la misma posición que con él, y la marca de la casilla marcada ya está.
@@ -1530,7 +1531,7 @@ Detalles que cuentan:
 4. Los mensajes no se anuncian solos (no son una región viva): llegan al lector de pantalla como descripción del campo cuando tiene el foco.
 5. El contraste de los mensajes solo está validado sobre `surface.base` (14.3); en la página se midió sobre `surface.page`. Sobre una tarjeta de otro color no está comprobado.
 6. El interruptor no se refleja en RTL (§10.3, límite 6). La flecha del `Select` y la zona ampliada de la casilla sí son lógicas, pero no se ha probado RTL.
-7. `input.css` está a 55 bytes de su presupuesto y `@fluxus/ui/forms` a 13.
+7. `input.css` está a 55 bytes de su presupuesto y `@fluxus-ui/ui/forms` a 13.
 8. Solo Chromium.
 
 ### 14.21 Los campos en el editor de workflow de social-studio (2026-11-21)
@@ -1598,7 +1599,7 @@ La v0.18 empieza por el core (14.8): `Tooltip` no tenía primitiva (14.5). Jhonn
 
 **El diseño, escrito antes que el código.**
 
-`attachTooltip(trigger, tip, options)` en `@fluxus/core` (y `/base`), con `useTooltip` en `@fluxus/react/base`. Devuelve `{ isOpen, open, close, destroy }`.
+`attachTooltip(trigger, tip, options)` en `@fluxus-ui/core` (y `/base`), con `useTooltip` en `@fluxus-ui/react/base`. Devuelve `{ isOpen, open, close, destroy }`.
 
 | Qué | Cómo |
 |---|---|
@@ -1623,7 +1624,7 @@ Reglas:
 |---|---|---|
 | `attachTooltip` | `packages/core/src/tooltip.ts:53` | `role="tooltip"`, `id` y `aria-describedby` (o `aria-hidden` con `describes: false`); `createReveal` desde el disparador; colocación con vuelta y sin salirse de la ventana (`:94`); espera, gracia de 120 ms (`:45`) y apertura sin espera tras otro (`:50`, `:178`); Escape mientras está abierto (`:146`); `destroy` devuelve los atributos que tenía |
 | Capa superior | `packages/core/src/toplayer.ts` | `TOP_ATTR`, la regla de `fx.reset` y `lift`, sacados de `menu.ts`, que ahora los importa |
-| Entradas | `packages/core/src/base.ts` | `attachTooltip`, `TooltipOptions`, `TooltipHandle`, `TooltipPlacement` en `@fluxus/core` y `/base` |
+| Entradas | `packages/core/src/base.ts` | `attachTooltip`, `TooltipOptions`, `TooltipHandle`, `TooltipPlacement` en `@fluxus-ui/core` y `/base` |
 | React | `packages/react/src/hooks.ts`, `base.ts` | `useTooltip()` devuelve `triggerRef`, `tipRef`, `open`, `close` y `handle`, como `useMenu` |
 | Página | `docs/index.html` § Tooltip | Tres botones con tooltip, uno debajo; opciones y código |
 
@@ -1641,7 +1642,7 @@ El tooltip lleva `data-fx-side` (`top`, `bottom`, `left` o `right`) con el lado 
 8. **React 18 en StrictMode:** un solo tooltip y un solo `id` en la descripción aunque el efecto corra dos veces; se abre y se cierra una vez; al desmontar no queda ningún popover.
 9. **Nada de lo anterior se rompe:** menú 36/36 (la capa superior pasó a `toplayer.ts`), componentes 80/80, células 62/62, regiones 28/28, transacciones 37/37, navegación 114/114, layout 67/67, tokens 53/53, átomos 51/51 y formularios 61/61. `tsc` del core y de React, sin errores. El ejemplo de Next no se ha ejecutado.
 
-**Un arreglo de las herramientas.** `build-tokens-docs.mjs` compilaba el core y `@fluxus/ui`, pero no `@fluxus/react`: el arnés de las suites de React importa `@fluxus/react/base` desde su `dist`, y no veía `useTooltip`. Ahora lo compila también. Hasta hoy no había pasado porque ninguna fase cambiaba `@fluxus/react`.
+**Un arreglo de las herramientas.** `build-tokens-docs.mjs` compilaba el core y `@fluxus-ui/ui`, pero no `@fluxus-ui/react`: el arnés de las suites de React importa `@fluxus-ui/react/base` desde su `dist`, y no veía `useTooltip`. Ahora lo compila también. Hasta hoy no había pasado porque ninguna fase cambiaba `@fluxus-ui/react`.
 
 **Límites conocidos.**
 
@@ -1672,7 +1673,7 @@ Reglas:
 4. **Un `Menu` dentro del panel de otro es un submenú.** El padre se lo dice por contexto (`parent` de `attachMenu`). Solo entran en cascada los elementos (`[role="menuitem"]`, `[role="separator"]`), no el panel de un submenú.
 5. **Pares de color validados** (14.3): el tooltip es `text.inverse` sobre `surface.inverse`; menú y diálogo, `text` sobre `surface.raised`; los elementos del menú al pasar, sobre `surface.hover`.
 6. **Objetivo táctil.** Los elementos del menú miden `--fx-control-h-md` y, con puntero grueso, `--fx-target-min`. El botón de un `Disclosure` ocupa todo el ancho y al menos `--fx-target-min` de alto.
-7. **Sin framework:** `attachTooltip`, `attachMenu` y `attachDialog` son del core; `attachDisclosure(boton, cuerpo)` es nuevo, en `@fluxus/ui/disclosure`.
+7. **Sin framework:** `attachTooltip`, `attachMenu` y `attachDialog` son del core; `attachDisclosure(boton, cuerpo)` es nuevo, en `@fluxus-ui/ui/disclosure`.
 
 **Lo construido.**
 
@@ -1687,7 +1688,7 @@ Reglas:
 | `attachDisclosure` | `src/disclosure/attach.ts:27` | Lo mismo sin React: la flecha es la misma figura con otro trazado (`:40`) |
 | Página | `build-overlays-docs.mjs` → `docs/overlays.html` | Tooltips, un menú con submenú y un elemento desactivado, un diálogo y un desplegable |
 
-`@fluxus/ui` pasa a la versión 0.18.0.
+`@fluxus-ui/ui` pasa a la versión 0.18.0.
 
 **Lo que la auditoría encontró y se corrigió:**
 
@@ -1696,7 +1697,7 @@ Reglas:
 
 **Auditoría** (`verify-overlays.mjs`, 33 comprobaciones):
 
-1. **Peso en gzip:** `tooltip.css` 411 B, `menu.css` 734, `dialog.css` 556, `disclosure.css` 494; `@fluxus/ui/disclosure` minificado, 484 B. `@fluxus/ui/react` pasa a 8404 B y `styles.css` entera a 9513 B.
+1. **Peso en gzip:** `tooltip.css` 411 B, `menu.css` 734, `dialog.css` 556, `disclosure.css` 494; `@fluxus-ui/ui/disclosure` minificado, 484 B. `@fluxus-ui/ui/react` pasa a 8404 B y `styles.css` entera a 9513 B.
 2. **Servidor:** el tooltip y el panel del menú salen con `hidden` y su papel; los tres elementos del menú con `menuitem` y `tabindex="-1"`, el desactivado con `disabled` y el enlace como `<a>`; el diálogo, cerrado y nombrado por su título; el desplegable, con `aria-expanded`, `aria-controls` y la región oculta o no según `defaultOpen`.
 3. **Cerrado, nada ocupa sitio,** y el envoltorio del disparador es `display: contents` sin caja.
 4. **Nombres:** el tooltip describe su botón; el menú tiene nombre y sus elementos; el diálogo se llama como su título.
@@ -1749,7 +1750,7 @@ El botón no se mueve de su sitio en el DOM ni cambia de tamaño: solo pasa a `v
 
 1. **`verify-components.mjs`**, con la prueba del diálogo rehecha (81 comprobaciones, una más): en el primer fotograma el diálogo tiene exactamente la caja del botón y el botón está oculto; crece en ancho y en alto sin bajar nunca, con un paso máximo de 22 px por fotograma hasta 420 px; el fondo llega con él; en reposo no le queda geometría en línea y el foco está dentro; con Escape vuelve encogiendo hasta la caja del botón, se cierra y el foco vuelve al botón. **En ningún fotograma se ven los dos ni ninguno.** 81 de 81.
 2. **Control:** la misma prueba con el `dialog.ts` anterior da 76 de 81. Fallan justo las cinco que describen la transformación.
-3. **`verify-overlays.mjs`** (34 comprobaciones, una más): el `Dialog` de `@fluxus/ui` empieza en la caja de su botón, con 1 px de margen, leído en la misma tarea que el clic, y el botón vuelve a verse al cerrarse. 34 de 34 tres veces, con la CPU seis veces más lenta y con React 19.
+3. **`verify-overlays.mjs`** (34 comprobaciones, una más): el `Dialog` de `@fluxus-ui/ui` empieza en la caja de su botón, con 1 px de margen, leído en la misma tarea que el clic, y el botón vuelve a verse al cerrarse. 34 de 34 tres veces, con la CPU seis veces más lenta y con React 19.
 4. **Con la CPU seis veces más lenta**, `verify-components` da 77 de 81. Las cuatro que fallan son de tiempo real y ya fallaban así (14.18): el relevo interrumpido, la vuelta del menú y los dos esquemas de división. Las del diálogo pasan.
 5. **Nada de lo anterior se rompe:** menú 36/36, tooltip 28/28, átomos 51/51, formularios 61/61, navegación 114/114 y layout 67/67.
 6. **Peso:** `attachDialog` importado solo pasa de 2,2 a 2,9 kB (esbuild, min+gzip -9).
@@ -1824,7 +1825,7 @@ Detalles que cuentan:
 
 **Auditoría** (`verify-content.mjs`, 30 comprobaciones; 30 de 30 tres veces, con la CPU seis veces más lenta y con el arnés empaquetado con React 19):
 
-1. **Peso en gzip:** `card.css` 609 B, `data-list.css` 950, `empty.css` 483 (presupuesto 1024 cada una). `LinkCard` y `DataList` juntos, minificados y sin sus dependencias, 494 B (presupuesto 512). `@fluxus/ui/markup` pasa a 1421 B, `@fluxus/ui/react` a 8681 y `styles.css` a 10262.
+1. **Peso en gzip:** `card.css` 609 B, `data-list.css` 950, `empty.css` 483 (presupuesto 1024 cada una). `LinkCard` y `DataList` juntos, minificados y sin sus dependencias, 494 B (presupuesto 512). `@fluxus-ui/ui/markup` pasa a 1421 B, `@fluxus-ui/ui/react` a 8681 y `styles.css` a 10262.
 2. **Contrato:** nada en bucle, solo transiciones de pintura, ninguna regla que dependa de la posición entre hermanos (`:first-child`, `:last-child`, `:nth-child`), sin `!important`. El motor sigue en diferido y `/markup` sin `'use client'`.
 3. **Los tres pares nuevos** están en el contrato, y los temas base y OAF los pasan sin avisos.
 4. **Servidor** (`renderToStaticMarkup`): `Card` es una superficie y, con `<Cell as={Card}>`, una célula; el estado vacío con su título, su icono oculto y su acción; la fila es un `<li>` célula cuyo título es su enlace, con nombre de parte y `aria-current`; sin `href`, sin enlace; la lista con su papel y su nombre, y sin filas, su estado vacío dentro de un `<li>` célula; `LinkCard` con `data-link`, `aria-current`, `data-pending` y `aria-busy`.
@@ -1888,7 +1889,7 @@ Jhonny: «el tooltip puede tener la animación de las cards que se separan (pero
 
 **Límites conocidos.**
 
-1. **En prueba:** no es el efecto por defecto. Si lo pasa a ser, los 2,1 kB los paga todo tooltip, y `@fluxus/ui` tendrá que exponerlo en `Tooltip`, que hoy no lo hace.
+1. **En prueba:** no es el efecto por defecto. Si lo pasa a ser, los 2,1 kB los paga todo tooltip, y `@fluxus-ui/ui` tendrá que exponerlo en `Tooltip`, que hoy no lo hace.
 2. Pasar de un botón al siguiente cierra uno y abre el otro. Que el cuello se deslice de un botón a otro no está hecho.
 3. Un tooltip con borde propio lo pierde mientras está abierto: el trazado solo pinta el fondo.
 4. `clip-path: path()` no admite unidades relativas, así que el trazado se vuelve a escribir en cada fotograma. En un tooltip son unos pocos nodos.
@@ -1896,10 +1897,10 @@ Jhonny: «el tooltip puede tener la animación de las cards que se separan (pero
 
 **Decisión (2026-11-21).** Jhonny vio los dos efectos en la página y eligió el brote por defecto. Lo que cambió:
 
-1. `attachTooltip` usa `budEffect` cuando no se le da ninguno (`tooltip.ts`). El revelado pasa a ser una opción más, `revealEffect` (`reveal.ts`), exportada por `@fluxus/core` y `/base`.
+1. `attachTooltip` usa `budEffect` cuando no se le da ninguno (`tooltip.ts`). El revelado pasa a ser una opción más, `revealEffect` (`reveal.ts`), exportada por `@fluxus-ui/core` y `/base`.
 2. Cada efecto dice su distancia por defecto (`gap`): 10 px el brote, para que se vea el cuello, y 6 el revelado.
 3. **Peso:** `attachTooltip` pasa de 3270 a 4818 B. El revelado ya no va con él, así que pesa menos que el tooltip de prueba con `budEffect` (5415 B). Con el menú en la misma página, los dos suman 6968 B, porque ya no comparten el revelado.
-4. `@fluxus/ui` no cambia: su `Tooltip` usa `attachTooltip` sin efecto, así que brota.
+4. `@fluxus-ui/ui` no cambia: su `Tooltip` usa `attachTooltip` sin efecto, así que brota.
 5. **La suite** (`verify-tooltip.mjs`, 34 comprobaciones; 34 de 34, también con la CPU seis veces más lenta). Las comprobaciones de colocación esperan ahora 10 px. La prueba del revelado pide `revealEffect`, y la del brote ya no pide nada, así que comprueba el efecto por defecto. La de que nada lo recorta pulsa en el centro del tooltip, porque en las esquinas el recorte redondeado deja pasar el puntero. Las dos comprobaciones de peso se sustituyen por una: el brote va con el tooltip y el revelado no. Lo que se abre 34/34, componentes 81/81, menú 36/36 y navegación 114/114.
 
 El límite 1 de arriba ya no aplica.
@@ -1949,12 +1950,12 @@ Reglas de las plantillas:
 | `ListDetail` | `src/react/templates.tsx:23` | El detalle (`<aside>` célula, con `from` y `version`) y después la lista (célula), en un `<Cells>` dentro de un anfitrión `fx-template` |
 | `ThreePanel` | `src/react/templates.tsx:58` | Cabecera, trabajo con su `version`, pasos y propiedades, en ese orden de DOM |
 | Estilos | `css/toast.css`, `css/templates.css` | Las plantillas en `@layer fx.layout`. La lista se estrecha solo si hay un detalle que no sea un fantasma (`templates.css:21`). Dos consultas sobre el anfitrión (`:48`, `:71`). Los pasos llevan scroll propio (`:36`) |
-| Entrada | `@fluxus/ui/toast` | La pila sin React |
+| Entrada | `@fluxus-ui/ui/toast` | La pila sin React |
 | Página | `build-templates-docs.mjs` → `docs/templates.html` | Tres botones de aviso; una lista con su detalle; tres paneles; y botones que cambian el ancho del anfitrión sin volver a pintar |
 
 **Auditoría** (`verify-templates.mjs`, 33 comprobaciones; 33 de 33, también con la CPU seis veces más lenta y con el arnés empaquetado con React 19):
 
-1. **Peso en gzip:** `toast.css` 741 B, `templates.css` 722 (presupuesto 1024 cada una). `ListDetail` y `ThreePanel` juntos, minificados y sin sus dependencias, 494 B, y `useToast` 298 (presupuesto 512). **La pila sin React, 1382 B: casi el triple del presupuesto de 14.6.** Trae su propio DOM, sus relojes, el control del puntero y del foco, y sus voces. La suite comprueba que no pase de 1,4 kB. **Jhonny decidió el mismo día que ese es su presupuesto** (14.6). `@fluxus/ui/react` pasa a 10638 B y `styles.css` a 10972.
+1. **Peso en gzip:** `toast.css` 741 B, `templates.css` 722 (presupuesto 1024 cada una). `ListDetail` y `ThreePanel` juntos, minificados y sin sus dependencias, 494 B, y `useToast` 298 (presupuesto 512). **La pila sin React, 1382 B: casi el triple del presupuesto de 14.6.** Trae su propio DOM, sus relojes, el control del puntero y del foco, y sus voces. La suite comprueba que no pase de 1,4 kB. **Jhonny decidió el mismo día que ese es su presupuesto** (14.6). `@fluxus-ui/ui/react` pasa a 10638 B y `styles.css` a 10972.
 2. **Contrato:** ni bucles ni transiciones (lo mueven las células), sin `!important` y sin selectores por posición. El motor no está en ninguna importación estática de `/toast` ni de `/react`: solo en el `import()` del primer aviso.
 3. **Servidor:** la lista sola ocupa todo el ancho; con detalle, el `<aside>` va antes, nombrado, con su procedencia y su versión; `ThreePanel` sale en el orden cabecera, trabajo, pasos y propiedades, con nombres y versión.
 4. **El primer aviso** entra en su sitio sin membrana (11 opacidades intermedias), en una pila `fixed` que está en la capa superior. **El segundo brota del anterior:** hay membrana en 56 fotogramas. **Control:** con movimiento reducido no hay membrana.
@@ -2019,7 +2020,7 @@ Reglas:
 
 **Auditoría** (`verify-content.mjs`, 39 comprobaciones, 9 nuevas; 39 de 39 dos veces y con el arnés de React 19; con la CPU seis veces más lenta, 39 de 39 dos veces y 38 de 39 una, en una comprobación de 14.26):
 
-1. **Peso** (minificado y en gzip, cada pieza sola, sin sus dependencias): `Segmented` 507 B y `MorphPanel` 269 (presupuesto 512); `segmented.css` 678 B (presupuesto 1024). `@fluxus/ui/react` pasa a 11110 B y `styles.css` a 11168. La primera versión daba 586 B: estaban las dos en un fichero, la medida arrastraba los imports de la otra, y la marca se creaba atributo a atributo. Ahora es un fichero por pieza, y la marca se crea con `dataset` y `ariaHidden`.
+1. **Peso** (minificado y en gzip, cada pieza sola, sin sus dependencias): `Segmented` 507 B y `MorphPanel` 269 (presupuesto 512); `segmented.css` 678 B (presupuesto 1024). `@fluxus-ui/ui/react` pasa a 11110 B y `styles.css` a 11168. La primera versión daba 586 B: estaban las dos en un fichero, la medida arrastraba los imports de la otra, y la marca se creaba atributo a atributo. Ahora es un fichero por pieza, y la marca se crea con `dataset` y `ariaHidden`.
 2. **Servidor:** `Segmented` es un `<nav>` con nombre, con su lista de enlaces, el actual con `aria-current="page"`, la cifra en su `span` y el `data-fx-cell` que se le dé. `MorphPanel` pinta su primera vista en el elemento que diga `as`.
 3. **La marca** es una parte con nombre, está oculta al lector de pantalla y empieza sobre la opción actual. Al elegir la cuarta opción se desliza 297 px por 25 posiciones intermedias, se estira por el camino y llega a su sitio. El `nav` se llama «Estado», con sus cuatro enlaces de 36 px.
 4. **Contraste tal como se pinta:** la opción actual sobre la marca da 15,47 en claro y 13,72 en oscuro; su cifra, 5,99 y 7,72; las demás opciones sobre la página, 6,72 y 9,16.
@@ -2039,7 +2040,7 @@ Reglas:
 
 El criterio de la v0.18 (14.8) era que `apps/web/components/ui` de social-studio quedara vacía. Ya no existe: Jhonny borró la carpeta el 2026-11-21. El reparto pieza a pieza está en su `reference/17-componentes.md` § Vaciar `components/ui`.
 
-- **De Fluxus, importados directamente:** `Button`, `LinkCard`, `Disclosure`, `Segmented` y `MorphPanel` de `@fluxus/ui/react`, y `Card`, `Badge` (con `look="dot"`) y `Breadcrumbs` de `@fluxus/ui/markup`. Para que `/react` pudiera importarse sin envoltorio, su fuente lleva ahora `'use client'` además del banner de `dist` (`packages/ui/src/react/index.ts:1`): una aplicación que compila la fuente copiada, como el panel, no ve el banner.
+- **De Fluxus, importados directamente:** `Button`, `LinkCard`, `Disclosure`, `Segmented` y `MorphPanel` de `@fluxus-ui/ui/react`, y `Card`, `Badge` (con `look="dot"`) y `Breadcrumbs` de `@fluxus-ui/ui/markup`. Para que `/react` pudiera importarse sin envoltorio, su fuente lleva ahora `'use client'` además del banner de `dist` (`packages/ui/src/react/index.ts:1`): una aplicación que compila la fuente copiada, como el panel, no ve el banner.
 - **Del panel, porque conocen sus datos:** `StatusBadge`, `StepStateBadge` y `STATUS_LABEL` (`components/episode/status.tsx`), `SeqLinkCard`, la `LinkCard` de Fluxus con la navegación en secuencia (`components/motion/SeqLinkCard.tsx`), y `Stagger`, la espera de 140 ms de sus pantallas (`components/motion/Stagger.tsx`).
 - **La copia** de `packages/fluxus-*` es la de la v0.18, con §14.27 y §14.29.
 
@@ -2089,11 +2090,11 @@ El criterio de la v0.18 (14.8) era que `apps/web/components/ui` de social-studio
 
 ### 14.34 `false` en una ranura es nada (2026-11-22)
 
-**El fallo.** Las ranuras opcionales de los componentes de `@fluxus/ui` (el detalle de `ListDetail`, la cabecera y los paneles de `ThreePanel`, `lead`, `meta` y `actions` de `DataRow`, `empty` de `DataList`, los iconos de `Button`, `EmptyState`, `MenuItem` y `NavItem`, y el detalle de `AppShell`) solo trataban `undefined` y `null` como «no hay». La forma habitual en React, `cond && <X />`, da `false`, y entonces se pintaba la caja vacía. Lo encontré en social-studio: sin serie elegida, `ListDetail` pintaba un detalle vacío de 497 px de ancho y la lista se quedaba estrecha.
+**El fallo.** Las ranuras opcionales de los componentes de `@fluxus-ui/ui` (el detalle de `ListDetail`, la cabecera y los paneles de `ThreePanel`, `lead`, `meta` y `actions` de `DataRow`, `empty` de `DataList`, los iconos de `Button`, `EmptyState`, `MenuItem` y `NavItem`, y el detalle de `AppShell`) solo trataban `undefined` y `null` como «no hay». La forma habitual en React, `cond && <X />`, da `false`, y entonces se pintaba la caja vacía. Lo encontré en social-studio: sin serie elegida, `ListDetail` pintaba un detalle vacío de 497 px de ancho y la lista se quedaba estrecha.
 
 **El arreglo.** Todas esas condiciones pasan a `x != null && x !== false` (`packages/ui/src/markup.tsx`, `react/templates.tsx`, `react/content.tsx`, `react/atoms.tsx`, `react/overlays.tsx`, `react/shell.tsx`). La cadena vacía sigue contando como contenido, como en React.
 
-**Comprobación.** `verify-content.mjs` (`server.falseIsNothing`: una fila con `lead`, `meta` y `actions` a `false` es solo su título, y una lista con `empty={false}` no pinta ninguna fila) y `verify-templates.mjs` (`server.falseIsNoZone`: `detail={false}` es la lista sola, y un `ThreePanel` con sus tres ranuras a `false` solo tiene el trabajo). Con las fuentes anteriores fallan las dos; con las nuevas, 40/40 y 34/34. Lo demás de `@fluxus/ui`, sin cambios: átomos 51/51, formularios 61/61, lo que se abre 34/34, navegación 114/114 y layout 67/67, con los pesos dentro de su presupuesto.
+**Comprobación.** `verify-content.mjs` (`server.falseIsNothing`: una fila con `lead`, `meta` y `actions` a `false` es solo su título, y una lista con `empty={false}` no pinta ninguna fila) y `verify-templates.mjs` (`server.falseIsNoZone`: `detail={false}` es la lista sola, y un `ThreePanel` con sus tres ranuras a `false` solo tiene el trabajo). Con las fuentes anteriores fallan las dos; con las nuevas, 40/40 y 34/34. Lo demás de `@fluxus-ui/ui`, sin cambios: átomos 51/51, formularios 61/61, lo que se abre 34/34, navegación 114/114 y layout 67/67, con los pesos dentro de su presupuesto.
 
 ### 14.35 La espera nace del dedo: `attachPending` (2026-11-22)
 
@@ -2126,7 +2127,7 @@ Jhonny: «cuando doy click a un botón o enlace o tab que hace un llamado hay qu
 | Pieza | Dónde | Qué hace |
 |---|---|---|
 | `attachPending` | `packages/core/src/pending.ts:55` | Vigila con un `MutationObserver` lo que lleva `data-pending` dentro de `root` (`:178`); recuerda el último `pointerdown` (`:64`); empieza a pintar tras `delay` (`:145`); el radio sigue `0,9 · (1 − e^(−t/1,2 s))` (`:34`, `:104`); al acabar espera lo que falte de `minVisible` y se llena o, con `data-fx-failed`, vuelve a su punto (`:150`, `:157`); `data-fx-slow` a los 2,5 s (`:146`) |
-| Entradas | `packages/core/src/base.ts` | `attachPending`, `PendingOptions` y `PendingHandle` en `@fluxus/core` y `/base` |
+| Entradas | `packages/core/src/base.ts` | `attachPending`, `PendingOptions` y `PendingHandle` en `@fluxus-ui/core` y `/base` |
 | Indicador | `packages/core/src/indicator.ts:116`, `:199` | Un elemento con `data-pending` cuenta como activo antes que el resto, y su cambio despierta al observador |
 | Pestañas | `packages/ui/css/segmented.css` | La opción que espera lleva el color de la actual |
 | Página | `build-pending-docs.mjs` → `docs/pending.html` | Tarjetas, pestañas y enlaces con aspecto de botón; cuánto tarda (0,1, 1,8 o 4 s) y si falla |
@@ -2157,13 +2158,13 @@ Lo anterior, con el indicador y `segmented.css` cambiados: `verify-regions` 39/3
 3. No hay `fail()` en React: la aplicación pone `data-fx-failed` en el elemento antes de quitarle `data-pending`.
 4. Solo Chromium.
 
-### 14.36 Iconos vivos: `@fluxus/icons` (2026-11-22)
+### 14.36 Iconos vivos: `@fluxus-ui/icons` (2026-11-22)
 
 Jhonny: «hagamos el paquete de iconos, quiero que creemos iconos de microinteracciones al estilo lottie». La investigación está en `docs/investigacion-iconos-2026-11.md`; aprobó sus tres recomendaciones el mismo día (rejilla de 16 px con trazo de 1,5, gesto leve al posar el puntero, y la primera tanda). Esta sección es el diseño, escrito antes que el código.
 
 **Por qué no Lottie.** Un motor de Lottie, dotLottie o Rive pesa entre 40 y 100 kB; una película no se interrumpe con impulso; y no sigue al tema. Lo que se toma de Lottie es el resultado, no el formato. El modelo es el de SF Symbols: un vocabulario corto de efectos que trae el motor, y cada icono es un **dato** anotado.
 
-**Paquete.** `packages/icons`, `@fluxus/icons`. Depende solo de `@fluxus/core` (el spring y la consulta de movimiento reducido). `@fluxus/ui` no depende de él: su `Icon` (§14.19) sigue aceptando cualquier SVG, también estos. Es un cambio sobre §14.5, que decía «sin iconos propios»: sigue siendo cierto para `@fluxus/ui`.
+**Paquete.** `packages/icons`, `@fluxus-ui/icons`. Depende solo de `@fluxus-ui/core` (el spring y la consulta de movimiento reducido). `@fluxus-ui/ui` no depende de él: su `Icon` (§14.19) sigue aceptando cualquier SVG, también estos. Es un cambio sobre §14.5, que decía «sin iconos propios»: sigue siendo cierto para `@fluxus-ui/ui`.
 
 **Un icono es un dato** (`IconDef`): nombre, partes y gestos.
 
@@ -2199,7 +2200,7 @@ Una **pose** es: `d` (otro trazado con los mismos comandos), `x`, `y`, `r` (grad
 
 **Sin JavaScript y en el servidor.** `iconMarkup(def, { state, progress, label })` devuelve el SVG del icono en ese estado, y el motor, al llegar al reposo, deja exactamente esos mismos atributos: el reposo es idéntico al estático, que es lo que la prueba compara. El `<svg>` mide `1em`, usa `currentColor` y el trazo es `--fx-icon-stroke` (1,5 por defecto). Decorativo por defecto (`aria-hidden`); con `label`, `role="img"`.
 
-**React.** `Icon` en `@fluxus/icons/react`: pinta el SVG estático del primer estado y engancha el motor; `state` y `progress` pasan como atributos y los lee el motor, así que React no vuelve a tocar los trazados.
+**React.** `Icon` en `@fluxus-ui/icons/react`: pinta el SVG estático del primer estado y engancha el motor; `state` y `progress` pasan como atributos y los lee el motor, así que React no vuelve a tocar los trazados.
 
 **Movimiento reducido.** Los estados cambian sin recorrido y no hay gestos.
 
@@ -2250,12 +2251,12 @@ Una **pose** es: `d` (otro trazado con los mismos comandos), `x`, `y`, `r` (grad
 2. El trazado se dibuja en la dirección en que está escrito.
 3. Un trazado con varios `M` se dibuja como uno solo (de `pathLength` total), no subtrazado a subtrazado.
 4. El motor está por encima del objetivo de peso de la investigación (1,83 frente a 1,5 kB).
-5. ~~`@fluxus/ui` no lo usa todavía.~~ Desde §14.37, sí. social-studio lo usa desde el 2026-11-22 (copia en `packages/fluxus-icons`; su `reference/09-ui.md` § Iconos).
+5. ~~`@fluxus-ui/ui` no lo usa todavía.~~ Desde §14.37, sí. social-studio lo usa desde el 2026-11-22 (copia en `packages/fluxus-icons`; su `reference/09-ui.md` § Iconos).
 6. Los dibujos son propios y de primera mano: un diseñador tiene que revisarlos, sobre todo a 16 px.
 
-### 14.37 Todos los iconos, de `@fluxus/icons` (2026-11-22)
+### 14.37 Todos los iconos, de `@fluxus-ui/icons` (2026-11-22)
 
-Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega mas iconos animados en fluxus y ponlos en social studio». Eligió, el mismo día, poner icono a los glifos de texto del panel y a sus acciones de verbo claro (Cancelar y Guardar se quedan sin icono), y pasar ya a `@fluxus/icons` los iconos que `@fluxus/ui` dibujaba a mano. Esta sección es el diseño, escrito antes que el código; lo del panel está en su `reference/09-ui.md` § Iconos.
+Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega mas iconos animados en fluxus y ponlos en social studio». Eligió, el mismo día, poner icono a los glifos de texto del panel y a sus acciones de verbo claro (Cancelar y Guardar se quedan sin icono), y pasar ya a `@fluxus-ui/icons` los iconos que `@fluxus-ui/ui` dibujaba a mano. Esta sección es el diseño, escrito antes que el código; lo del panel está en su `reference/09-ui.md` § Iconos.
 
 **Segunda tanda: once iconos.** Salen de lo que el panel necesita; el gesto de cada uno dice qué hace el botón, sin cambiar de estado.
 
@@ -2270,7 +2271,7 @@ Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega m
 | `login` | Entrar | Con el puntero, la flecha entra |
 | `shield` | Verificar | Con el puntero, late |
 
-**`@fluxus/ui` usa `@fluxus/icons`.** Cambia lo que decía §14.36 («`@fluxus/ui` no depende de él»): ahora sí, y los cinco dibujos a mano desaparecen.
+**`@fluxus-ui/ui` usa `@fluxus-ui/icons`.** Cambia lo que decía §14.36 («`@fluxus-ui/ui` no depende de él»): ahora sí, y los cinco dibujos a mano desaparecen.
 
 | Pieza | Antes | Ahora |
 |---|---|---|
@@ -2280,7 +2281,7 @@ Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega m
 | Aviso (`createToaster`) | Una X dibujada en `toaster.ts` | `close`, con su gesto |
 | `NavCollapseButton` | Una flecha que `nav.css` volteaba con la barra plegada | `sidebar`, que ya dice su estado. `nav.css` solo voltea un icono propio que no sea vivo |
 
-**El trazo.** §14.36 decía que el trazo es `--fx-icon-stroke` (1,5), pero no estaba hecho: el marcado escribe `stroke-width="1.5"` y nada lo cambiaba. Lo hace `icon.css`: `.fx-i` toma `--fx-icon-stroke`, 1,5 si no se dice otra cosa. El `Checkbox` pone 2, como tenía su marca. Las flechas y la X de `@fluxus/ui` tenían 1,75 y pasan a 1,5, como todos los iconos: es el único cambio a la vista fuera del movimiento.
+**El trazo.** §14.36 decía que el trazo es `--fx-icon-stroke` (1,5), pero no estaba hecho: el marcado escribe `stroke-width="1.5"` y nada lo cambiaba. Lo hace `icon.css`: `.fx-i` toma `--fx-icon-stroke`, 1,5 si no se dice otra cosa. El `Checkbox` pone 2, como tenía su marca. Las flechas y la X de `@fluxus-ui/ui` tenían 1,75 y pasan a 1,5, como todos los iconos: es el único cambio a la vista fuera del movimiento.
 
 **Lo que se quita.** `CHEVRON_DOWN` y `CHEVRON_UP` (`./disclosure`) y `CHECK_PATH` y `MIXED_PATH` (`./forms`): eran los trazados que se cambiaban, y ahora son estados de un icono. `createSwap` sigue en el core.
 
@@ -2290,7 +2291,7 @@ Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega m
 |---|---|---|
 | Los once | `packages/icons/src/icons/` | `close`, `plus`, `arrow-left`, `arrow-right`, `arrow-up`, `arrow-down`, `pencil`, `tick`, `lock`, `login` y `shield`, un módulo cada uno. Se exportan en camelCase (`arrowLeft`) y se llaman en kebab-case (`arrow-left`): quien busca un icono por su nombre construye el mapa con `def.name`, como la página |
 | `Select` | `packages/ui/src/react/forms.tsx:167` | El marcado de `chevron`, sin motor: no tiene estado ni gesto |
-| `Checkbox` | `forms.tsx:211` | `Icon` de `@fluxus/icons/react` con `tick`, y `state` `off`, `mixed` o ninguno |
+| `Checkbox` | `forms.tsx:211` | `Icon` de `@fluxus-ui/icons/react` con `tick`, y `state` `off`, `mixed` o ninguno |
 | `attachCheckbox` | `packages/ui/src/forms/attach.ts:30` | Engancha el motor al `tick` de la caja (si la caja no lo trae, lo pinta, `:27`) y pone `data-state` cuando cambia la casilla |
 | `Disclosure` | `packages/ui/src/react/overlays.tsx:253` | `chevron`, que lee el `aria-expanded` del botón |
 | `attachDisclosure` | `packages/ui/src/disclosure/attach.ts:29` | Lo mismo sin framework |
@@ -2309,7 +2310,7 @@ Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega m
 
    Los 45 estados de los 31 iconos, en reposo, son su marcado y no se salen de la rejilla.
 2. **Peso:** el motor sigue en 1837 B. El icono medio pesa 179 B; el que más, la varita, 274.
-3. **Las suites de `@fluxus/ui` que cambian:**
+3. **Las suites de `@fluxus-ui/ui` que cambian:**
    - **`verify-forms.mjs`, 61 de 61.** La marca del `Checkbox` se comprueba por el `tick`:
      - en el servidor, entero, sin dibujar o en guion según la casilla;
      - al marcar, se escribe pasando por 5 valores o más;
@@ -2318,11 +2319,11 @@ Jhonny: «todos los iconos que usa social studio deben estar en fluxus, agrega m
      - **Control:** sin el motor, el `tick` está entero en el primer fotograma.
    - **`verify-overlays.mjs`, 34 de 34.** La flecha del `Disclosure` acaba en `rotate(-180 8 8)` al abrir y sin `transform` al cerrar.
    - **`verify-nav.mjs`, 115 de 115, una más.** Con la barra plegada, el `sidebar` de React no se voltea y dice «plegada». Un icono propio que no es vivo, el de la página, sí se voltea.
-   - **`verify-templates.mjs`, 34 de 34.** La pila de avisos se mide, como las demás piezas, sin sus dependencias, ahora también sin `@fluxus/icons`: 1374 B, por debajo de los 1382 de antes, porque la X ya no va dentro.
+   - **`verify-templates.mjs`, 34 de 34.** La pila de avisos se mide, como las demás piezas, sin sus dependencias, ahora también sin `@fluxus-ui/icons`: 1374 B, por debajo de los 1382 de antes, porque la X ya no va dentro.
 4. **El resto de suites, sin cambios en su código, en verde:**
    - **Con recuento:** `verify-atoms` 51, `verify-cells` 62, `verify-components` 81, `verify-content` 40, `verify-layout` 67, `verify-menu` 36, `verify-pending` 21, `verify-regions` 39, `verify-tokens` 53, `verify-tooltip` 34 y `verify-transaction` 37.
    - **Las que imprimen JSON, sin errores:** `verify`, `verify-exit` y `verify-nowaapi`.
-5. **Peso de `@fluxus/ui`:** `@fluxus/ui/react`, 10925 B en gzip; `styles.css`, 11250.
+5. **Peso de `@fluxus-ui/ui`:** `@fluxus-ui/ui/react`, 10925 B en gzip; `styles.css`, 11250.
 
 **Límites conocidos.**
 
@@ -2364,7 +2365,7 @@ Jhonny: «los botones que requieren confirmacion deben dividirse como en Cells»
 
 **Qué pasa con `ConfirmButton`.** El botón es una célula (§8). Al pulsarlo se divide en dos hijas, «Confirmar» y «Cancelar», que nacen de él con la mitosis del motor. Cancelar, Escape o el tiempo las funden de nuevo en el botón. Confirmar llama a la acción y también vuelve a un solo botón. El contenedor es el escenario: la fila se abre y se cierra con él, sin saltos.
 
-**API** (`@fluxus/ui/react`):
+**API** (`@fluxus-ui/ui/react`):
 
 | Prop | Qué es |
 |---|---|
@@ -2387,7 +2388,7 @@ Jhonny: «los botones que requieren confirmacion deben dividirse como en Cells»
 
 **Lo que el motor ya hace y lo que no.** La membrana solo vierte envolturas de color liso (`cells.ts:812`). Con una superficie en degradado, como el primario de social-studio, esa célula conserva su envoltura: viaja y crece como caja, sin cuello. La que cancela, de color liso, sí sale como bulbo. No se cambia el motor para esto.
 
-**Peso.** `ConfirmButton`, minificado y sin sus dependencias, ≤ 0,5 kB (14.6). El motor de células es el de `@fluxus/react/lazy`: llega con la primera célula de la página. Su hoja, `confirm.css`, ≤ 1 kB.
+**Peso.** `ConfirmButton`, minificado y sin sus dependencias, ≤ 0,5 kB (14.6). El motor de células es el de `@fluxus-ui/react/lazy`: llega con la primera célula de la página. Su hoja, `confirm.css`, ≤ 1 kB.
 
 **Página y pruebas.**
 - **Página:** `docs/confirm.html`, con un React de producción dentro.
@@ -2409,7 +2410,7 @@ Jhonny: «los botones que requieren confirmacion deben dividirse como en Cells»
 
 | Pieza | Dónde | Qué hace |
 |---|---|---|
-| `ConfirmButton` | `packages/ui/src/react/confirm.tsx` | Un contenedor de células (`useCellLayout` de `@fluxus/react/lazy`, esquema `standard`) con un botón, o con sus dos mitades. Las ids salen de `useId` (`:34`). `to` (`:43`) cambia de uno a otro dentro de `layoutTo` y apunta adónde debe ir el foco, que se mueve en un efecto de layout (`:65`). `arm` (`:49`) programa el tiempo, salvo con el puntero encima o el foco dentro. La mitad que confirma ignora lo que llega en sus primeros 400 ms (`:95`). Al posar el puntero pide el motor (`preloadCells`), para que el primer clic no lo espere |
+| `ConfirmButton` | `packages/ui/src/react/confirm.tsx` | Un contenedor de células (`useCellLayout` de `@fluxus-ui/react/lazy`, esquema `standard`) con un botón, o con sus dos mitades. Las ids salen de `useId` (`:34`). `to` (`:43`) cambia de uno a otro dentro de `layoutTo` y apunta adónde debe ir el foco, que se mueve en un efecto de layout (`:65`). `arm` (`:49`) programa el tiempo, salvo con el puntero encima o el foco dentro. La mitad que confirma ignora lo que llega en sus primeros 400 ms (`:95`). Al posar el puntero pide el motor (`preloadCells`), para que el primer clic no lo espere |
 | Hoja | `packages/ui/css/confirm.css` | `.fx-confirm`: una fila en línea, con el hueco de los botones |
 | Página | `build-confirm-docs.mjs` → `docs/confirm.html` | Cinco casos con React de producción en StrictMode, empaquetados desde las fuentes (`scripts/confirm-demo.tsx`) |
 
@@ -2501,7 +2502,7 @@ Jhonny: «tratemos de optimizarlo e investigar si es valido hacer excepciones co
 
 - **Llegar a 512** obliga a quitar casi todas (−235 B).
 - **El core no ayuda hoy:** el tiempo es lo único común, con la pila de avisos, y la pila no lo usa así. Llevarlo al core solo para esta pieza sería esconder el peso.
-- **Diferir tampoco:** el motor de células ya llega diferido (`@fluxus/react/lazy`), y lo que queda es lo que hace falta al primer clic.
+- **Diferir tampoco:** el motor de células ya llega diferido (`@fluxus-ui/react/lazy`), y lo que queda es lo que hace falta al primer clic.
 
 **Decisión:** una excepción de 768 B para `ConfirmButton` (747 medidos, un 3 % de margen), con el motivo escrito en 14.6. Propuesta y aprobada por Jhonny el 2026-11-22 («si»). Las condiciones de arriba quedan como la forma de conceder cualquier otra.
 
@@ -2520,7 +2521,7 @@ Jhonny: «empieza, audita al final». Fue la respuesta a la comparación con Mat
 
 Esta sección es el diseño, escrito antes que el código.
 
-**`RadioGroup`** (cliente, `@fluxus/ui/react`). Radios nativos con aspecto; el sistema les da el teclado y el formulario.
+**`RadioGroup`** (cliente, `@fluxus-ui/ui/react`). Radios nativos con aspecto; el sistema les da el teclado y el formulario.
 - **API:**
   - `options` (`value`, `label`, `hint`, `disabled`);
   - `value` o `defaultValue`, con `onChange(value)`;
@@ -2533,7 +2534,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **Sin JavaScript** los radios funcionan, y el elegido se marca con CSS (`:checked`).
 - **Peso:** ≤ 512 B propios; `radio.css` ≤ 1 kB.
 
-**`Message`** (servidor, `@fluxus/ui/markup`). Un aviso en su sitio, no flotante como `Toast`.
+**`Message`** (servidor, `@fluxus-ui/ui/markup`). Un aviso en su sitio, no flotante como `Toast`.
 - **API:**
   - `tone`: `neutral`, `info`, `success`, `warning` o `danger`;
   - `title` opcional y el texto;
@@ -2544,7 +2545,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **Sin movimiento propio:** quien lo pone y lo quita lo anima, como hasta ahora.
 - **Peso:** 0 B de JavaScript; `message.css` ≤ 1 kB.
 
-**`Avatar`** (servidor, `@fluxus/ui/markup`).
+**`Avatar`** (servidor, `@fluxus-ui/ui/markup`).
 - **API:**
   - `name` da las iniciales (hasta dos palabras) y el color, que sale de uno de los tonos del tema elegido por el nombre: el mismo nombre, el mismo color;
   - `src` pone una imagen encima;
@@ -2552,7 +2553,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **Accesibilidad:** con `label` es `role="img"`; sin él es decorativo, como cuando el nombre ya está escrito al lado.
 - **Peso:** 0 B de JavaScript; `avatar.css` ≤ 1 kB.
 
-**`FileDrop`** (cliente, `@fluxus/ui/react`).
+**`FileDrop`** (cliente, `@fluxus-ui/ui/react`).
 - **Qué es:** el `<input type="file">` de siempre, que sigue siendo el control del formulario (`FormData` lo lee igual), dentro de una zona donde también se suelta.
 - **API:**
   - `name`, `accept`, `multiple`, `required`;
@@ -2639,7 +2640,7 @@ Jhonny: «perfecto, puedes continuar», tras la primera tanda (§14.42). El crit
 
 Esta sección es el diseño, escrito antes que el código.
 
-**`Tag`** (servidor, `@fluxus/ui/markup`). Una ficha: una clave, una variable, una etiqueta. No es `Badge`, que dice un estado.
+**`Tag`** (servidor, `@fluxus-ui/ui/markup`). Una ficha: una clave, una variable, una etiqueta. No es `Badge`, que dice un estado.
 - **API:**
   - `as`: `span` (por defecto), `code`, `mark`, `button` o un componente;
   - `tone`: `neutral` o `accent`;
@@ -2655,13 +2656,13 @@ Esta sección es el diseño, escrito antes que el código.
 
 **`Stat`** (servidor). Una cifra con su etiqueta.
 - **API:**
-  - `label` y `value`. `value` es un nodo: un número, o un `Counter` de `@fluxus/react` si tiene que rodar;
+  - `label` y `value`. `value` es un nodo: un número, o un `Counter` de `@fluxus-ui/react` si tiene que rodar;
   - `hint` opcional;
   - `tone`: `neutral` o `accent`, cuando la cifra pide atención.
 - **Cifras tabulares,** para que no bailen al rodar.
 - **Peso:** 0 B; `stat.css` ≤ 1 kB.
 
-**`Steps`** (cliente, `@fluxus/ui/react`). Una secuencia de pasos en un `<ol>`.
+**`Steps`** (cliente, `@fluxus-ui/ui/react`). Una secuencia de pasos en un `<ol>`.
 - **API:**
   - `items`: `{ key, label, meta?, state?, aside? }`. `state` es `todo` (por defecto), `done` o `error`. `aside` va al final de la fila: el panel pone ahí su insignia;
   - `current`: la clave del paso en curso, que se marca con `aria-current="step"`;
@@ -2787,7 +2788,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **En vivo** (Chrome 157 de Jhonny):
   - **el icono del invitado en «Nuevo episodio»:** la lista es la de Fluxus. Tiene 24 opciones, se desplaza dentro de sus 20 rem, la marca de la elegida va en yema y la flecha está girada;
   - **las dos casillas de la agenda:** la caja queda a 10 px del borde de arriba, con la primera línea a 10 px, también la de dos líneas.
-- **Un tropiezo al entregar, ya resuelto:** el layout del panel importó `@fluxus/ui/select.css` antes de que el `package.json` de la copia la exportara. El servidor de desarrollo compiló en medio y guardó el «no se encuentra»; tocar los ficheros no bastó, y una recarga completa de la página sí. La regla para las próximas entregas: primero el `exports` de la copia, luego el `import`.
+- **Un tropiezo al entregar, ya resuelto:** el layout del panel importó `@fluxus-ui/ui/select.css` antes de que el `package.json` de la copia la exportara. El servidor de desarrollo compiló en medio y guardó el «no se encuentra»; tocar los ficheros no bastó, y una recarga completa de la página sí. La regla para las próximas entregas: primero el `exports` de la copia, luego el `import`.
 - **Límite conocido:** cuando no hay sitio debajo, el navegador abre la lista hacia arriba, y la lista sigue creciendo desde su borde de arriba (`transform-origin: top`). El CSS no sabe hacia qué lado la abrió el navegador. Las consultas de contenedor anclado, que lo dirían, todavía no las usa Fluxus.
 - **De la segunda tanda (§14.43), revisada en esta pasada:**
   - **En `Steps`, el estado de un paso hecho o con error solo lo dice el color de su círculo.** Una app tiene que decirlo también con texto, en `aside` o en `meta`. El panel lo hace con su insignia (`StepStateBadge`), y la página de prueba con «en curso». Queda escrito como regla de uso, sin código nuevo.
@@ -2804,7 +2805,7 @@ Esta sección es el diseño, escrito antes que el código.
 - la opción activa se dice con `aria-activedescendant`;
 - la lista es un `listbox` con sus `option`.
 
-**`attachCombobox(input, list, options)`** (core, `@fluxus/core/base`, sin framework, como `attachMenu`).
+**`attachCombobox(input, list, options)`** (core, `@fluxus-ui/core/base`, sin framework, como `attachMenu`).
 - **Filtra** por lo escrito, sin distinguir mayúsculas ni tildes («piramide» encuentra «Pirámide»). Lo que no encaja se esconde (`hidden`). Si no queda nada, enseña el elemento `[data-fx-empty]` de la lista.
 - **Teclado:**
   - flecha abajo abre y baja, flecha arriba sube, saltando lo escondido y lo desactivado;
@@ -2818,7 +2819,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **Avisa** con `onChoose(value)`.
 - **Peso:** objetivo ≤ 2,5 kB min+gzip importándolo solo (`attachMenu`, el más parecido, mide 3,51 kB).
 
-**`Combobox`** (cliente, `@fluxus/ui/react`).
+**`Combobox`** (cliente, `@fluxus-ui/ui/react`).
 - **API:**
   - `options`: `{ value, label, hint?, disabled? }[]`;
   - `value` o `defaultValue`, con `onChange(value)`;
@@ -2905,7 +2906,7 @@ Jhonny: «podemos continuar». De lo que queda de la tercera tanda (§14.45), el
 
 Esta sección es el diseño, escrito antes que el código.
 
-**`Slider`** (cliente, `@fluxus/ui/react`, en `forms.tsx` para recibir lo que da un `Field`).
+**`Slider`** (cliente, `@fluxus-ui/ui/react`, en `forms.tsx` para recibir lo que da un `Field`).
 - **Es un `<input type="range">` nativo, transparente, sobre un carril, un relleno y un pulgar dibujados**, como la casilla sobre su caja (§14.20). El teclado, el arrastre, el formulario y el `role="slider"` son los del navegador.
 - **API:**
   - `min`, `max`, `step`;
@@ -2994,7 +2995,7 @@ Jhonny: «Perfecto, continuar», tras la propuesta de que lo siguiente fuera el 
 
 Esta sección es el diseño, escrito antes que el código.
 
-**`attachDatePicker(button, panel, options)`** (core, `@fluxus/core/base`, sin framework, como `attachMenu`).
+**`attachDatePicker(button, panel, options)`** (core, `@fluxus-ui/core/base`, sin framework, como `attachMenu`).
 - **El calendario lo construye el core en el panel,** al abrirlo. El servidor no pinta un mes que nadie ha pedido.
 - **Fechas:** como `AAAA-MM-DD`, sin horas ni zonas. Las cuentas se hacen en UTC, así que un cambio de hora no mueve un día.
 - **El idioma** sale de `Intl` (`locale`, por defecto el `lang` de la página): los nombres del mes, de los días y el nombre completo de cada día para un lector de pantalla. La semana empieza en lunes (`weekStart`).
@@ -3021,7 +3022,7 @@ Esta sección es el diseño, escrito antes que el código.
 - **La colocación,** debajo o encima y sin salirse por la derecha, pasa a `toplayer.ts` (`place`). La comparten `attachCombobox` y este.
 - **Peso:** objetivo ≤ 4 kB min+gzip importado solo, porque incluye `createSwap` (`attachMenu` mide 3,51 kB).
 
-**`DatePicker`** (cliente, `@fluxus/ui/react`, en `forms.tsx` para recibir lo que da un `Field`).
+**`DatePicker`** (cliente, `@fluxus-ui/ui/react`, en `forms.tsx` para recibir lo que da un `Field`).
 - **API:**
   - `value` o `defaultValue`, con `onChange(iso)`;
   - `mode`, `min`, `max`, `locale`;
@@ -3114,7 +3115,7 @@ Las dos se quedan fuera de esta tanda.
 
 Esta sección es el diseño, escrito antes que el código.
 
-**`DataTable`** (cliente, `@fluxus/ui/react`).
+**`DataTable`** (cliente, `@fluxus-ui/ui/react`).
 - **Una `<table>` de verdad,** con `caption`, `thead` y `tbody`. Si no cabe de ancho, se desplaza dentro de su caja, que se puede enfocar y tiene nombre.
 - **API.** El panel la usa desde páginas de servidor, y una página de servidor no puede pasar funciones a un componente de cliente. Por eso **cada fila llega ya pintada:**
   - `columns`: `{ key, header, sortable?, align?: 'start' | 'end' }[]`;
@@ -3175,7 +3176,7 @@ La fila de la lista gana `costCents` y `updatedAt`.
   - el botón de la cabecera hace `reorder(tbody, () => flushSync(() => pick(key)))`. `flushSync` deja el orden nuevo en el DOM antes de pintar, y así cada fila sale de donde estaba;
   - cabeceras ordenables como `<button type="button" class="fx-table__sort">`, y `aria-sort` solo en la ordenada;
   - `data-align="end"` en la cabecera y en las celdas de esa columna;
-  - se exporta desde `@fluxus/ui/react`.
+  - se exporta desde `@fluxus-ui/ui/react`.
 - **`data-table.css`:**
   - **La caja tiene `inline-size: 0; min-inline-size: 100%`:** no le da a su contenedor anchura propia y ocupa la entera. Una tabla más ancha se desplaza en su caja en vez de ensanchar la página. Lo encontró la suite: dentro de una rejilla, la tabla empujaba la columna y la página entera se desplazaba de lado;
   - **cada celda lleva su filete de arriba y su fondo,** sin `border-collapse`. Así una fila que viaja tapa a las que cruza, y nada cambia con el orden;
@@ -3308,7 +3309,7 @@ Medido:
 4. **En modo semana, el subrayado son siete rayas, una bajo cada número,** no una línea continua. Se lee como «esta semana», y no gasta bytes que no hay.
 5. **La consulta de semanas no tiene límite.** Una cuenta con años de agenda traería cientos de fechas. Hoy son unas pocas.
 
-## 15. Fluxus para React Native (`@fluxus/native`)
+## 15. Fluxus para React Native (`@fluxus-ui/native`)
 
 ### 15.1 La reunión: decisiones antes del código (2026-11-27)
 
@@ -3386,7 +3387,7 @@ Fuentes:
 - *Descartado:* NativeWind, Unistyles o un compilador. Son una dependencia y un paso de montaje más para quien instale el paquete.
 
 **Decisión 5. Dónde vive y cómo se distribuye.**
-- `packages/native` en el monorepo de Fluxus, con el nombre `@fluxus/native`.
+- `packages/native` en el monorepo de Fluxus, con el nombre `@fluxus-ui/native`.
 - Dependencias de quien lo use (`peerDependencies`): `react`, `react-native`, `react-native-reanimated` y `react-native-worklets`. Nada más en el catálogo mínimo.
 - Solo JavaScript, sin código nativo propio.
 - Se publica con builder-bob cuando se publique la web: la cuenta y el nombre siguen pendientes (hoja de ruta, «Pendiente de v0.12»).
@@ -3446,7 +3447,7 @@ Fuentes:
   - los pesos salen como texto (`'500'`), que es lo que pide React Native;
   - **fuera, por ahora:** las familias de letra (los componentes usan la del sistema) y las sombras;
   - `packages/ui/scripts/build-native-tokens.mjs` valida cada tema con el validador de la web y escribe `packages/native/src/generated/tokens.ts`: los temas `base` y `oaf`, los tipos con el nombre de cada token, y los tokens de movimiento leídos del core. Las curvas pasan de `cubic-bezier(…)` a sus cuatro números.
-- **El paquete `packages/native` (`@fluxus/native` 0.1.0):**
+- **El paquete `packages/native` (`@fluxus-ui/native` 0.1.0):**
   - `theme.tsx`: `ThemeProvider` y `useTheme`. Sigue el modo del sistema o el que se le fije. Sin proveedor, `useTheme` falla con un mensaje que dice qué falta;
   - `motion.ts`: `spring(to, preset)` y `timing(to, duración, curva)` sobre Reanimated, con los mismos nombres que la web. Con movimiento reducido en el sistema, el valor llega de golpe (`ReduceMotion.System`);
   - `Text.tsx`: las seis variantes de la escala tipográfica y seis tonos. Un título es cabecera para el lector de pantalla;
@@ -3457,7 +3458,7 @@ Fuentes:
 
 **Cambios respecto al diseño, y por qué:**
 - **La prop de `Text` se llama `variant`, no `role`.** React Native ya tiene una prop `role`, la de ARIA, y los tipos chocaban.
-- **El paquete no depende de `@fluxus/core` al ejecutarse.** Metro no descarta el código que no se usa, así que importar el core metería en la app todo su código del DOM. Los tokens de movimiento se copian al generar, y la fuente sigue siendo `core/src/tokens.ts`.
+- **El paquete no depende de `@fluxus-ui/core` al ejecutarse.** Metro no descarta el código que no se usa, así que importar el core metería en la app todo su código del DOM. Los tokens de movimiento se copian al generar, y la fuente sigue siendo `core/src/tokens.ts`.
 
 **Versiones con las que se probó:** React Native 0.88.1, React 19.3.1, Reanimated 4.8.0, worklets 0.14.0, Jest 29.7 y React Native Testing Library 14.1.
 
@@ -3497,7 +3498,7 @@ Jhonny: «sí, la aplicación se va a hacer justo después de tener este paquete
 - **La app de ejemplo** (`examples/native`, Expo 58):
   - una pantalla con las ocho piezas, tres temas (`alba`, `base`, `oaf`) y los dos modos;
   - **el tema `alba` es un ejemplo:** el azul del manual de marca, `#0047BA`, en claro, y `#8FB6F0` en oscuro, los dos de `colombia-estudia/packages/design-tokens/src/values/light.ts` y `dark.ts`. Pasa el validador de contraste. El tema de verdad se hace en Colombia Estudia contra su propio contrato;
-  - `metro.config.js` hace que React, React Native, Reanimated y worklets se resuelvan siempre desde la app. En el monorepo, `@fluxus/native` tiene sus propias copias para sus pruebas, y una app con dos copias de React falla.
+  - `metro.config.js` hace que React, React Native, Reanimated y worklets se resuelvan siempre desde la app. En el monorepo, `@fluxus-ui/native` tiene sus propias copias para sus pruebas, y una app con dos copias de React falla.
 - **Pruebas:** 18 de Jest, y `verify-native.mjs` con 16 comprobaciones.
 
 **Auditoría.**
@@ -3606,9 +3607,9 @@ Fuentes:
 
 | Entrada | Piezas | Pide |
 |---|---|---|
-| `@fluxus/native` | todas las demás | lo de siempre |
-| `@fluxus/native/icon` | `Icon` | `react-native-svg` |
-| `@fluxus/native/screen` | `Screen` | `react-native-safe-area-context` |
+| `@fluxus-ui/native` | todas las demás | lo de siempre |
+| `@fluxus-ui/native/icon` | `Icon` | `react-native-svg` |
+| `@fluxus-ui/native/screen` | `Screen` | `react-native-safe-area-context` |
 
 **Diseño de la tanda 1.**
 
@@ -3622,7 +3623,7 @@ Fuentes:
 - **`Toast`:** `ToastProvider` y `useToast()`. El aviso entra subiendo y se va solo; el de peligro no se va solo. Se anuncia en las dos plataformas.
 - **`Tabs`:** un control segmentado. La marca se desliza a la pestaña elegida con el muelle `smooth`, moviendo solo `transform`.
 - **`TextField` con contraseña:** un botón dentro del campo para ver u ocultar lo escrito, con su nombre para el lector.
-- **`Icon`:** dibuja un icono de `@fluxus/icons` (son datos: trazados en una rejilla de 16) con `react-native-svg`. En esta tanda, quieto: el movimiento de los iconos queda para después.
+- **`Icon`:** dibuja un icono de `@fluxus-ui/icons` (son datos: trazados en una rejilla de 16) con `react-native-svg`. En esta tanda, quieto: el movimiento de los iconos queda para después.
 - **`Screen`:** el fondo del tema, la zona segura y, si se pide, scroll que no tapa el teclado.
 
 **Pruebas:** una por pieza en Jest (lo que pinta, su accesibilidad y su comportamiento), `verify-native.mjs`, y el ejemplo empaquetado para web e iOS.
@@ -3630,12 +3631,12 @@ Fuentes:
 **Lo construido en la tanda 1.**
 
 - **Las piezas** (`packages/native/src`): `layout.tsx` (`Stack`, `Row`, `Divider`), `Spinner.tsx`, `Skeleton.tsx`, `ListItem.tsx`, `EmptyState.tsx`, `Avatar.tsx`, `Tabs.tsx`, `Toast.tsx` (`ToastProvider`, `useToast`, `announce`), y la prop `reveal` de `TextField`.
-- **Las dos entradas aparte:** `icon.tsx` (`@fluxus/native/icon`) y `screen.tsx` (`@fluxus/native/screen`). Sus librerías son dependencias opcionales en `package.json` (`peerDependenciesMeta`).
+- **Las dos entradas aparte:** `icon.tsx` (`@fluxus-ui/native/icon`) y `screen.tsx` (`@fluxus-ui/native/screen`). Sus librerías son dependencias opcionales en `package.json` (`peerDependenciesMeta`).
 - **Lo que cambia en lo que había, por las prácticas adoptadas:**
   - `Progress` mueve `translateX` en vez de `width`, y usa `role` y `aria-value*`;
   - `Message` se anuncia en iOS al aparecer;
   - `presence()` guarda sus tres animaciones por posición y no las vuelve a crear en cada render.
-- **La app de ejemplo:** tres vistas con `Tabs` (piezas, lista y estados), `Screen` con scroll, iconos de `@fluxus/icons`, avisos y el campo de contraseña. Su `metro.config.js` fija también una sola copia de `react-native-svg` y de `react-native-safe-area-context`.
+- **La app de ejemplo:** tres vistas con `Tabs` (piezas, lista y estados), `Screen` con scroll, iconos de `@fluxus-ui/icons`, avisos y el campo de contraseña. Su `metro.config.js` fija también una sola copia de `react-native-svg` y de `react-native-safe-area-context`.
 - **Pruebas:** 38 de Jest, y `verify-native.mjs` con 18 comprobaciones. Dos son nuevas: que las librerías opcionales solo se importan en sus entradas, y que ningún estilo animado mueve una propiedad de layout ni `ListItem` usa Reanimated.
 
 **Con esto, de las 18 piezas que traen las tres librerías comparadas, el paquete tiene 8:** botón, tarjeta, campo de texto, avatar, separador, indicador de carga, pestañas y aviso (`Toast`). Faltan las 10 de las tandas 2 y 3. *(Corregido el mismo día: aquí ponía 7 y 11, porque no conté el `Toast`.)* Además tiene el esqueleto, el avance y el aviso, que traen dos de las tres.
@@ -3680,12 +3681,12 @@ Por eso el desenfoque en el teléfono no puede ir en el estilo del contenido: va
 
 **Diseño.**
 
-- **`Swap`** (`@fluxus/native`): al cambiar su `id`, lo que enseña se va (150 ms, curva `accelerate`) y lo nuevo llega (250 ms, `decelerate`).
+- **`Swap`** (`@fluxus-ui/native`): al cambiar su `id`, lo que enseña se va (150 ms, curva `accelerate`) y lo nuevo llega (250 ms, `decelerate`).
   - Mueve opacidad y un 2 % de escala.
   - En el navegador, además, pierde el foco con `filter`.
   - Un cambio de hijos con el mismo `id` se enseña sin más.
   - Con movimiento reducido, el cambio es inmediato.
-- **`Swap` de `@fluxus/native/blur`:** el mismo relevo, con un velo de `expo-blur` encima que sube hasta 40 de intensidad a mitad del cambio.
+- **`Swap` de `@fluxus-ui/native/blur`:** el mismo relevo, con un velo de `expo-blur` encima que sube hasta 40 de intensidad a mitad del cambio.
   - El velo solo existe mientras cambia.
   - En Android por debajo del 12, solo se disuelve.
   - Es una entrada aparte: quien no la importa no instala `expo-blur`.
@@ -3980,3 +3981,43 @@ Al preparar el prompt para el chat de ALBA leí su `docs/estado.md`, que en «Ap
 - **Pruebas:** 70 de Jest (2 nuevas). `verify-native.mjs` sigue en 25.
 
 **Mi error en los dos mensajes anteriores:** dije que el chat de ALBA tenía que «arrancar el M1». No había mirado el repositorio: M0 y M1 ya están construidos allí (`docs/estado.md`, «App móvil, M1: el equipo y Mensajes»), con la copia de Fluxus de §15.4, y el M1 es «Mensajes» para el equipo, no el del estudiante. Lo que toca es actualizar la copia, adaptar lo construido y seguir con M2.
+
+## 16. Publicación en npm
+
+### 16.1 El scope `@fluxus-ui` y el renombrado (2026-11-27)
+
+Jhonny creó el repositorio `github.com/Jhony0709/fluxus` y, en npm, la organización `fluxus-ui`: «ya quedó fluxus-ui».
+
+**Por qué no `@fluxus`.** El scope es de otra cuenta: `npm search` devuelve `@fluxus/sdk`, `@fluxus/http` y `@fluxus/constants`, del usuario `garyhe`. Son los únicos tres nombres con el scope viejo que quedan en este documento.
+
+**Este documento se lee con los nombres nuevos.** Las secciones anteriores se escribieron cuando los paquetes eran `@fluxus/core`, `@fluxus/react`, `@fluxus/ui`, `@fluxus/icons` y `@fluxus/native`. El renombrado las cambió también: donde dicen `@fluxus-ui/…` antes de esta fecha, el código de entonces decía `@fluxus/…`.
+
+**Lo que se hizo.**
+
+- **El renombrado, con un script** (`@fluxus/` → `@fluxus-ui/`, también dentro de las expresiones regulares de las suites):
+  - en Fluxus, 180 ficheros y 1211 sustituciones: los cinco `package.json`, los imports, las suites, los generadores de documentación, las páginas de `docs/`, los ejemplos y el lockfile;
+  - en social-studio, 140 ficheros y 429 sustituciones: las cuatro copias, los imports del panel, `next.config.ts`, `tsconfig.json`, `reference/` y el lockfile. El diorama no se tocó.
+- **La cabecera de cada hoja CSS** pasa de `@fluxus/ui — …` a `Fluxus — …`. Con el nombre nuevo, tres hojas se pasaban del kilobyte por uno o dos bytes: la cabecera cuenta en el presupuesto. `build-styles.mjs` escribe la misma.
+- **Preparación de los paquetes que no depende de nadie:**
+  - `repository` en los cinco, con su carpeta;
+  - `publishConfig.access: public` en los cinco: un paquete con scope se publica privado si no se dice lo contrario;
+  - `@fluxus-ui/react` pide `@fluxus-ui/core@^0.13.0`. Pedía `^0.12.0` con core en 0.13.0: no se habrían instalado juntos;
+  - `@fluxus-ui/icons` depende de core con `workspace:^`. Con `workspace:*`, al empaquetar quedaba fijo en `0.13.0` exacto.
+
+**Lo que falta para publicar** (guía completa en el documento «Publicar Fluxus en npm» del proyecto):
+
+- `LICENSE` y `author`: los decide Jhonny;
+- un README en `core`, `react`, `icons` y `ui`;
+- el generador de temas para nativo como comando de `ui`: hoy vive en `scripts/`, que no se publica;
+- `native` compilado, o la decisión de publicar su TypeScript tal cual.
+
+**Auditoría.**
+
+1. **En la nube, con el renombrado aplicado:** `pnpm install --frozen-lockfile` da el lockfile por bueno; `pnpm build` y `pnpm typecheck` pasan en los cinco paquetes; las 23 suites con recuento dan 1023 de 1023, y las tres sin recuento (`verify.mjs`, `verify-exit.mjs`, `verify-nowaapi.mjs`) terminan bien. El ejemplo nativo compila y se empaqueta para web.
+2. **En el árbol de Jhonny se aplicó el mismo script,** no una copia de la nube. Comprobado después: no queda ningún `@fluxus/` salvo los tres de arriba; 23 ficheros clave coinciden por md5 con los de la nube; ninguna hoja pasa del kilobyte.
+3. **El lockfile se cambió como texto,** no con `pnpm install`: en el Mac no puedo ejecutar una instalación. En la nube el mismo cambio de texto pasa `--frozen-lockfile`. **En el Mac hace falta `pnpm install` en los dos repositorios** para rehacer los enlaces de `node_modules`: hasta entonces nada arranca.
+4. **social-studio no está verificado con sus herramientas.** No hay copia suya en la nube. Lo comprobado: no queda ningún `@fluxus/`, sus `package.json` y su `tsconfig.json` son válidos, y diez ficheros de las copias coinciden por md5 con los de Fluxus. Falta `pnpm type-check` y arrancar el panel.
+5. **Las páginas de `docs/` se cambiaron como texto, sin reconstruirlas.** Llevan dentro paquetes de la web de versiones anteriores, como ya se anotó en §15.9.
+6. **`examples/next-screens` no se ha probado.** Tiene su propio `node_modules`, instalado con npm, y una carpeta `vendor/` que git ignora: se renombró su contenido, pero hay que volver a instalar allí.
+7. **colombia-estudia no se tocó.** Su copia de `native` sigue con el nombre viejo hasta que el chat de ALBA vuelva a copiarla.
+8. **`@fluxus-ui/ui` repite «ui».** Es lo que da el scope elegido con el nombre que el paquete ya tenía. Cambiarle el nombre al paquete es una decisión aparte, y ahora es cuando sale barata: aún no hay nada publicado.

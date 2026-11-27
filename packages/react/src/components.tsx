@@ -1,10 +1,10 @@
 'use client';
 /**
- * @fluxus/react — declarative components for the common cases.
+ * @fluxus-ui/react — declarative components for the common cases.
  */
 
 import { createElement, useRef, type ComponentPropsWithoutRef, type ElementType, type ReactNode } from 'react';
-import type { CounterOptions, SwapOptions, SwitchOptions } from '@fluxus/core/base';
+import type { CounterOptions, SwapOptions, SwitchOptions } from '@fluxus-ui/core/base';
 import {
   useCounter,
   usePress,

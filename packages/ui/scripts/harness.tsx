@@ -1,8 +1,8 @@
 // Test only (verify-layout.mjs, verify-nav.mjs): an application shell in React, in StrictMode.
 import { forwardRef, StrictMode, useEffect, useRef, useState, type ComponentPropsWithoutRef, type RefObject } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Cell } from '@fluxus/react/markup';
-import { Swap, useMenu, useTooltip } from '@fluxus/react/base';
+import { Cell } from '@fluxus-ui/react/markup';
+import { Swap, useMenu, useTooltip } from '@fluxus-ui/react/base';
 import { AppShell, Button, Checkbox, DataList, Dialog, Disclosure, Field, LinkCard, ListDetail, MorphPanel, Segmented, ThreePanel, ToastProvider, useToast, Menu, MenuItem, MenuSeparator, Tooltip, Grid, IconButton, Input, LayoutProvider, Nav, NavCollapseButton, Progress, Select, Switch, Tabs, Textarea, useLayout, type FieldMessage } from '../src/react';
 import { Badge, Breadcrumbs, Card, createIcons, DataRow, EmptyState, NavItem, Spinner } from '../src/markup';
 import type { LayoutConfig } from '../src/layout/config';

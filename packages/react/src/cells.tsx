@@ -1,11 +1,11 @@
 'use client';
 /**
- * @fluxus/react — cell layouts, with the engine in the same bundle.
+ * @fluxus-ui/react — cell layouts, with the engine in the same bundle.
  */
 
 import type { ElementType } from 'react';
-import type { CellLayoutOptions } from '@fluxus/core/base';
-import { createCellLayout } from '@fluxus/core/cells';
+import type { CellLayoutOptions } from '@fluxus-ui/core/base';
+import { createCellLayout } from '@fluxus-ui/core/cells';
 import {
   renderLayout,
   useCellLayoutOn,

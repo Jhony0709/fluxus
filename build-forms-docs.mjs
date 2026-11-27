@@ -12,7 +12,7 @@ const { version } = JSON.parse(readFileSync(join(ui, 'package.json'), 'utf8'));
 const styles = readFileSync(join(ui, 'css/styles.css'), 'utf8');
 const bundle = readFileSync(join(ui, 'dist-docs/ui.global.js'), 'utf8');
 
-// What the React components render, written as HTML: the icons are those of @fluxus/icons (SPEC §14.37).
+// What the React components render, written as HTML: the icons are those of @fluxus-ui/icons (SPEC §14.37).
 const { chevron, iconMarkup, tick } = await import(pathToFileURL(join(root, 'packages/icons/dist/index.js')).href);
 const CHEVRON = iconMarkup(chevron);
 const attrs = (list) => list.filter(Boolean).map((a) => ` ${a}`).join('');
@@ -53,7 +53,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="f-page">
-<header class="f-section"><h1>Formularios</h1><p class="f-lead"><code>@fluxus/ui</code> ${version}. Los controles son los nativos y solo pintan. Lo que se mueve lo mueve el core: la marca de una casilla y los mensajes de un campo son valores que releva <code>createSwap</code>, y el pulgar del interruptor es <code>attachSwitch</code>.</p></header>
+<header class="f-section"><h1>Formularios</h1><p class="f-lead"><code>@fluxus-ui/ui</code> ${version}. Los controles son los nativos y solo pintan. Lo que se mueve lo mueve el core: la marca de una casilla y los mensajes de un campo son valores que releva <code>createSwap</code>, y el pulgar del interruptor es <code>attachSwitch</code>.</p></header>
 
 <section class="f-section" id="fields"><h2>Campos</h2>
 <div class="f-card">

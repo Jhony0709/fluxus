@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ComponentPropsWithoutRef, type CSSProperties, type ElementType, type MouseEvent, type ReactNode, type RefObject } from 'react';
-import { Swap, usePress } from '@fluxus/react/base';
-import type { PressOptions } from '@fluxus/core/base';
+import { Swap, usePress } from '@fluxus-ui/react/base';
+import type { PressOptions } from '@fluxus-ui/core/base';
 import { attachProgress } from '../atoms/attach';
 import { Spinner } from '../markup';
 

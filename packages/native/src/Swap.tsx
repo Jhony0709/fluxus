@@ -1,7 +1,7 @@
 /**
  * What it shows gives way to what comes without a jump: the old dissolves, then the new condenses. In a browser
  * it loses focus too (`filter: blur`); on a phone React Native cannot animate a blur, and the veil of
- * `@fluxus/native/blur` does it. With reduced motion the change is immediate. (SPEC §15.6)
+ * `@fluxus-ui/native/blur` does it. With reduced motion the change is immediate. (SPEC §15.6)
  */
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Platform, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';

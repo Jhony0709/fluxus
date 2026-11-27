@@ -1,7 +1,7 @@
 import { Children, useId, type ComponentPropsWithoutRef, type ElementType, type ReactNode, type RefObject } from 'react';
-import { usePress } from '@fluxus/react/base';
-import { Cells, type CellsProps } from '@fluxus/react/lazy';
-import type { PressOptions } from '@fluxus/core/base';
+import { usePress } from '@fluxus-ui/react/base';
+import { Cells, type CellsProps } from '@fluxus-ui/react/lazy';
+import type { PressOptions } from '@fluxus-ui/core/base';
 
 const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
 

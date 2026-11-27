@@ -1,5 +1,5 @@
 /**
- * `@fluxus/native/blur`: the Swap that loses focus on a phone too, with the veil of expo-blur over what changes.
+ * `@fluxus-ui/native/blur`: the Swap that loses focus on a phone too, with the veil of expo-blur over what changes.
  * Its own entry, so that an app without it does not need expo-blur. On Android the blur needs Android 12;
  * below, it only dissolves. (SPEC §15.6)
  */

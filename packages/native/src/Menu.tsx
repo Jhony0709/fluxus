@@ -46,7 +46,7 @@ export interface MenuItemProps {
 export function MenuItem({ label, icon, disabled, onSelect, testID }: MenuItemProps) {
   const theme = useTheme();
   const close = useContext(Context);
-  if (!close) throw new Error('@fluxus/native: a <MenuItem> goes inside a <Menu>.');
+  if (!close) throw new Error('@fluxus-ui/native: a <MenuItem> goes inside a <Menu>.');
   return <ListItem role="menuitem" title={label} leading={icon} disabled={disabled} testID={testID} onPress={() => settle(onSelect?.(), close)} style={{ borderRadius: theme.size['radius.control'] }} />;
 }
 

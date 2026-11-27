@@ -10,14 +10,14 @@ const ui = join(root, 'packages/ui');
 execFileSync('node', ['scripts/build-styles.mjs'], { cwd: ui, stdio: 'inherit' });
 const src = (pkg, file) => `${join(root, 'packages', pkg, 'src', file)}`;
 const aliases = {
-  '@fluxus/core/base': src('core', 'base.ts'),
-  '@fluxus/core/cells': src('core', 'cells.ts'),
-  '@fluxus/core': src('core', 'index.ts'),
-  '@fluxus/react/base': src('react', 'base.ts'),
-  '@fluxus/react/lazy': src('react', 'lazy.ts'),
-  '@fluxus/react/markup': src('react', 'markup.tsx'),
-  '@fluxus/icons/react': src('icons', 'react.tsx'),
-  '@fluxus/icons': src('icons', 'index.ts'),
+  '@fluxus-ui/core/base': src('core', 'base.ts'),
+  '@fluxus-ui/core/cells': src('core', 'cells.ts'),
+  '@fluxus-ui/core': src('core', 'index.ts'),
+  '@fluxus-ui/react/base': src('react', 'base.ts'),
+  '@fluxus-ui/react/lazy': src('react', 'lazy.ts'),
+  '@fluxus-ui/react/markup': src('react', 'markup.tsx'),
+  '@fluxus-ui/icons/react': src('icons', 'react.tsx'),
+  '@fluxus-ui/icons': src('icons', 'index.ts'),
 };
 const bundle = execFileSync(
   'npx',
@@ -52,7 +52,7 @@ h2{font-size:var(--fx-type-heading-size);font-weight:var(--fx-type-heading-weigh
 </head>
 <body>
 <main class="c-page">
-<header class="c-section"><h1>Lo básico</h1><p class="c-lead"><code>@fluxus/ui</code> ${version}. Lo que tienen todas las librerías grandes. Primera tanda: radios, avisos en su sitio, avatares y una zona para soltar ficheros (SPEC §14.42). Segunda: fichas, listas de propiedades, cifras y pasos (SPEC §14.43).</p></header>
+<header class="c-section"><h1>Lo básico</h1><p class="c-lead"><code>@fluxus-ui/ui</code> ${version}. Lo que tienen todas las librerías grandes. Primera tanda: radios, avisos en su sitio, avatares y una zona para soltar ficheros (SPEC §14.42). Segunda: fichas, listas de propiedades, cifras y pasos (SPEC §14.43).</p></header>
 ${section('radios', 'Radios', 'Un solo punto viaja a la opción elegida. Con las flechas también.')}
 ${section('cards', 'Radios en tarjetas', 'Para elegir entre imágenes: el contorno viaja de una a otra.')}
 ${section('messages', 'Avisos en su sitio', 'La franja de un aviso flotante, sobre el fondo de su tono. El de un error en bruto lleva su propio scroll.')}

@@ -1,5 +1,5 @@
 {
-  "name": "@fluxus/core",
+  "name": "@fluxus-ui/core",
   "version": "0.13.0",
   "description": "Fluent Motion / Dynamic UI primitives: layout morphing, staggered entrances, physical press feedback. Zero dependencies.",
   "license": "MIT",
@@ -7,6 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
     "directory": "packages/core"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "main": "./dist/index.cjs",

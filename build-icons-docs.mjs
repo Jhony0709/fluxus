@@ -1,4 +1,4 @@
-// Builds docs/icons.html, self-contained: the live icons of @fluxus/icons (SPEC §14.36).
+// Builds docs/icons.html, self-contained: the live icons of @fluxus-ui/icons (SPEC §14.36).
 // It builds the package first. verify-icons.mjs checks what this writes.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ const pkg = join(root, 'packages/icons');
 execFileSync('npm', ['run', 'build', '--silent'], { cwd: pkg, stdio: 'inherit' });
 const bundle = execFileSync(
   'npx',
-  ['esbuild', 'packages/icons/src/index.ts', '--bundle', '--minify', '--format=iife', '--global-name=FluxusIcons', '--alias:@fluxus/core/base=./packages/core/src/base.ts'],
+  ['esbuild', 'packages/icons/src/index.ts', '--bundle', '--minify', '--format=iife', '--global-name=FluxusIcons', '--alias:@fluxus-ui/core/base=./packages/core/src/base.ts'],
   { cwd: root, maxBuffer: 1 << 26 },
 ).toString();
 const styles = readFileSync(join(root, 'packages/ui/css/styles.css'), 'utf8');
@@ -56,7 +56,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="o-page">
-<header class="o-section"><h1>Iconos vivos</h1><p class="o-lead"><code>@fluxus/icons</code> ${version}. Un icono es un dato: sus trazos, sus estados y sus gestos. El motor lo lleva de un estado a otro con un spring, y sin JavaScript es el mismo icono, quieto. Pulsa cada uno; con ratón, posa el puntero.</p></header>
+<header class="o-section"><h1>Iconos vivos</h1><p class="o-lead"><code>@fluxus-ui/icons</code> ${version}. Un icono es un dato: sus trazos, sus estados y sus gestos. El motor lo lleva de un estado a otro con un spring, y sin JavaScript es el mismo icono, quieto. Pulsa cada uno; con ratón, posa el puntero.</p></header>
 
 <section class="o-section" id="estado"><h2>Cambian con su control</h2>
 <p class="o-lead">El icono lee <code>aria-expanded</code> o <code>aria-pressed</code> del botón que lo lleva: nadie le dice nada.</p>

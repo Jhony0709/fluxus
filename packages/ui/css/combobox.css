@@ -1,4 +1,4 @@
-/* @fluxus/ui — combobox (SPEC §14.45): an .fx-input that filters a list. */
+/* Fluxus — combobox (SPEC §14.45): an .fx-input that filters a list. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

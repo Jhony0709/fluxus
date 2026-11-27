@@ -1,8 +1,8 @@
-/* @fluxus/ui — icon (SPEC §14.19) and the stroke of @fluxus/icons (§14.37). */
+/* Fluxus — icon (SPEC §14.19) and the stroke of @fluxus-ui/icons (§14.37). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {
-  /* The icons of @fluxus/icons (SPEC §14.37). */
+  /* The icons of @fluxus-ui/icons (SPEC §14.37). */
   .fx-i {
     stroke-width: var(--fx-icon-stroke, 1.5);
   }

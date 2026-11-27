@@ -1,4 +1,4 @@
-/* @fluxus/ui — input and textarea (SPEC §14.20); the select has its own sheet (§14.44). Native controls: only paint moves. */
+/* Fluxus — input and textarea (SPEC §14.20); the select has its own sheet (§14.44). Native controls: only paint moves. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

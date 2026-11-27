@@ -1,5 +1,5 @@
 /**
- * @fluxus/icons — live icons. An icon is data; the engine moves it between
+ * @fluxus-ui/icons — live icons. An icon is data; the engine moves it between
  * its states with a spring, and the markup is the same icon standing still.
  * (SPEC §14.36)
  */

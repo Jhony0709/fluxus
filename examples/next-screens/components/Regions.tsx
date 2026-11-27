@@ -1,5 +1,5 @@
-import { Cells } from '@fluxus/react';
-import { Cell, Part } from '@fluxus/react/markup';
+import { Cells } from '@fluxus-ui/react';
+import { Cell, Part } from '@fluxus-ui/react/markup';
 import { StageLink } from '@/components/StageLink';
 import { EPISODES } from '@/lib';
 

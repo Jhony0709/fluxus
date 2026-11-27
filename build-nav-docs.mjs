@@ -75,7 +75,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 <main class="fx-shell__main" id="fx-main" tabindex="-1" data-fx-cell="fx-main">
 <section class="n-section">
 <h2>Una barra, tres formas</h2>
-<p class="n-lead"><code>@fluxus/ui</code> ${version}. La barra toma la forma del armazón. Al plegarla, las etiquetas se recortan y siguen ahí para un lector de pantalla; al cambiar de forma, el icono, la etiqueta y la marca viajan.</p>
+<p class="n-lead"><code>@fluxus-ui/ui</code> ${version}. La barra toma la forma del armazón. Al plegarla, las etiquetas se recortan y siguen ahí para un lector de pantalla; al cambiar de forma, el icono, la etiqueta y la marca viajan.</p>
 <div class="n-seg" role="group" aria-label="Armazón" id="shells">${SHELLS.map(([value, text], i) => `<button type="button" data-value="${value}"${i === 0 ? ' data-active' : ''} aria-pressed="${i === 0}">${text}</button>`).join('')}</div>
 </section>
 <section class="n-section">

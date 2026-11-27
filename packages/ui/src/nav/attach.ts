@@ -1,10 +1,10 @@
 /**
  * The motion and the keyboard of navigation, without a framework. Everything
- * that moves is a primitive of @fluxus/core (SPEC §14.5): the mark of the
+ * that moves is a primitive of @fluxus-ui/core (SPEC §14.5): the mark of the
  * current item is `attachIndicator`, the touch is `attachPress`, the panel of
  * a tab is `createMorph`.
  */
-import { attachIndicator, attachPress, createMorph, type PressHandle, type PressOptions } from '@fluxus/core/base';
+import { attachIndicator, attachPress, createMorph, type PressHandle, type PressOptions } from '@fluxus-ui/core/base';
 
 export interface Attached {
   destroy(): void;

@@ -1,4 +1,4 @@
-/* @fluxus/ui — segmented (SPEC §14.29). Links in a nav; attachIndicator slides the mark to the current one. */
+/* Fluxus — segmented (SPEC §14.29). Links in a nav; attachIndicator slides the mark to the current one. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

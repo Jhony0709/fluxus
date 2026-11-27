@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsup';
 
-const external = ['react', '@fluxus/core'];
+const external = ['react', '@fluxus-ui/core'];
 
 export default defineConfig([
   // The engine, the markup and the icons: no framework, and nothing runs on import.

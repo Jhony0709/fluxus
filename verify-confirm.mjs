@@ -23,7 +23,7 @@ const check = (group, name, ok) => {
 /* ---- What is shipped ---- */
 {
   const source = readFileSync(join(ui, 'src/react/confirm.tsx'), 'utf8').replace("from './atoms'", "from 'ATOMS'");
-  const own = execFileSync('npx', ['esbuild', '--bundle', '--minify', '--format=esm', '--loader=tsx', '--jsx=automatic', '--external:ATOMS', '--external:react', '--external:react/jsx-runtime', '--external:@fluxus/*'], { cwd: root, input: source });
+  const own = execFileSync('npx', ['esbuild', '--bundle', '--minify', '--format=esm', '--loader=tsx', '--jsx=automatic', '--external:ATOMS', '--external:react', '--external:react/jsx-runtime', '--external:@fluxus-ui/*'], { cwd: root, input: source });
   results.weight = { own: gzipSync(own, { level: 9 }).length, css: gzipSync(readFileSync(join(ui, 'css/confirm.css')), { level: 9 }).length };
   // A component's own budget is 512 B (SPEC 14.6); this one has a named exception, 768 B (SPEC 14.41).
   check('weight', 'componentWithinItsException', results.weight.own <= 768);

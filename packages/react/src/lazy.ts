@@ -1,6 +1,6 @@
 'use client';
 /**
- * @fluxus/react/lazy — cell layouts whose engine arrives after the first paint.
+ * @fluxus-ui/react/lazy — cell layouts whose engine arrives after the first paint.
  *
  * Same components as the main entry. The page is laid out and usable without
  * the engine; it is fetched when the first `<Cells>` mounts, or earlier with
@@ -8,7 +8,7 @@
  */
 
 import type { ElementType } from 'react';
-import type { CellLayoutOptions } from '@fluxus/core/base';
+import type { CellLayoutOptions } from '@fluxus-ui/core/base';
 import {
   renderLayout,
   useCellLayoutOn,
@@ -37,7 +37,7 @@ let loading: Promise<CreateCellLayout> | null = null;
 const engine: CellEngine = {
   ready: () => loaded,
   load: () =>
-    (loading ??= import('@fluxus/core/cells').then(
+    (loading ??= import('@fluxus-ui/core/cells').then(
       (mod) => (loaded = mod.createCellLayout),
       (error: unknown) => {
         // A failed fetch is tried again by the next container.

@@ -1,4 +1,4 @@
-// Builds the documentation page: docs/index.html, self-contained (the minified bundle of @fluxus/core inlined).
+// Builds the documentation page: docs/index.html, self-contained (the minified bundle of @fluxus-ui/core inlined).
 // `node build-docs.mjs <path>` also writes the page without its document wrapper, for hosts that add their own.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';

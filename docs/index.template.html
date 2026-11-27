@@ -209,7 +209,7 @@
     <section class="intro doc" id="principio">
       <h1>Nada aparece, nada desaparece, nada salta.</h1>
       <p>Fluxus es una librería de motion para interfaces. Todo lo que cambia <strong>se transforma</strong>: un valor releva al anterior, un panel nace de su botón, una tarjeta se divide en dos. El movimiento lo llevan springs, así que cualquier cosa se puede interrumpir a mitad de camino y sigue desde donde iba.</p>
-      <p>El core es TypeScript sin dependencias y trabaja sobre el DOM; <code>@fluxus/react</code> son hooks y componentes finos encima. Todo respeta <code>prefers-reduced-motion</code>.</p>
+      <p>El core es TypeScript sin dependencias y trabaja sobre el DOM; <code>@fluxus-ui/react</code> son hooks y componentes finos encima. Todo respeta <code>prefers-reduced-motion</code>.</p>
       <div class="code" data-code="install"></div>
       <p class="note">Cada demo de esta página usa la librería tal cual: es el mismo bundle que importas. Solo pagas lo que importas (min+gzip, medido con esbuild sobre el paquete compilado):</p>
       <div class="tablewrap"><table>
@@ -221,7 +221,7 @@
         <tr><td>createSwap · createCounter</td><td>2,3 – 2,7 kB</td><td>cada uno</td></tr>
         <tr><td>attachMenu</td><td>3,3 kB</td><td>con submenús y teclado</td></tr>
         <tr><td>attachTooltip</td><td>4,8 kB</td><td>con el brote y la geometría del cuello (§14.27)</td></tr>
-        <tr><td>@fluxus/core/base entero</td><td>10,8 kB</td><td>todo menos las células</td></tr>
+        <tr><td>@fluxus-ui/core/base entero</td><td>10,8 kB</td><td>todo menos las células</td></tr>
         <tr><td>createCellLayout</td><td>14,5 kB</td><td>células, membrana, pantallas y elementos con nombre</td></tr>
         <tr><td>todo</td><td>23,9 kB</td><td></td></tr>
       </table></div>
@@ -249,21 +249,21 @@
         <p class="lede">El motor de las células es más de la mitad de la librería. Las entradas por subruta permiten que la página pinte y responda sin él, y que llegue después.</p></header>
       <div class="tablewrap"><table>
         <tr><th>Entrada</th><th>Qué trae</th><th>Para qué</th></tr>
-        <tr><td>@fluxus/core</td><td>Todo.</td><td>Lo de siempre: un solo import.</td></tr>
-        <tr><td>@fluxus/core/base</td><td>Springs, tokens, entradas, press, valores, controles y esqueletos.</td><td>Lo que hace falta desde el primer pintado.</td></tr>
-        <tr><td>@fluxus/core/cells</td><td><code>createCellLayout</code>.</td><td>Para traerlo con <code>import()</code> cuando haga falta.</td></tr>
-        <tr><td>@fluxus/react</td><td>Todo, con el motor en el mismo bundle.</td><td>Lo de siempre.</td></tr>
-        <tr><td>@fluxus/react/base</td><td>Hooks y componentes, sin células.</td><td>Pareja de <code>/lazy</code>.</td></tr>
-        <tr><td>@fluxus/react/lazy</td><td><code>Cells</code>, <code>Cell</code>, <code>Part</code>, <code>Skeleton</code>, <code>FluxusLayout</code>, <code>useCellLayout</code> y <code>preloadCells</code>.</td><td>Los mismos componentes; el motor se descarga al montar el primer <code>&lt;Cells&gt;</code>.</td></tr>
-        <tr><td>@fluxus/react/markup</td><td><code>Cell</code>, <code>Part</code> y <code>Bone</code>, sin directiva de cliente.</td><td>Para server components: no añaden JavaScript al cliente.</td></tr>
+        <tr><td>@fluxus-ui/core</td><td>Todo.</td><td>Lo de siempre: un solo import.</td></tr>
+        <tr><td>@fluxus-ui/core/base</td><td>Springs, tokens, entradas, press, valores, controles y esqueletos.</td><td>Lo que hace falta desde el primer pintado.</td></tr>
+        <tr><td>@fluxus-ui/core/cells</td><td><code>createCellLayout</code>.</td><td>Para traerlo con <code>import()</code> cuando haga falta.</td></tr>
+        <tr><td>@fluxus-ui/react</td><td>Todo, con el motor en el mismo bundle.</td><td>Lo de siempre.</td></tr>
+        <tr><td>@fluxus-ui/react/base</td><td>Hooks y componentes, sin células.</td><td>Pareja de <code>/lazy</code>.</td></tr>
+        <tr><td>@fluxus-ui/react/lazy</td><td><code>Cells</code>, <code>Cell</code>, <code>Part</code>, <code>Skeleton</code>, <code>FluxusLayout</code>, <code>useCellLayout</code> y <code>preloadCells</code>.</td><td>Los mismos componentes; el motor se descarga al montar el primer <code>&lt;Cells&gt;</code>.</td></tr>
+        <tr><td>@fluxus-ui/react/markup</td><td><code>Cell</code>, <code>Part</code> y <code>Bone</code>, sin directiva de cliente.</td><td>Para server components: no añaden JavaScript al cliente.</td></tr>
       </table></div>
       <h3>Qué se gana</h3>
       <div class="tablewrap"><table>
         <tr><th>Página con células</th><th>Primera carga</th><th>Después</th></tr>
-        <tr><td>@fluxus/react</td><td>16,2 kB</td><td>—</td></tr>
-        <tr><td>@fluxus/react/lazy + /markup</td><td>3,1 kB</td><td>13,7 kB</td></tr>
+        <tr><td>@fluxus-ui/react</td><td>16,2 kB</td><td>—</td></tr>
+        <tr><td>@fluxus-ui/react/lazy + /markup</td><td>3,1 kB</td><td>13,7 kB</td></tr>
       </table></div>
-      <p class="note">Medido con esbuild (min+gzip, sin React). En el ejemplo de Next.js el JavaScript propio de una ruta con escenario baja de 31,9 a 21,0 kB solo por importar <code>Cell</code> y <code>Part</code> desde <code>/markup</code> en los server components: importados desde <code>@fluxus/react</code>, Next envía al cliente todos los hooks y controles.</p>
+      <p class="note">Medido con esbuild (min+gzip, sin React). En el ejemplo de Next.js el JavaScript propio de una ruta con escenario baja de 31,9 a 21,0 kB solo por importar <code>Cell</code> y <code>Part</code> desde <code>/markup</code> en los server components: importados desde <code>@fluxus-ui/react</code>, Next envía al cliente todos los hooks y controles.</p>
       <h3>Lo que hay que saber</h3>
       <p>Con <code>/lazy</code>, un cambio declarativo que llegue antes que el motor se aplica sin animación; <code>layoutTo</code> de <code>useCellLayout</code> espera al motor y siempre anima. <code>preloadCells()</code> lo trae antes: al pasar el ratón por un enlace, o en reposo.</p>
       <div class="code" data-code="entradas"></div>
@@ -570,10 +570,10 @@
   /* ---------- code samples ---------- */
   const CODE = {
     install: { 'Core': `import { createSwap, createCounter, attachSwitch, attachIndicator, attachMenu, attachDialog, attachTooltip,
-         attachPress, createMorph, staggerIn, createCellLayout } from '@fluxus/core';`,
+         attachPress, createMorph, staggerIn, createCellLayout } from '@fluxus-ui/core';`,
       'React': `import { Swap, Counter, Switch, Press, Stagger, Cells, Cell, Part,
-         useIndicator, useMenu, useDialog, useMorph } from '@fluxus/react';` },
-    springs: { 'Core': `import { spring, tokens } from '@fluxus/core';
+         useIndicator, useMenu, useDialog, useMorph } from '@fluxus-ui/react';` },
+    springs: { 'Core': `import { spring, tokens } from '@fluxus-ui/core';
 
 const s = spring({
   from: 0, to: 1, ...tokens.spring.snappy,
@@ -685,17 +685,17 @@ const tooltip = attachTooltip(trigger, tip, { placement: 'top' });`,
 <button ref={triggerRef} aria-label="Duplicar">⧉</button>
 <div ref={tipRef} className="tip">Duplica el episodio con su guion</div>` },
     entradas: { 'React': `// Server component: ni una línea de JavaScript en el cliente
-import { Cell, Part } from '@fluxus/react/markup';
+import { Cell, Part } from '@fluxus-ui/react/markup';
 
 // Client component: el motor llega después del primer pintado
-import { Cells, preloadCells } from '@fluxus/react/lazy';
-import { usePress, Swap } from '@fluxus/react/base';
+import { Cells, preloadCells } from '@fluxus-ui/react/lazy';
+import { usePress, Swap } from '@fluxus-ui/react/base';
 
 <a href="/tablero" onMouseEnter={preloadCells}>Tablero</a>`,
-      'Core': `import { attachPress, staggerIn } from '@fluxus/core/base';
+      'Core': `import { attachPress, staggerIn } from '@fluxus-ui/core/base';
 
 // Cuando haga falta
-const { createCellLayout } = await import('@fluxus/core/cells');
+const { createCellLayout } = await import('@fluxus-ui/core/cells');
 const layout = createCellLayout(grid);` },
     skeleton: { 'Core': `<article data-fx-cell="ep">
   <h4><span data-fx-bone style="width: 40%"><span></span>&#8203;</span></h4>
@@ -736,8 +736,8 @@ const ref = useSkeleton<HTMLDivElement>();
       'Next.js': `// app/episodios/[id]/loading.tsx — dentro del escenario
 'use client';
 import { useParams } from 'next/navigation';
-import { Skeleton } from '@fluxus/react';
-import { Bone, Cell, Part } from '@fluxus/react/markup';
+import { Skeleton } from '@fluxus-ui/react';
+import { Bone, Cell, Part } from '@fluxus-ui/react/markup';
 
 export default function Loading() {
   const { id } = useParams<{ id: string }>();

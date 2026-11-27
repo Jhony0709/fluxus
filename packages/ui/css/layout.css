@@ -1,4 +1,4 @@
-/* @fluxus/ui — shells, grids and layout primitives (SPEC §14.4). Written by hand; reads tokens.css.
+/* Fluxus — shells, grids and layout primitives (SPEC §14.4). Written by hand; reads tokens.css.
    Every value of the configuration is an attribute on the shell element. No rule here is marked important:
    the engine's own (data-fx-unclip) has to win. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;

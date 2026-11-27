@@ -1,13 +1,13 @@
 'use client';
 /**
- * @fluxus/react — React bindings for Fluxus.
+ * @fluxus-ui/react — React bindings for Fluxus.
  *
  * Hooks for fine-grained control, components for the common cases.
  * Everything is client-side ('use client'); the core re-exports let you
  * use tokens and low-level primitives without a second import.
  *
- * This entry has it all. `@fluxus/react/base` is the same without cell
- * layouts, and `@fluxus/react/lazy` has them with a deferred engine.
+ * This entry has it all. `@fluxus-ui/react/base` is the same without cell
+ * layouts, and `@fluxus-ui/react/lazy` has them with a deferred engine.
  */
 
 export * from './base';
@@ -27,4 +27,4 @@ export {
   type UseCellLayoutResult,
 } from './cells';
 
-export { createCellLayout } from '@fluxus/core/cells';
+export { createCellLayout } from '@fluxus-ui/core/cells';

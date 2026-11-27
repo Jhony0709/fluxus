@@ -1,4 +1,4 @@
-/* @fluxus/ui — checkbox (SPEC §14.20). The native box sits on the drawn one, transparent: click, focus and name are its own. */
+/* Fluxus — checkbox (SPEC §14.20). The native box sits on the drawn one, transparent: click, focus and name are its own. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

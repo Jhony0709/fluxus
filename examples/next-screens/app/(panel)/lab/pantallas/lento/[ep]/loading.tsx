@@ -1,7 +1,7 @@
 'use client';
 import { useParams } from 'next/navigation';
-import { Skeleton } from '@fluxus/react';
-import { Bone, Cell, Part } from '@fluxus/react/markup';
+import { Skeleton } from '@fluxus-ui/react';
+import { Bone, Cell, Part } from '@fluxus-ui/react/markup';
 
 /** The layout of the screen, before its content: the same cells, with bones where the values will be. */
 export default function Loading() {

@@ -50,7 +50,7 @@ const transitioned = [...all.matchAll(/transition:\s*([^;]+);/g)].flatMap((m) =>
 check('contract', 'transitionsOnlyPaint', transitioned.length > 0 && transitioned.every((p) => ['color', 'background-color', 'border-color', 'box-shadow'].includes(p)));
 check('build', 'everySheetInOne', ['fx-button', 'fx-badge', 'fx-spinner', 'fx-progress', 'fx-icon'].every((c) => read('css/styles.css').includes(c)));
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
-check('build', 'engineStaysLazy', ![...imports('dist/atoms.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus/core' || i === '@fluxus/core/cells' || i === '@fluxus/react'));
+check('build', 'engineStaysLazy', ![...imports('dist/atoms.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus-ui/core' || i === '@fluxus-ui/core/cells' || i === '@fluxus-ui/react'));
 check('build', 'markupHasNoClientDirective', !read('dist/markup.js').includes('use client') && !read('dist/atoms.js').includes('use client'));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', ['./atoms', ...SHEETS.map((s) => `./${s}.css`)].every((e) => e in pkg.exports));

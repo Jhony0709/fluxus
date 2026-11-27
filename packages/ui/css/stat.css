@@ -1,4 +1,4 @@
-/* @fluxus/ui — stat (SPEC §14.43): a figure with its label. */
+/* Fluxus — stat (SPEC §14.43): a figure with its label. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

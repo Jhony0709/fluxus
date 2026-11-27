@@ -1,6 +1,6 @@
 import { useId, useReducer, useRef, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
-import { nextSort, reorder, sortRows, type TableSort } from '@fluxus/core/base';
+import { nextSort, reorder, sortRows, type TableSort } from '@fluxus-ui/core/base';
 
 export interface DataTableColumn {
   key: string;

@@ -1,4 +1,4 @@
-/* @fluxus/ui — radio group (SPEC §14.42). Native radios on drawn rings; one mark travels to the chosen one. */
+/* Fluxus — radio group (SPEC §14.42). Native radios on drawn rings; one mark travels to the chosen one. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

@@ -89,6 +89,6 @@ export function ToastProvider({ children, inset, dismissLabel = 'Dismiss' }: Toa
 /** `toast({ title })` shows a notice. */
 export function useToast(): (toast: ToastInput) => void {
   const toast = useContext(Context);
-  if (!toast) throw new Error('@fluxus/native: no toasts. Wrap the app in <ToastProvider>, inside <ThemeProvider>.');
+  if (!toast) throw new Error('@fluxus-ui/native: no toasts. Wrap the app in <ToastProvider>, inside <ThemeProvider>.');
   return toast;
 }

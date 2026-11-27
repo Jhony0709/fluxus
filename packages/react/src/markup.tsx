@@ -1,5 +1,5 @@
 /**
- * @fluxus/react/markup — the elements that only carry identity.
+ * @fluxus-ui/react/markup — the elements that only carry identity.
  *
  * `<Cell>`, `<Part>` and `<Bone>` render an element with its attributes and
  * nothing else, so they need no client code: a server component can render
@@ -7,7 +7,7 @@
  */
 
 import type { ComponentPropsWithoutRef, CSSProperties, ElementType, ReactNode } from 'react';
-import { layoutCellAttrs } from '@fluxus/core/base';
+import { layoutCellAttrs } from '@fluxus-ui/core/base';
 
 /* ------------------------------------------------------------------ */
 /* <Cell>                                                              */

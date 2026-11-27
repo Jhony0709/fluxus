@@ -1,9 +1,9 @@
 'use client';
 /**
- * @fluxus/react/base — hooks and components, without cell layouts.
+ * @fluxus-ui/react/base — hooks and components, without cell layouts.
  *
  * The half of the bindings that never needs the cell engine. Pair it with
- * `@fluxus/react/lazy` to keep the engine out of the first load.
+ * `@fluxus-ui/react/lazy` to keep the engine out of the first load.
  */
 
 export {
@@ -97,4 +97,4 @@ export {
   type SkeletonHandle,
   type LayoutDoc,
   type LayoutCellDoc,
-} from '@fluxus/core/base';
+} from '@fluxus-ui/core/base';

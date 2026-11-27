@@ -1,5 +1,5 @@
 {
-  "name": "@fluxus/icons",
+  "name": "@fluxus-ui/icons",
   "version": "0.2.0",
   "description": "Fluxus live icons: an icon is data, the engine moves it between its states with a spring, and the markup is the same icon standing still (SPEC §14.36).",
   "license": "MIT",
@@ -7,6 +7,9 @@
     "type": "git",
     "url": "git+https://github.com/Jhony0709/fluxus.git",
     "directory": "packages/icons"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "type": "module",
   "exports": {
@@ -47,7 +50,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fluxus/core": "workspace:*"
+    "@fluxus-ui/core": "workspace:^"
   },
   "peerDependencies": {
     "react": ">=18"

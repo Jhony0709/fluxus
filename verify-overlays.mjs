@@ -1,4 +1,4 @@
-// Headless check of the first half of v0.18 (SPEC §14.24): tooltip, menu, dialog and disclosure of @fluxus/ui.
+// Headless check of the first half of v0.18 (SPEC §14.24): tooltip, menu, dialog and disclosure of @fluxus-ui/ui.
 // Markup, names, contrast as painted, the keyboard, the size a finger can touch, and the motion frame by frame.
 // Run `node build-overlays-docs.mjs` first (it builds the packages, the bundles and the page).
 import { createRequire } from 'node:module';
@@ -49,7 +49,7 @@ const all = Object.values(sheets).join('\n');
 check('contract', 'nothingLoopsAndTransitionsOnlyPaint', !/@keyframes|animation\s*:/.test(all) && [...all.matchAll(/transition:\s*([^;]+);/g)].flatMap((m) => m[1].split(',').map((t) => t.trim().split(/\s+/)[0])).every((p) => ['color', 'background-color', 'border-color'].includes(p)));
 check('build', 'noImportantAndInOneSheet', !all.includes('!important') && ['fx-tooltip', 'fx-menu', 'fx-dialog', 'fx-disclosure'].every((c) => read('css/styles.css').includes(c)));
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
-check('build', 'engineStaysLazy', ![...imports('dist/disclosure.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus/core' || i === '@fluxus/core/cells' || i === '@fluxus/react'));
+check('build', 'engineStaysLazy', ![...imports('dist/disclosure.js'), ...imports('dist/react.js')].some((i) => i === '@fluxus-ui/core' || i === '@fluxus-ui/core/cells' || i === '@fluxus-ui/react'));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', ['./disclosure', ...SHEETS.map((s) => `./${s}.css`)].every((e) => e in pkg.exports));
 const paths = (text) => [...text.matchAll(/CHEVRON_(?:DOWN|UP) = '([^']+)'/g)].map((m) => m[1]).join();

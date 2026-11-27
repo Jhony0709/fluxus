@@ -1,4 +1,4 @@
-/* @fluxus/ui — steps (SPEC §14.43). A sequence; one mark slides to the step under way. */
+/* Fluxus — steps (SPEC §14.43). A sequence; one mark slides to the step under way. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

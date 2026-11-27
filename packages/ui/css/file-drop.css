@@ -1,4 +1,4 @@
-/* @fluxus/ui — file drop (SPEC §14.42). The native file input covers the zone: click, focus, drop and form are its own. */
+/* Fluxus — file drop (SPEC §14.42). The native file input covers the zone: click, focus, drop and form are its own. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type ComponentPropsWithoutRef, type ElementType, type ReactNode, type RefObject } from 'react';
-import { attachIndicator } from '@fluxus/core/base';
+import { attachIndicator } from '@fluxus-ui/core/base';
 
 export interface SegmentedItem {
   href: string;

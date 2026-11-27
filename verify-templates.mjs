@@ -1,4 +1,4 @@
-// Headless check of the end of v0.18 (SPEC §14.28): the toasts, and the templates ListDetail and ThreePanel of @fluxus/ui.
+// Headless check of the end of v0.18 (SPEC §14.28): the toasts, and the templates ListDetail and ThreePanel of @fluxus-ui/ui.
 // Run `node build-templates-docs.mjs` first (it builds the packages, the bundles and the page).
 import { createRequire } from 'node:module';
 import { readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
@@ -45,7 +45,7 @@ const own = (file) =>
       format: 'esm',
       write: false,
       jsx: 'automatic',
-      external: ['react', 'react/jsx-runtime', '@fluxus/core', '@fluxus/core/*', '@fluxus/icons', '@fluxus/icons/*', '@fluxus/react', '@fluxus/react/*', '../toast/toaster'],
+      external: ['react', 'react/jsx-runtime', '@fluxus-ui/core', '@fluxus-ui/core/*', '@fluxus-ui/icons', '@fluxus-ui/icons/*', '@fluxus-ui/react', '@fluxus-ui/react/*', '../toast/toaster'],
     }).outputFiles[0].text,
   );
 results.size = {
@@ -64,7 +64,7 @@ const all = Object.values(sheets).join('\n');
 check('contract', 'nothingLoopsNothingTransitionsNoImportant', !/@keyframes|animation\s*:|transition\s*:|!important/.test(all));
 check('contract', 'noZoneSelectsByPosition', !/:first-child|:last-child|:nth-child|:only-child/.test(all));
 const imports = (file) => [...read(file).matchAll(/from\s*["']([^"']+)["']/g)].map((m) => m[1]);
-check('build', 'engineOnlyOnTheFirstToast', !imports('dist/toast.js').some((i) => i.startsWith('@fluxus/core')) && /import\(\s*["']@fluxus\/core\/cells["']\s*\)/.test(read('dist/toast.js')) && !imports('dist/react.js').some((i) => i === '@fluxus/core' || i === '@fluxus/core/cells' || i === '@fluxus/react'));
+check('build', 'engineOnlyOnTheFirstToast', !imports('dist/toast.js').some((i) => i.startsWith('@fluxus-ui/core')) && /import\(\s*["']@fluxus-ui\/core\/cells["']\s*\)/.test(read('dist/toast.js')) && !imports('dist/react.js').some((i) => i === '@fluxus-ui/core' || i === '@fluxus-ui/core/cells' || i === '@fluxus-ui/react'));
 const pkg = JSON.parse(read('package.json'));
 check('build', 'entries', ['./toast', './toast.css', './templates.css'].every((e) => e in pkg.exports) && read('css/styles.css').includes('fx-toast') && read('css/styles.css').includes('fx-three'));
 

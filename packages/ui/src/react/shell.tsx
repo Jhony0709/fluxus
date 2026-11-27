@@ -1,7 +1,7 @@
 import { version, type ComponentPropsWithoutRef, type CSSProperties, type ElementType, type ReactNode } from 'react';
-import { Cells, type CellsProps } from '@fluxus/react/lazy';
-import { Cell } from '@fluxus/react/markup';
-import { layoutCellAttrs } from '@fluxus/core/base';
+import { Cells, type CellsProps } from '@fluxus-ui/react/lazy';
+import { Cell } from '@fluxus-ui/react/markup';
+import { layoutCellAttrs } from '@fluxus-ui/core/base';
 import { layoutAttrs, layoutStyle, type LayoutSettings } from '../layout/config';
 import { useLayout } from './provider';
 

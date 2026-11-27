@@ -10,14 +10,14 @@ const ui = join(root, 'packages/ui');
 execFileSync('node', ['scripts/build-styles.mjs'], { cwd: ui, stdio: 'inherit' });
 const src = (pkg, file) => `${join(root, 'packages', pkg, 'src', file)}`;
 const aliases = {
-  '@fluxus/core/base': src('core', 'base.ts'),
-  '@fluxus/core/cells': src('core', 'cells.ts'),
-  '@fluxus/core': src('core', 'index.ts'),
-  '@fluxus/react/base': src('react', 'base.ts'),
-  '@fluxus/react/lazy': src('react', 'lazy.ts'),
-  '@fluxus/react/markup': src('react', 'markup.tsx'),
-  '@fluxus/icons/react': src('icons', 'react.tsx'),
-  '@fluxus/icons': src('icons', 'index.ts'),
+  '@fluxus-ui/core/base': src('core', 'base.ts'),
+  '@fluxus-ui/core/cells': src('core', 'cells.ts'),
+  '@fluxus-ui/core': src('core', 'index.ts'),
+  '@fluxus-ui/react/base': src('react', 'base.ts'),
+  '@fluxus-ui/react/lazy': src('react', 'lazy.ts'),
+  '@fluxus-ui/react/markup': src('react', 'markup.tsx'),
+  '@fluxus-ui/icons/react': src('icons', 'react.tsx'),
+  '@fluxus-ui/icons': src('icons', 'index.ts'),
 };
 const bundle = execFileSync(
   'npx',
@@ -52,7 +52,7 @@ h2{font-size:var(--fx-type-heading-size);font-weight:var(--fx-type-heading-weigh
 </head>
 <body>
 <main class="c-page">
-<header class="c-section"><h1>Slider</h1><p class="c-lead"><code>@fluxus/ui</code> ${version}. Un deslizador nativo bajo uno dibujado: el teclado, el arrastre y el formulario son del navegador, y lo dibujado se mueve con un muelle (SPEC §14.46).</p></header>
+<header class="c-section"><h1>Slider</h1><p class="c-lead"><code>@fluxus-ui/ui</code> ${version}. Un deslizador nativo bajo uno dibujado: el teclado, el arrastre y el formulario son del navegador, y lo dibujado se mueve con un muelle (SPEC §14.46).</p></header>
 ${section('tempo', 'Un valor con su texto', 'Pulsa en el carril, arrastra o usa las flechas. El texto del valor es también lo que lee un lector de pantalla.')}
 ${section('others', 'Pequeño y desactivado', 'Sin formato, el valor es el número.')}
 </main>

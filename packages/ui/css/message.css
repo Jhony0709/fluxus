@@ -1,4 +1,4 @@
-/* @fluxus/ui — message (SPEC §14.42): a notice in its place, with the stripe of a toast. */
+/* Fluxus — message (SPEC §14.42): a notice in its place, with the stripe of a toast. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

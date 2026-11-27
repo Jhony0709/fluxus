@@ -1,4 +1,4 @@
-/* @fluxus/ui — tag (SPEC §14.43): a chip for a key, a variable, a label. A state is a badge. */
+/* Fluxus — tag (SPEC §14.43): a chip for a key, a variable, a label. A state is a badge. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

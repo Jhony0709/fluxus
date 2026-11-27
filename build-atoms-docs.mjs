@@ -45,7 +45,7 @@ code{font-family:var(--fx-font-mono);font-size:.92em}
 </head>
 <body>
 <main class="a-page">
-<header class="a-section"><h1>Átomos</h1><p class="a-lead"><code>@fluxus/ui</code> ${version}. Cada pieza dice qué primitiva del core la mueve: el toque es <code>attachPress</code>, un texto que cambia es <code>createSwap</code>, la barra de progreso es un <code>spring</code>. El indicador de carga es la única animación en bucle de CSS.</p></header>
+<header class="a-section"><h1>Átomos</h1><p class="a-lead"><code>@fluxus-ui/ui</code> ${version}. Cada pieza dice qué primitiva del core la mueve: el toque es <code>attachPress</code>, un texto que cambia es <code>createSwap</code>, la barra de progreso es un <code>spring</code>. El indicador de carga es la única animación en bucle de CSS.</p></header>
 
 <section class="a-section" id="buttons"><h2>Botones</h2>
 <div class="a-row">${button('Publicar', { variant: 'primary', id: 'primary' })}${button('Guardar borrador')}${button('Cancelar', { variant: 'ghost' })}${button('Eliminar', { variant: 'danger', id: 'danger' })}</div>

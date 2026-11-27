@@ -10,14 +10,14 @@ const ui = join(root, 'packages/ui');
 execFileSync('node', ['scripts/build-styles.mjs'], { cwd: ui, stdio: 'inherit' });
 const src = (pkg, file) => `${join(root, 'packages', pkg, 'src', file)}`;
 const aliases = {
-  '@fluxus/core/base': src('core', 'base.ts'),
-  '@fluxus/core/cells': src('core', 'cells.ts'),
-  '@fluxus/core': src('core', 'index.ts'),
-  '@fluxus/react/base': src('react', 'base.ts'),
-  '@fluxus/react/lazy': src('react', 'lazy.ts'),
-  '@fluxus/react/markup': src('react', 'markup.tsx'),
-  '@fluxus/icons/react': src('icons', 'react.tsx'),
-  '@fluxus/icons': src('icons', 'index.ts'),
+  '@fluxus-ui/core/base': src('core', 'base.ts'),
+  '@fluxus-ui/core/cells': src('core', 'cells.ts'),
+  '@fluxus-ui/core': src('core', 'index.ts'),
+  '@fluxus-ui/react/base': src('react', 'base.ts'),
+  '@fluxus-ui/react/lazy': src('react', 'lazy.ts'),
+  '@fluxus-ui/react/markup': src('react', 'markup.tsx'),
+  '@fluxus-ui/icons/react': src('icons', 'react.tsx'),
+  '@fluxus-ui/icons': src('icons', 'index.ts'),
 };
 const bundle = execFileSync(
   'npx',
@@ -50,7 +50,7 @@ h2{font-size:var(--fx-type-heading-size);font-weight:var(--fx-type-heading-weigh
 </head>
 <body>
 <main class="c-page">
-<header class="c-section"><h1>Confirmar</h1><p class="c-lead"><code>ConfirmButton</code>, <code>@fluxus/ui</code> ${version}. El botón que pide confirmación es una célula: al pulsarlo se divide en «Confirmar» y «Cancelar», y vuelve a ser uno al cancelar, con Escape o a los 8 s sin atención.</p></header>
+<header class="c-section"><h1>Confirmar</h1><p class="c-lead"><code>ConfirmButton</code>, <code>@fluxus-ui/ui</code> ${version}. El botón que pide confirmación es una célula: al pulsarlo se divide en «Confirmar» y «Cancelar», y vuelve a ser uno al cancelar, con Escape o a los 8 s sin atención.</p></header>
 ${section('run', 'Un paso de pago', 'El icono pasa del botón a «Confirmar». Lo que va después en la fila se aparta con él.')}
 ${section('gradient', 'Con un degradado', 'El primario de social-studio. Un degradado no se vierte en la membrana: esa mitad crece como caja.')}
 ${section('delete', 'Borrar', 'La mitad que confirma es <code>danger</code>.')}

@@ -10,14 +10,14 @@ const ui = join(root, 'packages/ui');
 execFileSync('node', ['scripts/build-styles.mjs'], { cwd: ui, stdio: 'inherit' });
 const src = (pkg, file) => `${join(root, 'packages', pkg, 'src', file)}`;
 const aliases = {
-  '@fluxus/core/base': src('core', 'base.ts'),
-  '@fluxus/core/cells': src('core', 'cells.ts'),
-  '@fluxus/core': src('core', 'index.ts'),
-  '@fluxus/react/base': src('react', 'base.ts'),
-  '@fluxus/react/lazy': src('react', 'lazy.ts'),
-  '@fluxus/react/markup': src('react', 'markup.tsx'),
-  '@fluxus/icons/react': src('icons', 'react.tsx'),
-  '@fluxus/icons': src('icons', 'index.ts'),
+  '@fluxus-ui/core/base': src('core', 'base.ts'),
+  '@fluxus-ui/core/cells': src('core', 'cells.ts'),
+  '@fluxus-ui/core': src('core', 'index.ts'),
+  '@fluxus-ui/react/base': src('react', 'base.ts'),
+  '@fluxus-ui/react/lazy': src('react', 'lazy.ts'),
+  '@fluxus-ui/react/markup': src('react', 'markup.tsx'),
+  '@fluxus-ui/icons/react': src('icons', 'react.tsx'),
+  '@fluxus-ui/icons': src('icons', 'index.ts'),
 };
 const bundle = execFileSync(
   'npx',
@@ -52,7 +52,7 @@ h2{font-size:var(--fx-type-heading-size);font-weight:var(--fx-type-heading-weigh
 </head>
 <body>
 <main class="c-page">
-<header class="c-section"><h1>DatePicker</h1><p class="c-lead"><code>@fluxus/ui</code> ${version}. Un calendario que nace de su botón, de día o de semana. Las fechas son AAAA-MM-DD y se cuentan en UTC (SPEC §14.47).</p></header>
+<header class="c-section"><h1>DatePicker</h1><p class="c-lead"><code>@fluxus-ui/ui</code> ${version}. Un calendario que nace de su botón, de día o de semana. Las fechas son AAAA-MM-DD y se cuentan en UTC (SPEC §14.47).</p></header>
 ${section('day', 'Un día', 'Flechas para moverse, RePág y AvPág para cambiar de mes (con Mayúsculas, de año), Enter para elegir, Escape para cerrar. El 25 de noviembre y el 2 de diciembre tienen algo: van subrayados.')}
 ${section('week', 'Una semana', 'Se marca la semana entera, y lo que se elige es su lunes. Las semanas que tienen algo van subrayadas enteras.')}
 </main>

@@ -26,6 +26,6 @@ export async function applyLayout(shell: HTMLElement, settings: LayoutSettings, 
     return;
   }
   // The engine is the one the page already loads after its first paint: a transition waits for it.
-  const { layoutTransaction } = await import('@fluxus/core/cells');
+  const { layoutTransaction } = await import('@fluxus-ui/core/cells');
   await layoutTransaction(() => writeLayout(shell, settings), { scheme: 'standard' });
 }

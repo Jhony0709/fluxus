@@ -1,4 +1,4 @@
-/* @fluxus/ui — tabs (SPEC §14.16). */
+/* Fluxus — tabs (SPEC §14.16). */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

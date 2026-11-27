@@ -1,7 +1,7 @@
 'use client';
 import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
-import { Cells } from '@fluxus/react';
+import { Cells } from '@fluxus-ui/react';
 
 /**
  * The stage of a group of screens. It lives in a layout, so a navigation does

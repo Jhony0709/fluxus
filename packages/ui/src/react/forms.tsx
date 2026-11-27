@@ -16,10 +16,10 @@ import {
   type Ref,
   type RefObject,
 } from 'react';
-import { Switch as MotionSwitch, useSwap } from '@fluxus/react/base';
-import { attachCombobox, attachDatePicker, attachIndicator, attachSlider, type DatePickerHandle, type SliderHandle } from '@fluxus/core/base';
-import { chevron, iconMarkup, tick } from '@fluxus/icons';
-import { Icon as LiveIcon } from '@fluxus/icons/react';
+import { Switch as MotionSwitch, useSwap } from '@fluxus-ui/react/base';
+import { attachCombobox, attachDatePicker, attachIndicator, attachSlider, type DatePickerHandle, type SliderHandle } from '@fluxus-ui/core/base';
+import { chevron, iconMarkup, tick } from '@fluxus-ui/icons';
+import { Icon as LiveIcon } from '@fluxus-ui/icons/react';
 
 const join = (...names: (string | false | undefined)[]): string => names.filter(Boolean).join(' ');
 const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;

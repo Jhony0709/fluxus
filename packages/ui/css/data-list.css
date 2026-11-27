@@ -1,4 +1,4 @@
-/* @fluxus/ui — data list (SPEC §14.26). A <Cells> of rows: the list paints the surface, the rows only what they say. */
+/* Fluxus — data list (SPEC §14.26). A <Cells> of rows: the list paints the surface, the rows only what they say. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

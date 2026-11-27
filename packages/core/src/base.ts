@@ -1,8 +1,8 @@
 /**
- * @fluxus/core/base — everything but the cell engine.
+ * @fluxus-ui/core/base — everything but the cell engine.
  *
  * What a page needs from its first paint: springs, tokens, entrances, press
- * and the controls. The engine that moves cells is `@fluxus/core/cells`, and
+ * and the controls. The engine that moves cells is `@fluxus-ui/core/cells`, and
  * it can come later.
  */
 

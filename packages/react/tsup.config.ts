@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 const entry = ['src/index.ts', 'src/base.ts', 'src/lazy.ts'];
-const external = ['react', 'react-dom', '@fluxus/core'];
+const external = ['react', 'react-dom', '@fluxus-ui/core'];
 // Next.js App Router: the client entries must keep the directive.
 const client = { entry, external, banner: { js: "'use client';" } };
 

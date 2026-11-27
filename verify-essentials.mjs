@@ -24,7 +24,7 @@ const check = (group, name, ok) => {
   checks[`${group}.${name}`] = !!ok;
 };
 const read = (f) => readFileSync(join(ui, f), 'utf8');
-const esbuild = (input, ...flags) => execFileSync('npx', ['esbuild', '--bundle', '--minify', '--format=esm', '--loader=tsx', '--jsx=automatic', '--external:react', '--external:react/jsx-runtime', '--external:@fluxus/*', ...flags], { cwd: root, input });
+const esbuild = (input, ...flags) => execFileSync('npx', ['esbuild', '--bundle', '--minify', '--format=esm', '--loader=tsx', '--jsx=automatic', '--external:react', '--external:react/jsx-runtime', '--external:@fluxus-ui/*', ...flags], { cwd: root, input });
 const gz = (buf) => gzipSync(buf, { level: 9 }).length;
 
 /* ---- What is shipped ---- */
@@ -33,11 +33,11 @@ const gz = (buf) => gzipSync(buf, { level: 9 }).length;
   const forms = read('src/react/forms.tsx');
   // Each is measured on the same base, forms.tsx without the three: what that base gains with it alone (Combobox, §14.45, is the third).
   const [radioAt, fileAt, comboAt] = [forms.indexOf('export interface RadioOption'), forms.indexOf('export interface FileDropProps'), forms.indexOf('export interface ComboboxOption')];
-  const head = forms.slice(0, radioAt).replace(/^import \{[^}]*\} from '@fluxus\/core\/base';\n/m, '');
+  const head = forms.slice(0, radioAt).replace(/^import \{[^}]*\} from '@fluxus-ui\/core\/base';\n/m, '');
   const size = (src) => gz(esbuild(src, '--sourcefile=forms.tsx'));
   const own = (part, imp = '') => size(imp + head + part) - size(head);
   results.weight = {
-    radioGroup: own(forms.slice(radioAt, fileAt), "import { attachIndicator } from '@fluxus/core/base';\n"),
+    radioGroup: own(forms.slice(radioAt, fileAt), "import { attachIndicator } from '@fluxus-ui/core/base';\n"),
     fileDrop: own(forms.slice(fileAt, comboAt)),
     steps: gz(esbuild(read('src/react/steps.tsx'), '--sourcefile=steps.tsx')),
     css: Object.fromEntries(SHEETS.map((n) => [n, gz(readFileSync(join(ui, `css/${n}.css`)))])),
@@ -59,7 +59,7 @@ let server;
 {
   const src = (pkg, file) => join(root, 'packages', pkg, 'src', file);
   const out = join(dir, 'server.mjs');
-  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus/icons=${src('icons', 'index.ts')}`], {
+  execFileSync('npx', ['esbuild', '--bundle', '--format=esm', '--platform=node', '--loader=tsx', '--jsx=automatic', `--outfile=${out}`, '--external:react', '--external:react-dom', `--alias:@fluxus-ui/core/base=${src('core', 'base.ts')}`, `--alias:@fluxus-ui/react/base=${src('react', 'base.ts')}`, `--alias:@fluxus-ui/icons/react=${src('icons', 'react.tsx')}`, `--alias:@fluxus-ui/icons=${src('icons', 'index.ts')}`], {
     cwd: root,
     input: `export { RadioGroup, FileDrop, Steps } from './packages/ui/src/react/index.ts'; export { Message, Avatar, Tag, DescriptionList, Stat } from './packages/ui/src/markup.tsx';`,
   });

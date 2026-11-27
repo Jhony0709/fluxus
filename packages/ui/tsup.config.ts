@@ -1,6 +1,6 @@
 import { defineConfig } from 'tsup';
 
-const external = ['react', 'react-dom', '@fluxus/core', '@fluxus/icons', '@fluxus/react'];
+const external = ['react', 'react-dom', '@fluxus-ui/core', '@fluxus-ui/icons', '@fluxus-ui/react'];
 
 export default defineConfig([
   // Run on the server and in the build: no DOM, no directive.

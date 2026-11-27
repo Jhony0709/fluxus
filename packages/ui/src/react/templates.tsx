@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
-import { Cells } from '@fluxus/react/lazy';
-import { Cell } from '@fluxus/react/markup';
+import { Cells } from '@fluxus-ui/react/lazy';
+import { Cell } from '@fluxus-ui/react/markup';
 
 const join = (...names: (string | undefined)[]): string => names.filter(Boolean).join(' ');
 

@@ -140,7 +140,7 @@ Para Fluxus, tres niveles:
 2. **Nivel 1, núcleo (3,0 kB min+gzip, medido)**: tokens, springs, morph, stagger y press. Se carga con la primera interacción o en reposo.
 3. **Nivel 2, células y membrana (5,9 kB por separado; 4,6 kB sobre el nivel 1, medido)**: se carga cuando un contenedor `<Cells>` entra en pantalla. Si el usuario cambia el layout antes de que llegue, la transición cae al nivel 0 (cambio con fundido) en vez de esperar.
 
-Hoy el núcleo completo pesa 7,6 kB (min+gzip) en un solo fichero. Separarlo exige puntos de entrada distintos (`@fluxus/core/cells`) y que `<Cells>` importe el motor en diferido.
+Hoy el núcleo completo pesa 7,6 kB (min+gzip) en un solo fichero. Separarlo exige puntos de entrada distintos (`@fluxus-ui/core/cells`) y que `<Cells>` importe el motor en diferido.
 
 ## 7. Siguiente versión (**propuesta**, por orden)
 

@@ -1,4 +1,4 @@
-/* @fluxus/ui — empty state (SPEC §14.26). A cell of its container: it comes and goes as one. */
+/* Fluxus — empty state (SPEC §14.26). A cell of its container: it comes and goes as one. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

@@ -1,4 +1,4 @@
-/* @fluxus/ui — select (SPEC §14.44): an .fx-input (input.css) whose list Fluxus draws where the browser lets it. */
+/* Fluxus — select (SPEC §14.44): an .fx-input (input.css) whose list Fluxus draws where the browser lets it. */
 @layer fx.reset, fx.tokens, fx.layout, fx.components, fx.utilities;
 
 @layer fx.components {

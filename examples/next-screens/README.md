@@ -20,6 +20,6 @@ npm run dev        # para verlo a mano: http://localhost:3111/lab/pantallas
 | `/lab/pantallas/ep-3/produccion` | Entre pantallas hermanas: un bloque viaja, otro se divide, otro vuelve a su origen |
 | `/solo` → `/solo/b` | Un escenario con `appear`, sin nada por encima |
 | `/lab/pantallas` → «Despacio» (`/lab/pantallas/lento/ep-3`) | Una pantalla que tarda: su `loading.tsx` llega como layout y la pantalla sale de él (SPEC §12) |
-| `/perezoso` | El motor de las células fuera de la primera carga (`@fluxus/react/lazy`, SPEC §11) |
+| `/perezoso` | El motor de las células fuera de la primera carga (`@fluxus-ui/react/lazy`, SPEC §11) |
 
-Las piezas que una app copia son dos: `components/ScreenStage.tsx` y `components/StageLink.tsx`. Las páginas, que son server components, importan `Cell`, `Part` y `Bone` desde `@fluxus/react/markup` para no enviar JavaScript al cliente.
+Las piezas que una app copia son dos: `components/ScreenStage.tsx` y `components/StageLink.tsx`. Las páginas, que son server components, importan `Cell`, `Part` y `Bone` desde `@fluxus-ui/react/markup` para no enviar JavaScript al cliente.

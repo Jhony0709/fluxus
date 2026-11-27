@@ -1,4 +1,4 @@
-import { Cell, Part } from '@fluxus/react/markup';
+import { Cell, Part } from '@fluxus-ui/react/markup';
 import { StageLink } from '@/components/StageLink';
 import { EPISODES, wait } from '@/lib';
 export default async function Production({ params }: { params: Promise<{ ep: string }> }) {

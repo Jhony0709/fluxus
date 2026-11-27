@@ -1,8 +1,8 @@
-// Every piece of @fluxus/native, in three themes and both modes (SPEC §15.3 – §15.9).
+// Every piece of @fluxus-ui/native, in three themes and both modes (SPEC §15.3 – §15.9).
 import { useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { arrowRight, bell, calendar, check } from '@fluxus/icons';
+import { arrowRight, bell, calendar, check } from '@fluxus-ui/icons';
 import {
   Accordion,
   Appear,
@@ -43,10 +43,10 @@ import {
   useToast,
   type Mode,
   type ThemeTokens,
-} from '@fluxus/native';
-import { Swap } from '@fluxus/native/blur';
-import { Icon } from '@fluxus/native/icon';
-import { Screen } from '@fluxus/native/screen';
+} from '@fluxus-ui/native';
+import { Swap } from '@fluxus-ui/native/blur';
+import { Icon } from '@fluxus-ui/native/icon';
+import { Screen } from '@fluxus-ui/native/screen';
 import { theme as alba } from './themes/alba';
 
 const THEMES: Record<string, ThemeTokens> = { alba, base: themes.base, oaf: themes.oaf };

@@ -1,8 +1,8 @@
 // The page docs/confirm.html, in React (production) and StrictMode: what verify-confirm.mjs checks.
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { refresh, trash, wand } from '@fluxus/icons';
-import { Icon } from '@fluxus/icons/react';
+import { refresh, trash, wand } from '@fluxus-ui/icons';
+import { Icon } from '@fluxus-ui/icons/react';
 import { Button, ConfirmButton } from '../src/react';
 
 const count: Record<string, number> = {};
