@@ -19,7 +19,7 @@ const I = await import(pathToFileURL(join(pkg, 'dist/index.js')).href);
 // Exports are camelCase (`arrowLeft`), names are kebab-case (`arrow-left`).
 const byName = Object.fromEntries(Object.values(I).filter((v) => v && Array.isArray(v.parts)).map((d) => [d.name, d]));
 
-export const LIVE = ['menu', 'chevron', 'sidebar', 'copy', 'trash', 'upload', 'refresh', 'check', 'error', 'bell', 'play', 'mic', 'wand', 'close', 'plus', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'pencil', 'tick', 'lock', 'login', 'shield'];
+export const LIVE = ['menu', 'chevron', 'sidebar', 'copy', 'trash', 'upload', 'refresh', 'check', 'error', 'bell', 'play', 'mic', 'wand', 'close', 'plus', 'arrow-left', 'arrow-right', 'arrow-up', 'arrow-down', 'pencil', 'tick', 'lock', 'login', 'shield', 'send', 'clock', 'check-double', 'retry', 'search', 'filter', 'eye', 'wifi', 'phone', 'chat', 'users', 'book', 'exam', 'medal', 'card', 'help', 'info', 'external', 'download', 'settings', 'map'];
 export const STILL = ['inbox', 'list', 'stack', 'calendar', 'image', 'user', 'logout'];
 
 const svg = (name, options) => I.iconMarkup(byName[name], options);

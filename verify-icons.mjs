@@ -2,8 +2,9 @@
 // Run `node build-icons-docs.mjs` first.
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
-import { readdirSync, statSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const require = createRequire(import.meta.url);
@@ -47,9 +48,21 @@ const gz = (buf) => execFileSync('gzip', ['-9c'], { input: buf }).length;
   check('weight', 'everyIconUnder400Bytes', Object.values(each).every((b) => b <= 400));
 }
 
+/* ---- The PNG for a native tab bar (SPEC §15.13) ---- */
+{
+  const { writeIconPngs } = await import(pathToFileURL(join(root, 'packages/icons/bin/icons-png.mjs')).href);
+  const out = mkdtempSync(join(tmpdir(), 'fluxus-png-'));
+  const files = await writeIconPngs({ out, size: 24, names: ['chat', 'lock'] });
+  // Width, height and colour type from the IHDR of each PNG: 6 is RGBA, which a template tints by its alpha.
+  const ihdr = (f) => { const b = readFileSync(f); return [b.readUInt32BE(16), b.readUInt32BE(20), b[25]]; };
+  results.png = files.map((f) => [basename(f), ...ihdr(f)]);
+  check('png', 'threeDensitiesWithAlpha', files.length === 6 && results.png.every(([name, w, h, type]) => w === h && w === 24 * (name.includes('@3x') ? 3 : name.includes('@2x') ? 2 : 1) && type === 6));
+  rmSync(out, { recursive: true, force: true });
+}
+
 /* ---- Drawing rules ---- */
 {
-  check('rules', 'thirtyOneIconsAndAllFollowThem', defs.length === 31 && defs.every((d) => I.validateIcon(d).length === 0));
+  check('rules', 'fiftyTwoIconsAndAllFollowThem', defs.length === 52 && defs.every((d) => I.validateIcon(d).length === 0));
   const part = (over) => ({ name: 'x', parts: [{ id: 'a', d: 'M3 4.5 L13 4.5', ...over }] });
   const rejected = (def) => I.validateIcon(def).length > 0;
   check('rules', 'aMorphWithOtherCommandsIsRejected', rejected(part({ on: { on: { d: 'M4 4 H12' } } })));
@@ -167,7 +180,7 @@ const maxStep = (frames) => Math.max(0, ...frames.slice(1).map((f, i) => Math.ma
   results.gridControl = results.rest.control;
   results.rest = results.rest.out;
   check('rest', 'aLineToTheEdgeIsSeenLeaving', Math.abs(results.gridControl - 0.25) < 0.02);
-  check('rest', 'everyStateAtRestIsItsMarkup', results.rest.length === 45 && results.rest.every((r) => r.same));
+  check('rest', 'everyStateAtRestIsItsMarkup', results.rest.length === 77 && results.rest.every((r) => r.same));
   check('rest', 'nothingLeavesTheGrid', results.rest.every((r) => r.outside <= 0.01));
   results.restFailed = results.rest.filter((r) => !r.same || r.outside > 0.01);
 

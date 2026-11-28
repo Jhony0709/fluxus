@@ -166,6 +166,7 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Listos para publicar (hecho, 2026-11-27):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
 - **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
+- **Fluxus para React Native, iconos vivos, tanda A2 (hecho, 2026-11-28; sin revisar por un diseñador; `icons` 0.3.0, sin publicar):** los 21 iconos que pide ALBA, 52 en total, y `fluxus-icons-png` para la barra de pestañas nativa. Ver §15.13.
 - **Fluxus para React Native, iconos vivos, tanda A1 (hecho, 2026-11-28; sin ver en un teléfono; `native` 0.3.0 e `icons` 0.3.0, sin publicar):** los iconos de `@fluxus-ui/icons` se mueven en native con el motor de la web, en el hilo de la interfaz, y toman el estado, el color y la pulsación del control en el que están. Ver §15.12.
 - **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. `Link` espera la promesa de su pulsación. Ver §15.10 y §15.11.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
@@ -4251,6 +4252,88 @@ Lo que queda sin comprobar o abierto:
 6. **Un texto como hijo de `Button`** sigue sin tomar el color del botón; solo el texto que es una cadena. Viene de antes.
 7. **ALBA no tiene `react-native-svg`**, así que no puede usar esto sin añadirlo y hacer una build nativa nueva.
 8. **Los iconos nuevos que pidió ALBA** van en la tanda A2.
+
+
+### 15.13 Iconos vivos en native, tanda A2: los iconos de ALBA y los PNG de la barra de pestañas (2026-11-28)
+
+Jhonny: «puedes continuar y revisa también esto», con el mismo encargo de §15.12. Quedaban dos puntos de la tanda A:
+
+- **El punto 6:** los iconos que pide ALBA.
+- **El punto 7:** un comando que exporte cada icono en reposo como PNG teñible.
+
+En la auditoría yo había dejado el punto 7 fuera como decisión de diseño. El encargo lo pide, y un comando no cambia nada de ALBA hasta que ALBA decida usarlo, así que se hace.
+
+**Los iconos.** Dibujados con las reglas de `validateIcon`, en la rejilla de 16 con trazo de 1,5, y dentro de ella con su trazo (`verify-icons.mjs`, `nothingLeavesTheGrid`). Uno por fichero, en `packages/icons/src/icons/`.
+
+| Petición | Icono | Estados | Gesto |
+|---|---|---|---|
+| Enviar («sale y vuelve») | `send` | — | `press`: sale en diagonal y vuelve con el muelle de los empujones |
+| Reloj («enviando») | `clock` | `busy`: la aguja de las horas avanza 30° | Al entrar en `busy`, la minutera da una vuelta entera |
+| Doble visto | `check-double` | `single`: solo el primero (enviado). Volver al reposo escribe el segundo (leído) | — |
+| Reintentar | `retry` | — | `press`: una vuelta entera hacia atrás. Es `refresh` al revés: refrescar es traer lo nuevo; reintentar, repetir lo que falló |
+| Buscar | `search` | — | `press`: la lupa cede y vuelve |
+| Filtro | `filter` | `on`: un punto dice que hay un filtro puesto | `press`: el embudo gotea |
+| Ojo y ojo tachado | `eye` | `off`: el párpado baja (se deforma), la pupila se va y un trazo lo cruza | — |
+| Sin conexión | `wifi` | `off`: los arcos se apagan y un trazo los cruza | — |
+| Teléfono | `phone` | — | `press`: suena |
+| Burbuja de chat | `chat` | `typing`: tres puntos dentro | `press`: cede y vuelve |
+| Personas | `users` | — | `press`: salta una y después la otra |
+| Libro (lectura) | `book` | `on`: las líneas se escriben en las páginas | — |
+| Examen | `exam` | `done`: sus casillas se marcan | Al entrar en `done`, la tablilla late |
+| Medalla (constancia) | `medal` | — | `press`: se balancea en su cinta |
+| Tarjeta (pagos) | `card` | — | `press`: se desliza, como al pasarla |
+| Ayuda | `help` | — | `press`: ladea la cabeza |
+| Info | `info` | — | `press`: el punto salta |
+| Enlace externo | `external` | — | `press`: la flecha sale un poco |
+| Descargar | `download` | `busy` (la bandeja se llena con el progreso) y `done` (visto), como `upload` | Al entrar en `busy`, la flecha baja |
+| Ajustes | `settings` | — | `press`: los tres mandos se mueven y vuelven. Primero dibujé un engranaje; a 16 px se leía como un sol, y se cambió por mandos deslizantes |
+| Mapa (ruta) | `map` | `on`: se dibuja una ruta | — |
+| Candado que abre y cierra | `lock` | Ya existía, con `open` (§14.36) | — |
+
+Son 21 nuevos, 52 en total. Ninguno en bucle: el «enviando» del reloj es una vuelta, no un giro sin fin (§14.36, «Lo que no hace»).
+
+**El comando de los PNG.** Va en `@fluxus-ui/icons`, como `fluxus-icons-png`:
+
+- **Uso:** `npx fluxus-icons-png --out assets/tabs [--size 24] [--icons chat,users]`.
+- **Qué escribe:** por cada icono, `nombre.png`, `nombre@2x.png` y `nombre@3x.png`. Es el reposo de `iconMarkup`, en negro sobre transparente, en el tamaño pedido en puntos, con los sufijos de densidad que entiende `require` en React Native.
+- **Teñible:** `NativeTabs.Trigger.Icon` acepta `src` con `renderingMode` (`expo-router/build/native-tabs/types.d.ts:229-240`). En `template` solo cuenta la opacidad, y la barra pone su color.
+- **El rasterizador** es `@resvg/resvg-js`, dependencia opcional. Pesa varios megas por plataforma y solo lo necesita quien exporta. Sin él, el comando dice cómo instalarlo.
+- **Lo que no puede:** el PNG es el icono quieto. La barra nativa no mueve un SVG de React; si se quiere movimiento allí, los símbolos del sistema (`sf`, `md`) lo traen.
+
+**Lo construido.**
+
+| Fichero | Qué hace |
+|---|---|
+| `packages/icons/src/icons/*.ts` | Los 21 iconos de la tabla |
+| `packages/icons/src/index.ts` | Los exporta; 52 en total |
+| `packages/icons/bin/icons-png.mjs` | `fluxus-icons-png` y `writeIconPngs` |
+| `packages/icons/package.json` | `bin` y `files` con el comando; `@resvg/resvg-js >=2.6` como dependencia opcional y de desarrollo |
+| `packages/icons/README.md` | El comando |
+| `build-icons-docs.mjs` → `docs/icons.html` | Los 21 entre los vivos |
+| `verify-icons.mjs` | Cuenta 52 iconos y 77 estados; una comprobación nueva, `threeDensitiesWithAlpha` |
+
+**Cómo se comprobó.**
+
+- **`verify-icons.mjs`:** 50 de 50. Incluye que los 52 cumplen las reglas, que cada uno pesa menos de 400 B, que los 77 estados en reposo son su marcado y que ninguno se sale de la rejilla.
+- **Los PNG:** `chat` y `lock` salen a 24, 48 y 72 px, RGBA. Los 52 iconos dan 156 ficheros.
+- **Jest de native:** 84 de 84. La prueba del reposo recorre ahora los 52 iconos.
+- **En un navegador, con el ejemplo exportado:** las 205 partes de los 77 estados, pulsando cada icono en «Movimiento», coinciden con `attrsOf` de la web. La deformación, la vuelta a mitad de camino, la pulsación y la cámara lenta siguen como en §15.12. Sin errores en la consola.
+- **A ojo:** una hoja con cada icono en cada estado, a 48 y a 16 px.
+
+**Auditoría.**
+
+Errores míos encontrados al construir, ya corregidos:
+
+1. **Ajustes:** el primer engranaje, de ocho dientes, se leía como un sol a 16 px. Se cambió por tres mandos deslizantes.
+2. **Medalla:** la primera, con un círculo dentro, se leía como un insecto a 16 px. Lleva un «1».
+3. **El comando:** `iconMarkup` no escribe `xmlns`, y sin él `resvg` no reconoce el SVG. El comando lo añade al rasterizar; el marcado de la web no cambia.
+
+Lo que queda abierto:
+
+1. **Los dibujos son míos y de primera mano,** como los de §14.36. Un diseñador tiene que revisarlos, sobre todo a 16 px.
+2. **`check-double` en reposo son los dos vistos (leído);** `single` es enviado. Lo elegí para que el paso a «leído» escriba el segundo. No lo ha decidido nadie de ALBA.
+3. **ALBA tiene hoy en su barra símbolos del sistema** (`app/(equipo)/_layout.tsx:19`). Cambiarlos por estos PNG es una decisión suya; el comando solo lo hace posible.
+4. **`react-native-svg` sigue sin estar en ALBA,** así que en su app no se mueve ninguno.
 
 
 ## 16. Publicación en npm

@@ -42,8 +42,12 @@
       ]
     }
   },
+  "bin": {
+    "fluxus-icons-png": "./bin/icons-png.mjs"
+  },
   "files": [
-    "dist"
+    "dist",
+    "bin"
   ],
   "sideEffects": false,
   "scripts": {
@@ -54,14 +58,19 @@
     "@fluxus-ui/core": "workspace:^"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "@resvg/resvg-js": ">=2.6"
   },
   "peerDependenciesMeta": {
     "react": {
       "optional": true
+    },
+    "@resvg/resvg-js": {
+      "optional": true
     }
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "@types/react": "^18.3.0",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
