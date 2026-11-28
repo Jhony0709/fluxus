@@ -4555,7 +4555,7 @@ Jhonny publicó los cinco paquetes y pegó la página de la organización `fluxu
 
 **Lo que sigue:** el publicador de confianza y el workflow de GitHub Actions, Changesets, y cambiar las copias de social-studio y colombia-estudia por los paquetes.
 
-### 16.4 Segunda publicación: `icons` 0.3.0 y `native` 0.3.0 (preparada, 2026-11-28)
+### 16.4 Segunda publicación: `icons` 0.3.0 y `native` 0.3.0 (publicados, 2026-11-28)
 
 Jhonny: «publiquemos en npm». Salen los dos paquetes que cambiaron desde §16.3. `core`, `react` y `ui` no cambian: `git diff d4b6a8a HEAD` no toca sus carpetas. `native` 0.2.0 no llegó a publicarse, y lo que tenía va en la 0.3.0.
 
@@ -4578,6 +4578,32 @@ Jhonny: «publiquemos en npm». Salen los dos paquetes que cambiaron desde §16.
    - tiene las entradas `.`, `icon`, `screen`, `blur`, `audio` y `haptics`.
 3. **La app de Expo limpia de §16.2,** con los dos `.tgz`, `expo-haptics` 58.0.8 y Reanimated 4.7.1:
    - una pantalla con `enableHaptics`, `Button feedback`, `Bubble status`, `EmptyState icon` y `Success` pasa `tsc`;
+   - se empaqueta para web y para iOS;
+   - en el paquete de iOS, `marks`, `success`, `controls` e `icon` salen como worklets;
+   - en el navegador, el visto del botón se dibuja, la burbuja llega a «leído» y `Success` está; la consola no da errores.
+4. **Sin ver en un teléfono.**
+
+**Cómo fue.**
+
+1. **`pnpm --filter @fluxus-ui/icons publish` acabó en `EPRIVATE`:** npm intentó publicar el `package.json` de la raíz, que es privado. La orden con `--filter` venía de mi guía; no la había probado. Desde la carpeta de cada paquete, `pnpm publish` sí empaqueta el paquete.
+2. **La subida directa dio `E404` en el `PUT`.** El paquete estaba bien construido: 25,3 kB y 12 ficheros. Las causas posibles eran no tener sesión en npm o que el paquete exija la publicación por etapas, como en §16.3. Jhonny no dijo cuál fue ni qué ruta usó al final.
+3. **Tras aprobar, el registro tardó en mostrarlos:** `native` unos dos minutos y `icons` unos tres y medio, consultando con `--prefer-online`.
+
+| Paquete | Versión | `latest` |
+|---|---|---|
+| `@fluxus-ui/icons` | 0.3.0 | 0.3.0 |
+| `@fluxus-ui/native` | 0.3.0 | 0.3.0 |
+
+**Auditoría, instalando desde el registro** (no desde un `.tgz`):
+
+1. **El `shasum` de `icons` 0.3.0 en el registro** (`bb35289d…`) es el que imprimió el ensayo de Jhonny: se publicó lo que se construyó en su Mac.
+2. **Lo publicado de `native`:**
+   - `main` apunta a `lib/module/index.js`;
+   - tiene las seis entradas, con `./haptics`;
+   - las seis dependencias opcionales;
+   - `feel`, `haptics`, `marks` y `success` compilados.
+3. **La app de Expo limpia, con los dos del registro:**
+   - `tsc` pasa;
    - se empaqueta para web y para iOS;
    - en el paquete de iOS, `marks`, `success`, `controls` e `icon` salen como worklets;
    - en el navegador, el visto del botón se dibuja, la burbuja llega a «leído» y `Success` está; la consola no da errores.
