@@ -52,6 +52,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "rm -rf dist && tsup && node scripts/validate.mjs",
+    "prepack": "pnpm run build",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

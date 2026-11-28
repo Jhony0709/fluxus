@@ -4554,3 +4554,31 @@ Jhonny publicó los cinco paquetes y pegó la página de la organización `fluxu
 4. **Sin ver en un teléfono,** como todo lo de `native`.
 
 **Lo que sigue:** el publicador de confianza y el workflow de GitHub Actions, Changesets, y cambiar las copias de social-studio y colombia-estudia por los paquetes.
+
+### 16.4 Segunda publicación: `icons` 0.3.0 y `native` 0.3.0 (preparada, 2026-11-28)
+
+Jhonny: «publiquemos en npm». Salen los dos paquetes que cambiaron desde §16.3. `core`, `react` y `ui` no cambian: `git diff d4b6a8a HEAD` no toca sus carpetas. `native` 0.2.0 no llegó a publicarse, y lo que tenía va en la 0.3.0.
+
+**Orden:** primero `icons`, porque `native` lo pide como opcional desde la 0.3.0.
+
+**Un fallo encontrado antes de publicar, y corregido.** `icons` no tenía `prepack`, y su `dist/` en el árbol de Jhonny era del 27 de noviembre, de la 0.2.0, sin los iconos de A2 ni `ICON_SPRINGS`. Publicado así, habría salido la 0.3.0 con el código de la 0.2.0. Ahora su `package.json` tiene `"prepack": "pnpm run build"`, como `native`.
+
+- `core`, `react` y `ui` tampoco lo tienen.
+- No se toca ahora porque no se publican. El `build` de `ui` reescribe `css/` y `tokens/`, y hay que mirar antes si eso ensucia el árbol.
+
+**Auditoría, con los dos `.tgz` de `pnpm pack`:**
+
+1. **`icons`, 25 kB:**
+   - lleva `dist`, `bin`, la licencia y el README;
+   - instalado con npm en una carpeta vacía, trae `@fluxus-ui/core` 0.13.0 del registro;
+   - da 52 iconos y `ICON_SPRINGS`, como módulo ES y con `require`;
+   - instala el comando `fluxus-icons-png`.
+2. **`native`, 167 kB:**
+   - `main` y `types` apuntan a `lib/`;
+   - tiene las entradas `.`, `icon`, `screen`, `blur`, `audio` y `haptics`.
+3. **La app de Expo limpia de §16.2,** con los dos `.tgz`, `expo-haptics` 58.0.8 y Reanimated 4.7.1:
+   - una pantalla con `enableHaptics`, `Button feedback`, `Bubble status`, `EmptyState icon` y `Success` pasa `tsc`;
+   - se empaqueta para web y para iOS;
+   - en el paquete de iOS, `marks`, `success`, `controls` e `icon` salen como worklets;
+   - en el navegador, el visto del botón se dibuja, la burbuja llega a «leído» y `Success` está; la consola no da errores.
+4. **Sin ver en un teléfono.**
