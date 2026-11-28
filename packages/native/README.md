@@ -40,7 +40,10 @@ import { Icon } from '@fluxus-ui/native/icon'; // react-native-svg and @fluxus-u
 import { Screen } from '@fluxus-ui/native/screen'; // react-native-safe-area-context
 import { Swap } from '@fluxus-ui/native/blur'; // expo-blur: the Swap that loses focus on a phone too
 import { Audio } from '@fluxus-ui/native/audio'; // expo-audio: the player, playing
+import { enableHaptics } from '@fluxus-ui/native/haptics'; // expo-haptics: what the hand feels
 ```
+
+The main entry never imports them: an app without them works. What it can use of them it is given: haptics by registration (`enableHaptics()`, once at the root), an icon as a prop or a child.
 
 What is pressed can wait: if `onPress` of a `Button`, a `Card` or a `ListItem`, or `onChange` of `Tabs`, returns a promise, it fills from where it was pressed until the promise settles. If the promise is rejected, the fill goes back to the finger: the app says why, in its own `catch`. `<Swap id={what}>` makes what is shown give way to what comes.
 
@@ -59,6 +62,8 @@ A notice of `useToast` called while one of them is open is painted inside it too
 `AudioPlayer` is a button, how far it is and the time; it plays nothing by itself (`playing`, `position`, `duration`, `onToggle`, `onSeek`, and `loading` while the sound is not here yet). `<Audio source={…} labels={{ play, pause }} />`, from `@fluxus-ui/native/audio`, is the same playing with `expo-audio`: it waits from the press until the sound comes, and tells `onError` if it cannot.
 
 The icons of `@fluxus-ui/icons` move as on the web, on the UI thread: `<Icon icon={menu} />`. Inside a `Button`, a `Card` or a `ListItem` an icon takes the state of the control (`on` when it has `aria-expanded` or `aria-checked`), its colour, and its push when pressed: a `menu` in the trigger of a `Menu` becomes a cross while the menu is open, and nobody wires it. `state` and `progress` set them by hand. With reduced motion a state changes at once and nothing is pushed. An icon with no other state and no push draws once, with nothing animated. `setMotionScale(4)` makes every animation of Fluxus four times slower, to look at it.
+
+Components answer: a `Button` with `feedback` draws a tick where its text was when what its press returns is fulfilled, and shakes its text once if it fails. A `Checkbox` draws its tick, the knob of a `Switch` widens towards where it goes while pressed, a `Toast` draws its mark by tone, a `Bubble` with `status` (`sending`, `sent`, `read`, `failed`) draws its ticks and shakes once when it fails, and the `icon` of an `EmptyState` comes with a small gesture. `<Success label="Pago enviado" />`, from the `icon` entry, grows and draws a tick in a circle. With `enableHaptics()` the hand feels them too. The ticks are drawn with views, without SVG. With reduced motion nothing shakes or grows, and marks appear drawn.
 
 The app's own font, loaded with `expo-font`: `<ThemeProvider fonts={{ regular: 'Atkinson-Regular', medium: 'Atkinson-Medium', bold: 'Atkinson-Bold' }}>`. Without it, the font of the system.
 

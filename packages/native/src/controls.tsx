@@ -5,7 +5,9 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { I18nManager, Pressable, View, type PressableProps, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
+import { feel } from './feel';
 import { fill } from './layout';
+import { DASH, Mark, TICK } from './marks';
 import { spring, timing } from './motion';
 import { Text } from './Text';
 import { useTheme } from './theme';
@@ -94,18 +96,21 @@ export function Checkbox({ checked, defaultChecked = false, mixed = false, onCha
     backgroundColor: interpolateColor(tint.value, [0, 1], [c['input.bg'], c['accent.default']]),
     borderColor: interpolateColor(tint.value, [0, 1], [c['border.control'], c['accent.default']]),
   }));
-  const mark = useAnimatedStyle(() => ({ opacity: tint.value, transform: [{ scale: to.value }, { rotate: mixed ? '0deg' : '45deg' }] }));
   const ink = c['text.on-accent'];
   return (
     <Row
       role="checkbox"
       checked={mixed ? 'mixed' : on}
       {...rest}
-      onPress={() => set(mixed ? true : !on)}
+      onPress={() => {
+        feel('selection');
+        set(mixed ? true : !on);
+      }}
       control={
         <Animated.View style={[{ width: side, height: side, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderRadius: theme.size['radius.1'] }, box]}>
-          {/* The tick is two sides of a rectangle, turned; a dash when it is mixed. */}
-          <Animated.View style={[mixed ? { width: side / 2, height: 2, backgroundColor: ink } : { width: side * 0.3, height: side * 0.55, marginBlockEnd: side * 0.1, borderColor: ink, borderEndWidth: 2, borderBottomWidth: 2 }, mark]} />
+          {/* The tick is written as the icon writes it; a dash when it is mixed. */}
+          <Mark testID="tick" segments={TICK} shown={on && !mixed} size={side * 0.8} color={ink} stroke={2} style={{ position: 'absolute' }} />
+          <Mark testID="dash" segments={DASH} shown={mixed} size={side * 0.8} color={ink} stroke={2} style={{ position: 'absolute' }} />
         </Animated.View>
       }
     />
@@ -125,17 +130,30 @@ export function Switch({ checked, defaultChecked = false, onChange, ...rest }: S
   const travel = height * 0.75;
   const way = I18nManager.isRTL ? -1 : 1;
   const track = useAnimatedStyle(() => ({ backgroundColor: interpolateColor(tint.value, [0, 1], [c['border.control'], c['accent.default']]) }));
-  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: way * to.value * travel }] }));
+  // Pressed, the knob widens towards where it would go, and gives back when let go.
+  const press = useSharedValue(0);
+  const knob = useAnimatedStyle(() => ({ transform: [{ translateX: way * to.value * travel }, { scaleX: 1 + 0.15 * press.value }] }));
   return (
     <Row
       role="switch"
       after
       checked={on}
       {...rest}
-      onPress={() => set(!on)}
+      onPressIn={(e) => {
+        press.value = spring(1, 'snappy');
+        rest.onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        press.value = spring(0, 'snappy');
+        rest.onPressOut?.(e);
+      }}
+      onPress={() => {
+        feel('selection');
+        set(!on);
+      }}
       control={
         <Animated.View style={[{ width: height + travel, height, padding: pad, borderRadius: height }, track]}>
-          <Animated.View style={[{ width: thumb, height: thumb, borderRadius: thumb, backgroundColor: c['surface.base'] }, knob]} />
+          <Animated.View style={[{ width: thumb, height: thumb, borderRadius: thumb, backgroundColor: c['surface.base'], transformOrigin: (on ? way < 0 : way > 0) ? 'right' : 'left' }, knob]} />
         </Animated.View>
       }
     />
@@ -164,7 +182,8 @@ function Radio({ option, on, disabled, onPress }: { option: RadioOption; on: boo
   const c = theme.color;
   const { to, tint } = useOn(on);
   const side = theme.size['icon.md'];
-  const ring = useAnimatedStyle(() => ({ borderColor: interpolateColor(tint.value, [0, 1], [c['border.control'], c['accent.default']]) }));
+  const press = useSharedValue(0);
+  const ring = useAnimatedStyle(() => ({ borderColor: interpolateColor(tint.value, [0, 1], [c['border.control'], c['accent.default']]), transform: [{ scale: 1 - 0.08 * press.value }] }));
   const dot = useAnimatedStyle(() => ({ transform: [{ scale: to.value }] }));
   return (
     <Row
@@ -174,6 +193,12 @@ function Radio({ option, on, disabled, onPress }: { option: RadioOption; on: boo
       hint={option.hint}
       disabled={disabled}
       onPress={onPress}
+      onPressIn={() => {
+        press.value = spring(1, 'snappy');
+      }}
+      onPressOut={() => {
+        press.value = spring(0, 'snappy');
+      }}
       control={
         <Animated.View style={[{ width: side, height: side, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderRadius: side, backgroundColor: c['input.bg'] }, ring]}>
           <Animated.View style={[{ width: side / 2, height: side / 2, borderRadius: side, backgroundColor: c['accent.default'] }, dot]} />
@@ -189,7 +214,10 @@ export function RadioGroup({ label, options, value, defaultValue = null, onChang
   return (
     <View role="radiogroup" aria-label={label} {...rest}>
       {options.map((option) => (
-        <Radio key={option.value} option={option} on={option.value === chosen} disabled={disabled || !!option.disabled} onPress={() => set(option.value)} />
+        <Radio key={option.value} option={option} on={option.value === chosen} disabled={disabled || !!option.disabled} onPress={() => {
+          feel('selection');
+          set(option.value);
+        }} />
       ))}
     </View>
   );

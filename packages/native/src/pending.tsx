@@ -18,9 +18,10 @@ const TINT = 0.14;
 
 /**
  * `onPress` may return a promise: until it settles, what was pressed waits. If it is rejected, it failed: the
- * third value is true until the next press. The rejection goes no further: the app has its own `catch`.
+ * third value is true until the next press. The rejection goes no further: the app has its own `catch`. `onEnd`
+ * hears how it ended, even when it ends before a render shows it waiting.
  */
-export function useAsyncPress<E>(onPress: ((event: E) => unknown) | null | undefined): [waiting: boolean, run: (event: E) => void, failed: boolean] {
+export function useAsyncPress<E>(onPress: ((event: E) => unknown) | null | undefined, onEnd?: (failed: boolean) => void): [waiting: boolean, run: (event: E) => void, failed: boolean] {
   const [state, setState] = useState<'idle' | 'waiting' | 'failed'>('idle');
   const alive = useRef(true);
   useEffect(() => {
@@ -34,7 +35,9 @@ export function useAsyncPress<E>(onPress: ((event: E) => unknown) | null | undef
     if (typeof result?.then !== 'function') return;
     setState('waiting');
     const end = (next: 'idle' | 'failed') => (): void => {
-      if (alive.current) setState(next);
+      if (!alive.current) return;
+      setState(next);
+      onEnd?.(next === 'failed');
     };
     result.then(end('idle'), end('failed'));
   };

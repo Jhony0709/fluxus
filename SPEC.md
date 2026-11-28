@@ -166,6 +166,7 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Listos para publicar (hecho, 2026-11-27):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
 - **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
+- **Fluxus para React Native, el movimiento de los componentes, tanda B (hecho, 2026-11-28; sin ver en un teléfono; `native` 0.3.0, sin publicar):** el botón confirma con un visto o se sacude, los controles se dibujan y ceden, los avisos y las burbujas dibujan su marca, llega `Success` y la háptica por registro en `@fluxus-ui/native/haptics`. Ver §15.14.
 - **Fluxus para React Native, iconos vivos, tanda A2 (hecho, 2026-11-28; sin revisar por un diseñador; `icons` 0.3.0, sin publicar):** los 21 iconos que pide ALBA, 52 en total, y `fluxus-icons-png` para la barra de pestañas nativa. Ver §15.13.
 - **Fluxus para React Native, iconos vivos, tanda A1 (hecho, 2026-11-28; sin ver en un teléfono; `native` 0.3.0 e `icons` 0.3.0, sin publicar):** los iconos de `@fluxus-ui/icons` se mueven en native con el motor de la web, en el hilo de la interfaz, y toman el estado, el color y la pulsación del control en el que están. Ver §15.12.
 - **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. `Link` espera la promesa de su pulsación. Ver §15.10 y §15.11.
@@ -4129,7 +4130,7 @@ Es la única pieza que se pulsa y no espera: botón, tarjeta, fila, pestaña y o
 |---|---|---|
 | ¿Qué props de SVG anima Reanimated? | `useAnimatedProps` mueve cualquier prop animable. Su guía marca `strokeWidth`, `strokeDasharray` y `opacity` como animables en Android, iOS y web. No habla de `transform` ni de `matrix` en SVG | docs.swmansion.com/react-native-reanimated/docs/guides/animating-svg |
 | ¿`pathLength` existe en native? | No. En `react-native-svg` 15.16.0 solo lo pasa la capa web (`src/web/utils/index.ts:80`); `src/fabric/PathNativeComponent.ts` no lo tiene | Leído en el paquete |
-| ¿Un `withSpring` que se invierte conserva su velocidad? | No. Desde Reanimated 4.7 recorta la velocidad que se aleja del nuevo destino (`src/animation/spring/spring.ts:189-197`). La web la conserva (`core/src/spring.ts`, `retarget`) | Leído en los dos paquetes |
+| ¿Un `withSpring` que se invierte conserva su velocidad? | No. Desde Reanimated 4.7 recorta la velocidad que se aleja del nuevo destino (`src/animation/spring/spring.ts:189-197`, igual en 4.7.1 y 4.8.0; ver §15.14). La web la conserva (`core/src/spring.ts`, `retarget`) | Leído en los dos paquetes |
 | ¿Hay animaciones propias en Reanimated? | Sí: `defineAnimation` es pública (`src/index.ts:33`), con `onStart` y `onFrame` | Leído en el paquete |
 
 **Diseño.**
@@ -4335,6 +4336,119 @@ Lo que queda abierto:
 3. **ALBA tiene hoy en su barra símbolos del sistema** (`app/(equipo)/_layout.tsx:19`). Cambiarlos por estos PNG es una decisión suya; el comando solo lo hace posible.
 4. **`react-native-svg` sigue sin estar en ALBA,** así que en su app no se mueve ninguno.
 
+
+### 15.14 El movimiento de los componentes, tanda B (2026-11-28)
+
+La tanda B del encargo de §15.12. Jhonny: «hecho puedes continuar».
+
+**Reglas, las del encargo:**
+
+- Solo los muelles y las duraciones de los tokens.
+- En el hilo de la interfaz.
+- Se puede interrumpir.
+- Respeta el movimiento reducido.
+
+Los muelles de los tokens son `snappy` 300 · 24, `smooth` 170 · 26 y `bouncy` 210 · 14. Las duraciones son `fast` 150 ms, `normal` 250 ms y `slow` 500 ms (`generated/tokens.ts:160-209`). Un muelle no tiene duración fija: la que se da es la que tarda en asentarse, medida en el navegador.
+
+**Un visto dibujado sin SVG.** La entrada principal no puede usar `react-native-svg` (`optionalLibrariesOnlyInTheirEntries`). `Tick` (en `marks.tsx`) dibuja el visto con dos barras: cada una crece desde su origen con `scaleX` y `transformOrigin` a la izquierda, y gira para seguir el trazo de `tick` (`M3.5 8.5 L6.5 11.5 L12.5 4.5`). La segunda empieza donde acaba la primera, repartiendo el recorrido según su longitud. `Bang`, la exclamación, es una barra que crece y un punto que aparece después. Solo se anima `transform` y `opacity`.
+
+**Lo que se mueve:**
+
+| Pieza | Qué se mueve | Muelle o curva | Cuánto |
+|---|---|---|---|
+| `Button` con `feedback` | Si la promesa se cumple, el texto se va (`fast`), se dibuja un visto (`snappy`), se queda `slow` y el texto vuelve (`fast`). Si falla, el texto se sacude una vez | `snappy`; la sacudida, `bouncy` con un empujón de 160 pt/s | Unos 1,1 s el visto; unos 0,6 s la sacudida |
+| `Checkbox` | La marca se dibuja con `Tick`, y el guion de `mixed` crece | `snappy` | Lo que tarde en asentarse |
+| `Switch` | Pulsado, el pulgar se ensancha un 15 % hacia donde va; suelto, vuelve | `snappy` | Mientras dura el dedo |
+| `RadioGroup` | El punto crece (ya lo hacía), y pulsado el aro cede al 92 % | `snappy` | Mientras dura el dedo |
+| `Toast` | Entra subiendo y sale bajando con muelle; su marca se dibuja según el tono: visto (`success`), exclamación (`danger`, `warning`), punto (`info`) | `smooth`; la marca, `snappy` | — |
+| `Bubble` con `status` | `sending`: un aro quieto (sin bucle). `sent`: se dibuja un visto. `read`: se dibuja el segundo. `failed`: la burbuja se sacude una vez y aparece una exclamación | `snappy`; la sacudida, `bouncy` | — |
+| `EmptyState` con `icon` | Al aparecer, el icono sube 6 pt y crece del 85 %, una vez | `bouncy` | — |
+| `Progress` | Ya avanzaba con `smooth` moviendo solo `transform` (`Progress.tsx:22-27`). No cambia | `smooth` | — |
+| `Success` (nueva, en la entrada `icon`) | Crece del 60 % y el icono `check` pasa de `off` al reposo: el círculo se dibuja y después el visto | `bouncy` para crecer; el motor de iconos para el trazo | — |
+
+**La háptica** va en su propia entrada, `@fluxus-ui/native/haptics`, con `expo-haptics` como dependencia opcional. Exporta `haptic('success' | 'warning' | 'error' | 'light' | 'medium' | 'selection')`.
+
+- `Success` no la llama: avisa con `onShown`, y la app hace `onShown={() => haptic('success')}`.
+- Así `Success` no obliga a instalar `expo-haptics`, ni `haptics` a instalar `react-native-svg`.
+
+**Movimiento reducido:**
+
+- El visto y la exclamación aparecen dibujados, sin recorrido.
+- No hay sacudidas ni crecimientos.
+- El `Toast` y el `EmptyState` entran sin desplazarse.
+
+**Fuera de la tanda, como se dijo en la auditoría:**
+
+- **`Composer`:** no existe ni en Fluxus ni en ALBA, que usa `TextArea` y `Button` (`colombia-estudia/apps/mobile/src/messages/Thread.tsx:159-170`).
+- **Tirar para actualizar:** se queda nativo. `RefreshControl` solo acepta colores, título, tamaño y desplazamiento (`react-native/Libraries/Components/RefreshControl/RefreshControl.js:30-94`).
+- **El elemento compartido:** es trabajo de la app y exige Reanimated 4.8. Los encabezados de ALBA no son nativos (`app/(equipo)/mensajes/_layout.tsx:4`), así que la limitación de los encabezados no le aplica.
+
+**Lo construido** (28 de noviembre de 2026). Cambia respecto al diseño en tres cosas:
+
+1. **La háptica llega por registro, no por import.** ALBA lo pidió así: «Si un componente de la entrada principal puede usar háptica o un icono animado, que lo reciba por registro o por propiedad, nunca por un import directo».
+   - `feel.ts`, en la entrada principal, no importa nada. Guarda una función con `setHaptics(fn)`, y `feel(kind)` la llama si existe. Si no existe o falla, no pasa nada.
+   - `@fluxus-ui/native/haptics` exporta `haptic(kind)` y `enableHaptics()`. `enableHaptics()` registra `haptic` y devuelve cómo quitarlo. La app lo llama una vez, en su raíz.
+   - Con eso se sienten: el `Button` con `feedback` (éxito o error), el `Checkbox`, el `Switch` y la `RadioGroup` al cambiar (`selection`), y `Success` cuando el visto está dibujado.
+   - Así `Success` llama a `feel('success')` él mismo, en vez de dejarlo a `onShown`, que se queda para lo que la app quiera hacer.
+2. **Una sola marca, `Mark`, con tres trazados:** `TICK`, `DASH` y `BANG` (`marks.tsx`). Cada barra crece en su tramo del recorrido, con `scaleX`, `rotate` y `transformOrigin` en su arranque. Mientras su tramo no ha empezado, tiene opacidad 0: el muelle `snappy` se pasa un poco de 0 al borrar, y sin eso quedaba una astilla.
+3. **El botón espera a que el texto se vaya.** El visto se dibuja `fast` después de cumplirse la promesa, y se borra `normal + slow` después; el texto vuelve tras otro `normal`. En el navegador, el visto y el texto no coinciden en ningún fotograma.
+
+**Las dependencias opcionales, la regla de ALBA:**
+
+- `react-native-svg` y `@fluxus-ui/icons` solo los importa la entrada `/icon`; `expo-haptics`, solo la entrada `/haptics`. Las tres van en `peerDependenciesMeta` como opcionales.
+- La entrada principal no las importa. Una app que no las tenga sigue funcionando: sin háptica no se siente nada, y sin `/icon` no hay iconos vivos.
+- Lo que la entrada principal pueda mostrar de esas entradas lo recibe:
+  - la háptica, por registro (`enableHaptics`);
+  - un icono, por propiedad (`EmptyState icon`, el contenido de `Button`, `ListItem` o `Card`).
+- Las marcas del `Toast`, de la `Bubble`, del `Checkbox` y del botón se dibujan con vistas, sin SVG, por eso viven en la entrada principal.
+- `verify-native.mjs` lo comprueba (`optionalLibrariesOnlyInTheirEntries`).
+- ALBA instala `expo-haptics` ~58.0.8 y `react-native-svg` 15.16.0, las de Expo 58, y fuerza una sola copia de cada una en su `metro.config.js`. El ejemplo hace lo mismo (`examples/native/metro.config.js`, `ONE_OF_EACH`).
+
+**Versiones.** Nada de las tandas A1, A2 y B pide Reanimated 4.8. ALBA está en 4.7.1, con worklets 0.13.0, y el ejemplo de Fluxus también.
+
+- `@fluxus-ui/native` se prueba con 4.8.0 en sus `devDependencies`.
+- Lo que usa se leyó también en el paquete 4.7.1:
+  - `defineAnimation` sigue exportada (`src/index.ts:33`);
+  - la comprobación del valor de partida está en `src/valueSetter.ts:37`.
+- `useReducedMotion`, `withDelay`, `FadeInDown` y `FadeOutDown` con `springify`, y `LinearTransition`, ya existen en 4.7.
+
+**Auditoría.**
+
+1. **Corrijo una cita de §15.12.** Allí dice que Reanimated recorta la velocidad de un muelle invertido en `src/animation/spring/spring.ts:189-197`, sin decir de qué versión. Lo leí en la copia 4.8.0. En la 4.7.1 está igual y en las mismas líneas: comprobado en esta tanda.
+2. **Una promesa rápida no daba respuesta.** Si se cumplía antes de que el botón se pintara esperando, el visto no salía nunca: escuchaba el cambio de `waiting`. Lo encontró la prueba. Ahora `useAsyncPress` avisa de cómo acabó la pulsación con un segundo argumento, `onEnd(failed)` (`pending.tsx`).
+3. **El visto y el texto se veían juntos**, unos 800 ms en la primera versión. Ahora se turnan (punto 3 de «Lo construido»).
+4. **La astilla** al borrar el visto: arreglada con la opacidad (punto 2).
+5. **Un falso positivo de `verify-native`:** dos comentarios nombraban `expo-haptics` y `@fluxus-ui/icons`. Los reescribí sin el nombre.
+6. **Medido en el navegador** (la exportación web del ejemplo, Playwright):
+   - el visto del botón se dibuja unos 300 ms después de la promesa;
+   - la sacudida llega a 5,5 pt, cruza el centro tres veces y acaba en 0;
+   - el pulgar del `Switch` llega a 1,15 pulsado y vuelve a 1;
+   - la burbuja pasa por los cuatro estados;
+   - el icono del `EmptyState` sube de 6 a 0 y crece de 0,85 a 1;
+   - `Success` crece de 0,6 a 1, con un rebote hasta 1,07, y dibuja el círculo y el visto.
+
+   Sin errores en la consola. Los 205 trazos de los iconos de A1 siguen coincidiendo con la web.
+7. **Las pruebas:**
+   - Jest, 96 de 96, de ellas 12 nuevas en `motion.test.tsx`;
+   - `verify-native.mjs`, 30 de 30;
+   - `tsc` limpio en el paquete y en el ejemplo.
+8. **Sin ver en un teléfono.** Lo que hay que mirar está en la lista de abajo.
+9. **Fuera de la tanda, sigue igual:** `Composer`, tirar para actualizar y el elemento compartido.
+
+**Para mirar en un teléfono** (el ejemplo, pestaña «Movimiento», sección «Componentes»):
+
+- «Guardar»: el texto se va, se dibuja el visto, se borra y vuelve el texto, con un toque de éxito.
+- «Fallar»: el texto se sacude una vez, con un toque de error.
+- El `Checkbox`, el `Switch` y la `RadioGroup`:
+  - la marca se dibuja;
+  - el pulgar se ensancha mientras se pulsa;
+  - el aro cede;
+  - un toque leve al cambiar.
+- «Aviso bien», «Aviso mal» y «Aviso info»: el aviso sube con muelle, su marca se dibuja y baja al irse.
+- «Siguiente estado»: la burbuja pasa por enviando, enviado, leído y fallido; al fallar se sacude.
+- «Otra vez»: el icono del estado vacío sube y crece, y `Success` crece, dibuja su círculo y su visto, y se siente.
+- Con «Reducir movimiento» activado en el teléfono: nada se sacude ni crece, y las marcas aparecen ya dibujadas.
+- En Android y en iOS, que el pulgar se ensanche hacia donde va y que las barras del visto crezcan desde su arranque: los dos usan `transformOrigin`, fijo, no animado. En la web se cumple; en un teléfono no se ha visto.
 
 ## 16. Publicación en npm
 

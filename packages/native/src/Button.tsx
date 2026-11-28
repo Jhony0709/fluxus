@@ -1,7 +1,11 @@
-import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
+import { useEffect, useRef, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { ActivityIndicator, Pressable, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
-import Animated from 'react-native-reanimated';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withDelay } from 'react-native-reanimated';
+import { feel } from './feel';
+import { motion } from './generated/tokens';
 import { IconHostProvider, isOn, useHostFor } from './icon-host';
+import { Mark, TICK } from './marks';
+import { ms, timing, withFluxSpring } from './motion';
 import { useAsyncPress, usePending } from './pending';
 import { presence } from './presence';
 import { usePress } from './press';
@@ -21,6 +25,8 @@ export interface ButtonProps extends Omit<PressableProps, 'children' | 'style' |
   size?: ButtonSize;
   /** It is working: it shows a spinner, says so to a screen reader and takes no press. */
   busy?: boolean;
+  /** When what its press returns is fulfilled, a tick is drawn where its text was, and the text comes back; if it fails, the text shakes once. */
+  feedback?: boolean;
   style?: StyleProp<ViewStyle>;
   ref?: Ref<ComponentRef<typeof Pressable>>;
 }
@@ -58,10 +64,11 @@ export function buttonStyle(theme: Theme, variant: ButtonVariant = 'secondary', 
 }
 
 /** A button with the variants and sizes of the web; pressed, it gives on the snappy spring. */
-export function Button({ children, variant = 'secondary', size = 'md', busy = false, disabled, style, onPress, onPressIn, onPressOut, onLayout, onFocus, onBlur, ...rest }: ButtonProps) {
+export function Button({ children, variant = 'secondary', size = 'md', busy = false, feedback = false, disabled, style, onPress, onPressIn, onPressOut, onLayout, onFocus, onBlur, ...rest }: ButtonProps) {
   const theme = useTheme();
   const { box, ink, slop } = buttonStyle(theme, variant, size);
-  const [waiting, run, failed] = useAsyncPress(onPress);
+  const answer = useFeedback(feedback);
+  const [waiting, run, failed] = useAsyncPress(onPress, answer.ended);
   const pending = usePending(waiting, ink, failed);
   const off = !!disabled || busy || waiting;
   const press = usePress({ onPressIn, onPressOut });
@@ -109,7 +116,8 @@ export function Button({ children, variant = 'secondary', size = 'md', busy = fa
         </Animated.View>
       )}
       {/* The label makes room for the spinner by gliding, not by jumping; an icon and its text sit in a row. */}
-      <Animated.View layout={layout} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.size['space.2'] }}>
+      {feedback && <Mark testID="feedback" segments={TICK} shown={answer.done} size={theme.size['icon.md']} color={ink} style={{ position: 'absolute' }} />}
+      <Animated.View layout={layout} style={[{ flexDirection: 'row', alignItems: 'center', gap: theme.size['space.2'] }, feedback ? answer.label : null]}>
         <IconHostProvider host={icons.host}>
           {typeof children === 'string' ? (
             <Text variant="label" style={{ color: ink }}>
@@ -122,4 +130,39 @@ export function Button({ children, variant = 'secondary', size = 'md', busy = fa
       </Animated.View>
     </AnimatedPressable>
   );
+}
+
+/**
+ * Done: the text goes (fast), then a tick is drawn (snappy) and stays for `slow`; it is unwritten (snappy) and the
+ * text comes back (fast, after `normal`). Failed:
+ * the text is pushed sideways and the bouncy spring brings it back, once. (SPEC §15.14)
+ */
+function useFeedback(on: boolean) {
+  const reduced = useReducedMotion();
+  const [done, setDone] = useState(false);
+  const seen = useSharedValue(1);
+  const x = useSharedValue(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const ended = (failed: boolean): void => {
+    if (!on) return;
+    if (failed) {
+      feel('error');
+      if (!reduced) x.value = withFluxSpring(0, { ...motion.spring.bouncy, velocity: 160 });
+      return;
+    }
+    feel('success');
+    seen.value = timing(0, 'fast');
+    clearTimeout(timer.current);
+    // The tick is written once the text has gone, and unwritten before it comes back: never both at once.
+    timer.current = setTimeout(() => {
+      setDone(true);
+      timer.current = setTimeout(() => {
+        setDone(false);
+        seen.value = withDelay(ms(motion.duration.normal), timing(1, 'fast'));
+      }, ms(motion.duration.normal + motion.duration.slow));
+    }, ms(motion.duration.fast));
+  };
+  const label = useAnimatedStyle(() => ({ opacity: seen.value, transform: [{ translateX: x.value }] }));
+  return { done, label, ended };
 }

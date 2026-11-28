@@ -88,8 +88,8 @@ const oaf = json('themes/oaf.tokens.json');
   rmSync(made, { force: true });
   check('build', 'theThemeCommand', uiPkg.bin?.['fluxus-native-theme'] === './bin/native-theme.mjs' && uiPkg.files.includes('bin') && same && spawnSync('node', [join(ui, 'bin/native-theme.mjs')], { encoding: 'utf8' }).status === 2);
   // What needs another library is an entry of its own, and the main one never imports it.
-  const main = files.filter((f) => !['icon.tsx', 'icon-shape.ts', 'screen.tsx', 'blur.tsx', 'audio.tsx'].includes(f)).map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
-  check('package', 'optionalLibrariesOnlyInTheirEntries', optional.join() === '@fluxus-ui/icons,expo-audio,expo-blur,react-native-safe-area-context,react-native-svg' && !/@fluxus-ui\/icons|react-native-svg|react-native-safe-area-context|expo-blur|expo-audio|\.\/icon-shape'|\.\/icon'|\.\/screen'|\.\/blur'|\.\/audio'/.test(main) && pkg.exports['./icon'] === './src/icon.tsx' && pkg.exports['./screen'] === './src/screen.tsx' && pkg.exports['./blur'] === './src/blur.tsx' && pkg.exports['./audio'] === './src/audio.tsx');
+  const main = files.filter((f) => !['icon.tsx', 'icon-shape.ts', 'success.tsx', 'haptics.tsx', 'screen.tsx', 'blur.tsx', 'audio.tsx'].includes(f)).map((f) => readFileSync(join(native, 'src', f), 'utf8')).join('\n');
+  check('package', 'optionalLibrariesOnlyInTheirEntries', optional.join() === '@fluxus-ui/icons,expo-audio,expo-blur,expo-haptics,react-native-safe-area-context,react-native-svg' && !/@fluxus-ui\/icons|react-native-svg|react-native-safe-area-context|expo-blur|expo-audio|expo-haptics|\.\/icon-shape'|\.\/success'|\.\/haptics'|\.\/icon'|\.\/screen'|\.\/blur'|\.\/audio'/.test(main) && pkg.exports['./icon'] === './src/icon.tsx' && pkg.exports['./screen'] === './src/screen.tsx' && pkg.exports['./blur'] === './src/blur.tsx' && pkg.exports['./audio'] === './src/audio.tsx' && pkg.exports['./haptics'] === './src/haptics.tsx');
   // Rows of a list carry no animated view, and nothing animates a layout property: only Disclosure, its height (SPEC §15.8).
   const animated = (text) => [...text.matchAll(/useAnimatedStyle\(([\s\S]*?)\);\n/g)].map((m) => m[1]);
   const layout = /\b(width|height|top|bottom|left|right|start|end|margin\w*|padding\w*|flex\w*):/;
@@ -109,10 +109,13 @@ const oaf = json('themes/oaf.tokens.json');
   check('package', 'overlaysAreOneModal', (src.match(/<Modal\b/g) ?? []).length === 1 && /<Modal transparent visible animationType="none" statusBarTranslucent navigationBarTranslucent onRequestClose=\{onClose\}/.test(overlay) && /onAccessibilityEscape=\{onClose\}/.test(overlay) && !/bottom-sheet|react-native-modal|portal/i.test(JSON.stringify(pkg)));
   // What the first app asked for (SPEC §15.10, §15.11): the screen gives its ScrollView and keeps its padding, a link waits as the rest does, and a bubble is a plain view.
   const read = (f) => readFileSync(join(native, 'src', f), 'utf8');
-  check('package', 'whatTheFirstAppAskedFor', /\{\.\.\.scrollProps\} ref=\{scrollRef\} contentContainerStyle=\{\[inner, scrollProps\?\.contentContainerStyle\]\}/.test(read('screen.tsx')) && /role="link"/.test(read('Link.tsx')) && /useAsyncPress<void>\(/.test(read('Link.tsx')) && !/reanimated/.test(read('Bubble.tsx')) && !/expo-audio/.test(read('AudioPlayer.tsx')) && /from 'expo-audio'/.test(read('audio.tsx')));
+  check('package', 'whatTheFirstAppAskedFor', /\{\.\.\.scrollProps\} ref=\{scrollRef\} contentContainerStyle=\{\[inner, scrollProps\?\.contentContainerStyle\]\}/.test(read('screen.tsx')) && /role="link"/.test(read('Link.tsx')) && /useAsyncPress<void>\(/.test(read('Link.tsx')) && /if \(status === undefined\) \{\n    return \(\n      <View/.test(read('Bubble.tsx')) && !/expo-audio/.test(read('AudioPlayer.tsx')) && /from 'expo-audio'/.test(read('audio.tsx')));
   // Live icons (SPEC §15.12): the springs of the web engine, a spring that keeps its speed when sent back, and the controls that tell their icons.
   const motionTs = read('motion.ts');
   check('package', 'liveIconsMoveAsOnTheWeb', /ICON_SPRINGS\.state/.test(read('icon.tsx')) && /ICON_SPRINGS\.(turn|push)/.test(read('icon.tsx')) && /a\.velocity = \(previous\?\.velocity \?\? 0\) \+ \(config\.velocity \?\? 0\)/.test(motionTs) && !/withSpring/.test(read('icon.tsx')) && ['Button.tsx', 'Card.tsx', 'ListItem.tsx'].every((f) => /useHostFor\(isOn\(rest\)/.test(read(f)) && /icons\.push\('press'\)/.test(read(f))));
+  // The movement of the pieces (SPEC §15.14): marks drawn without SVG, only the springs of the tokens, haptics by registration.
+  const feelTs = read('feel.ts');
+  check('package', 'componentsMoveOnTokensAndFeelByRegistration', !/^import /m.test(feelTs) && /from 'expo-haptics'/.test(read('haptics.tsx')) && /setHaptics\(haptic\)/.test(read('haptics.tsx')) && /<Mark testID="feedback"/.test(read('Button.tsx')) && /motion\.spring\.bouncy/.test(read('Button.tsx')) && /<Mark testID="tick"/.test(read('controls.tsx')) && /feel\('selection'\)/.test(read('controls.tsx')) && /springify\(\)/.test(read('Toast.tsx')) && /status === undefined/.test(read('Bubble.tsx')) && /spring\(1, 'bouncy'\)/.test(read('EmptyState.tsx')) && /feel\('success'\)/.test(read('success.tsx')) && !/withSpring|withTiming/.test(read('marks.tsx')));
   // The slider takes the touch with React Native's responder: no gesture library, whatever its version.
   check('package', 'noGestureLibrary', !/gesture-handler/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')) && !pkg.peerDependencies['react-native-gesture-handler']);
   // React Native cannot animate a blur on a phone: `filter` is only set for the browser.
@@ -127,7 +130,7 @@ const oaf = json('themes/oaf.tokens.json');
     report = JSON.parse(jest.stdout.slice(jest.stdout.indexOf('{')));
   } catch {}
   results.jest = { passed: report.numPassedTests, failed: report.numFailedTests, total: report.numTotalTests };
-  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 84);
+  check('package', 'testsPass', jest.status === 0 && report.numFailedTests === 0 && report.numPassedTests >= 96);
 }
 
 const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);

@@ -2,6 +2,8 @@ export { ThemeProvider, useTheme, type Theme, type ThemeProviderProps, type Mode
 export { themes, motion, type ThemeTokens, type AppToken, type ColorToken, type SizeToken, type NumberToken, type WeightToken } from './generated/tokens';
 export { spring, timing, ms, setMotionScale, withFluxSpring, type SpringPreset, type DurationToken, type EasingToken, type FluxSpringConfig } from './motion';
 export { IconHostProvider, useHostFor, useIconHost, isOn, type IconHost } from './icon-host';
+export { Mark, TICK, DASH, BANG, type MarkProps } from './marks';
+export { setHaptics, feel, type HapticKind } from './feel';
 export { Text, textStyle, type TextProps, type TextVariant, type TextTone, type TextWeight } from './Text';
 export { Button, buttonStyle, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
 export { usePress } from './press';
@@ -30,5 +32,5 @@ export { Menu, MenuItem, MenuSeparator, type MenuProps, type MenuItemProps } fro
 export { Disclosure, Accordion, type DisclosureProps, type AccordionProps, type AccordionItem } from './Disclosure';
 export { Select, type SelectProps, type SelectOption } from './Select';
 export { Link, type LinkProps } from './Link';
-export { Bubble, type BubbleProps } from './Bubble';
+export { Bubble, type BubbleProps, type BubbleStatus } from './Bubble';
 export { AudioPlayer, clock, type AudioPlayerProps } from './AudioPlayer';

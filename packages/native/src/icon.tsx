@@ -272,3 +272,5 @@ const LivePart = memo(function LivePart({ prep, live, g, ink }: { prep: Prep; li
   const first = useMemo(() => propsOf(shape, live.first, cx, cy, 0, 0, 0, 0), [shape, live, cx, cy]);
   return <AnimatedPath {...first} animatedProps={animated} fill={prep.part.fill ? ink : undefined} />;
 });
+
+export { Success, type SuccessProps } from './success';

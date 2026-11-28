@@ -910,11 +910,11 @@ describe('forms', () => {
     expect(state(row())).toBe(true);
     expect(flat(row().props.style).flexDirection).toBe('row-reverse');
     const knob = () => child(child(row()) as unknown as { children: unknown[] });
-    expect(knob()).toHaveAnimatedStyle({ transform: [{ translateX: 21 }] });
+    expect(knob()).toHaveAnimatedStyle({ transform: [{ translateX: 21 }, { scaleX: 1 }] });
     await fireEvent.press(row());
     jest.advanceTimersByTime(2000);
     expect(state(row())).toBe(false);
-    expect(knob()).toHaveAnimatedStyle({ transform: [{ translateX: 0 }] });
+    expect(knob()).toHaveAnimatedStyle({ transform: [{ translateX: 0 }, { scaleX: 1 }] });
     jest.useRealTimers();
   });
 

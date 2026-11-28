@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as fluxIcons from '@fluxus-ui/icons';
-import { arrowRight, bell, calendar, check, chevron, menu, refresh, type IconDef } from '@fluxus-ui/icons';
+import { arrowRight, bell, calendar, chat, check, chevron, menu, refresh, type IconDef } from '@fluxus-ui/icons';
 import {
   Accordion,
   Appear,
@@ -51,7 +51,8 @@ import {
 } from '@fluxus-ui/native';
 import { Audio } from '@fluxus-ui/native/audio';
 import { Swap } from '@fluxus-ui/native/blur';
-import { Icon } from '@fluxus-ui/native/icon';
+import { enableHaptics } from '@fluxus-ui/native/haptics';
+import { Icon, Success } from '@fluxus-ui/native/icon';
 import { Screen } from '@fluxus-ui/native/screen';
 import { theme as alba } from './themes/alba';
 
@@ -470,6 +471,58 @@ function IconTile({ def, progress }: { def: IconDef; progress: number }) {
   );
 }
 
+const STATUSES = ['sending', 'sent', 'read', 'failed'] as const;
+
+/** The pieces that move: each with what makes it move. (SPEC §15.14) */
+function Pieces2({ progress }: { progress: number }) {
+  const toast = useToast();
+  const [status, setStatus] = useState(0);
+  const [again, setAgain] = useState(0);
+  return (
+    <Stack gap="4">
+      <Text variant="title">Componentes</Text>
+      <Row wrap>
+        <Button testID="mv-save" feedback variant="primary" onPress={() => later(700)}>
+          Guardar
+        </Button>
+        <Button testID="mv-fail" feedback onPress={() => later(500).then(() => Promise.reject(new Error('sin red')))}>
+          Fallar
+        </Button>
+      </Row>
+      <Checkbox testID="mv-check" label="Acepto las normas" />
+      <Switch testID="mv-switch" label="Recordatorios" />
+      <RadioGroup label="Jornada" defaultValue="sab" options={[{ value: 'sab', label: 'Sabatina' }, { value: 'noc', label: 'Nocturna' }]} />
+      <Row wrap>
+        <Button testID="mv-toast-ok" size="sm" onPress={() => toast({ title: 'Pago enviado', tone: 'success' })}>
+          Aviso bien
+        </Button>
+        <Button testID="mv-toast-bad" size="sm" onPress={() => toast({ title: 'No se pudo enviar', tone: 'danger', duration: 4000 })}>
+          Aviso mal
+        </Button>
+        <Button size="sm" onPress={() => toast({ title: 'Clase mañana a las 8' })}>
+          Aviso info
+        </Button>
+      </Row>
+      <Bubble testID="mv-bubble" side="end" status={STATUSES[status % STATUSES.length]} meta={`10:05 · ${['Enviando', 'Enviado', 'Leído', 'No se envió'][status % 4]}`}>
+        Ya entregué la tarea.
+      </Bubble>
+      <Button testID="mv-status" size="sm" onPress={() => setStatus((n) => n + 1)}>
+        Siguiente estado
+      </Button>
+      <Progress label="Avance" value={progress * 100} />
+      <Row wrap>
+        <Button testID="mv-again" size="sm" onPress={() => setAgain((n) => n + 1)}>
+          Otra vez
+        </Button>
+      </Row>
+      <EmptyState key={`empty-${again}`} testID="mv-empty" title="Sin mensajes" icon={<Icon icon={chat} size="lg" />}>
+        Cuando un profesor te escriba, aparecerá aquí.
+      </EmptyState>
+      <Success key={`ok-${again}`} testID="mv-success" label="Tema completado" />
+    </Stack>
+  );
+}
+
 /** Every live icon, in a control that tells it its state, and slowed down if asked. (SPEC §15.12) */
 function Motion() {
   const [slow, setSlow] = useState(false);
@@ -505,6 +558,7 @@ function Motion() {
           <Text variant="label">Actualizar</Text>
         </Button>
       </Row>
+      <Pieces2 progress={progress} />
       <Text variant="title">Todos</Text>
       <Text tone="muted">Cada pulsación lleva el icono a su siguiente estado.</Text>
       <Row wrap gap="2">
@@ -548,6 +602,8 @@ function Demo({ name, setName, mode, setMode }: { name: string; setName: (n: str
 
 export default function App() {
   const [name, setName] = useState('alba');
+  // Once, at the root: the pieces of Fluxus are felt from here on.
+  useEffect(() => enableHaptics(), []);
   const [mode, setMode] = useState<Mode | undefined>(undefined);
   return (
     <SafeAreaProvider>

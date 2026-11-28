@@ -1,7 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Platform, Pressable, View } from 'react-native';
+import Animated, { FadeInDown, FadeOutDown, ReduceMotion } from 'react-native-reanimated';
 import { toneColors } from './Badge';
-import { Appear } from './presence';
+import { motion } from './generated/tokens';
+import { BANG, Mark, TICK } from './marks';
+import { ms } from './motion';
+import { RISE, shift } from './presence';
 import { Text } from './Text';
 import { useTheme } from './theme';
 
@@ -56,7 +60,7 @@ export function ToastProvider({ children, inset, dismissLabel = 'Dismiss' }: Toa
   const layer = (
     <View pointerEvents="box-none" style={{ position: 'absolute', start: edge, end: edge, bottom: inset ?? edge, gap: theme.size['space.2'] }}>
       {toasts.map((t) => (
-        <Appear key={t.id}>
+        <Animated.View key={t.id} {...coming()}>
           <Pressable
             role="alert"
             aria-live={t.tone === 'danger' ? 'assertive' : 'polite'}
@@ -64,7 +68,7 @@ export function ToastProvider({ children, inset, dismissLabel = 'Dismiss' }: Toa
             onPress={() => dismiss(t.id)}
             style={{ minHeight: theme.size['target.min'], flexDirection: 'row', alignItems: 'center', gap: theme.size['space.3'], padding: theme.size['space.3'], borderWidth: 1, borderColor: theme.color['border.default'], borderRadius: theme.size['radius.card'], backgroundColor: theme.color['surface.raised'] }}
           >
-            <View style={{ width: theme.size['space.2'], height: theme.size['space.2'], borderRadius: theme.size['space.2'], backgroundColor: toneColors(theme, t.tone ?? 'info').solid }} />
+            <ToneMark tone={t.tone ?? 'info'} />
             <View style={{ flex: 1 }}>
               <Text variant="label">{t.title}</Text>
               {t.description !== undefined && (
@@ -74,7 +78,7 @@ export function ToastProvider({ children, inset, dismissLabel = 'Dismiss' }: Toa
               )}
             </View>
           </Pressable>
-        </Appear>
+        </Animated.View>
       ))}
     </View>
   );
@@ -92,3 +96,27 @@ export function useToast(): (toast: ToastInput) => void {
   if (!toast) throw new Error('@fluxus-ui/native: no toasts. Wrap the app in <ToastProvider>, inside <ThemeProvider>.');
   return toast;
 }
+
+/** Its mark, written as it comes: a tick, an exclamation, or a dot. (SPEC §15.14) */
+function ToneMark({ tone }: { tone: NonNullable<ToastInput['tone']> }) {
+  const theme = useTheme();
+  const color = toneColors(theme, tone).solid;
+  const side = theme.size['icon.md'];
+  const [shown, setShown] = useState(false);
+  // Drawn after it is on the screen, not with it.
+  useEffect(() => setShown(true), []);
+  if (tone === 'info') return <View style={{ width: theme.size['space.2'], height: theme.size['space.2'], marginInline: (side - theme.size['space.2']) / 2, borderRadius: theme.size['space.2'], backgroundColor: color }} />;
+  return <Mark testID={`mark-${tone}`} segments={tone === 'success' ? TICK : BANG} shown={shown} size={side} color={color} stroke={2} />;
+}
+
+/** It comes rising and goes sinking, on the smooth spring. In a browser, as `presence`, nothing. */
+const coming = () => {
+  if (Platform.OS === 'web') return {};
+  const { stiffness, damping, mass } = motion.spring.smooth;
+  const k = ms(1);
+  return {
+    entering: FadeInDown.springify().stiffness(stiffness / (k * k)).damping(damping / k).mass(mass).withInitialValues({ transform: [{ translateY: RISE }] }).reduceMotion(ReduceMotion.System),
+    exiting: FadeOutDown.springify().stiffness(stiffness / (k * k)).damping(damping / k).mass(mass).reduceMotion(ReduceMotion.System),
+    layout: shift(),
+  };
+};
