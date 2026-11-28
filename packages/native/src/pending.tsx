@@ -8,6 +8,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { GestureResponderEvent, LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, ReduceMotion, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { motion } from './generated/tokens';
+import { ms } from './motion';
 
 const DELAY = 150;
 const MIN_VISIBLE = 400;
@@ -63,13 +64,13 @@ function Fill({ x, y, radius, ink, ending }: FillProps) {
   const grow = useSharedValue(reduced ? 1 : 0);
   const fade = useSharedValue(1);
   useEffect(() => {
-    const fast = motion.duration.fast;
-    if (ending === 'failed') grow.value = withTiming(0, { duration: motion.duration.normal, reduceMotion: ReduceMotion.System });
+    const fast = ms(motion.duration.fast);
+    if (ending === 'failed') grow.value = withTiming(0, { duration: ms(motion.duration.normal), reduceMotion: ReduceMotion.System });
     else if (ending) {
       grow.value = withTiming(1, { duration: fast, reduceMotion: ReduceMotion.System });
       fade.value = withDelay(fast, withTiming(0, { duration: fast, reduceMotion: ReduceMotion.System }));
       // It slows as it goes and never gets there: it does not pretend to know how long.
-    } else if (!reduced) grow.value = withTiming(REACH, { duration: 4000, easing: Easing.out(Easing.exp) });
+    } else if (!reduced) grow.value = withTiming(REACH, { duration: ms(4000), easing: Easing.out(Easing.exp) });
   }, [ending, reduced, grow, fade]);
   const style = useAnimatedStyle(() => ({ opacity: fade.value * TINT, transform: [{ scale: grow.value }] }));
   // Where the finger was, in the points of the element: `left` and `top`, not the direction of the language.
@@ -100,7 +101,7 @@ export function usePending(waiting: boolean, ink: string, failed = false): { onP
     const timer = setTimeout(
       () => {
         setPhase(how.current ? 'failed' : 'done');
-        last = setTimeout(() => setPhase('idle'), how.current ? motion.duration.normal : motion.duration.fast * 2);
+        last = setTimeout(() => setPhase('idle'), ms(how.current ? motion.duration.normal : motion.duration.fast * 2));
       },
       Math.max(0, MIN_VISIBLE - (Date.now() - since.current)),
     );

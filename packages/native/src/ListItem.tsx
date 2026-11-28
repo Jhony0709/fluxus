@@ -1,6 +1,7 @@
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { Pressable, View, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import { fill } from './layout';
+import { IconHostProvider, isOn, useHostFor } from './icon-host';
 import { useAsyncPress, usePending } from './pending';
 import { Text } from './Text';
 import { useTheme } from './theme';
@@ -26,9 +27,10 @@ export function ListItem({ title, description, leading, trailing, style, onPress
   const theme = useTheme();
   const [waiting, run, failed] = useAsyncPress(onPress);
   const pending = usePending(waiting, theme.color['text.default'], failed);
+  const icons = useHostFor(isOn(rest));
   const row: ViewStyle = { minHeight: theme.size['target.min'], flexDirection: 'row', alignItems: 'center', gap: theme.size['space.3'], paddingInline: theme.size['space.4'], paddingBlock: theme.size['space.2'] };
   const body = (
-    <>
+    <IconHostProvider host={icons.host}>
       {leading}
       <View style={fill}>
         <Text variant="label">{title}</Text>
@@ -39,7 +41,7 @@ export function ListItem({ title, description, leading, trailing, style, onPress
         )}
       </View>
       {trailing}
-    </>
+    </IconHostProvider>
   );
   if (!onPress) {
     return (
@@ -54,7 +56,10 @@ export function ListItem({ title, description, leading, trailing, style, onPress
       aria-disabled={!!disabled}
       aria-busy={waiting}
       {...rest}
-      onPress={run}
+      onPress={(e) => {
+        icons.push('press');
+        run(e);
+      }}
       onPressIn={(e) => {
         pending.onPressIn(e);
         onPressIn?.(e);

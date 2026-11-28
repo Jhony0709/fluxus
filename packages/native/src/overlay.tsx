@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { AccessibilityInfo, Modal, Platform, Pressable, StyleSheet, View, type HostInstance, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { motion } from './generated/tokens';
-import { spring, timing } from './motion';
+import { ms, spring, timing } from './motion';
 import { useTheme, type Theme } from './theme';
 import { ToastLayer } from './Toast';
 
@@ -37,7 +37,7 @@ export function useOverlay(open: boolean): { mounted: boolean; t: SharedValue<nu
       return;
     }
     t.value = timing(0, 'fast', 'accelerate');
-    const timer = setTimeout(() => setMounted(false), reduced ? 0 : motion.duration.fast);
+    const timer = setTimeout(() => setMounted(false), reduced ? 0 : ms(motion.duration.fast));
     return () => clearTimeout(timer);
   }, [open, reduced, t]);
   return { mounted, t };

@@ -1,6 +1,7 @@
 export { ThemeProvider, useTheme, type Theme, type ThemeProviderProps, type Mode, type Fonts } from './theme';
 export { themes, motion, type ThemeTokens, type AppToken, type ColorToken, type SizeToken, type NumberToken, type WeightToken } from './generated/tokens';
-export { spring, timing, type SpringPreset, type DurationToken, type EasingToken } from './motion';
+export { spring, timing, ms, setMotionScale, withFluxSpring, type SpringPreset, type DurationToken, type EasingToken, type FluxSpringConfig } from './motion';
+export { IconHostProvider, useHostFor, useIconHost, isOn, type IconHost } from './icon-host';
 export { Text, textStyle, type TextProps, type TextVariant, type TextTone, type TextWeight } from './Text';
 export { Button, buttonStyle, type ButtonProps, type ButtonVariant, type ButtonSize } from './Button';
 export { usePress } from './press';

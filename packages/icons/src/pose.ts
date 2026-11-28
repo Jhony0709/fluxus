@@ -64,6 +64,13 @@ export interface Full {
 
 export const REST = 'rest';
 
+/** The springs of the engine, the same on every platform: a change of state, a push, and a whole turn. */
+export const ICON_SPRINGS = {
+  state: { stiffness: 320, damping: 26 },
+  push: { stiffness: 180, damping: 12 },
+  turn: { stiffness: 120, damping: 20 },
+} as const;
+
 export const poseOf = (part: IconPart, state: string | undefined, progress: number): Full => {
   const p: Pose = { ...part.rest, ...(state ? part.on?.[state] : undefined) };
   return { d: p.d ?? part.d, x: p.x ?? 0, y: p.y ?? 0, r: p.r ?? 0, s: p.s ?? 1, draw: p.draw === 'p' ? progress : (p.draw ?? 1), o: p.o ?? 1 };

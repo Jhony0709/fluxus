@@ -1,9 +1,10 @@
-// Every piece of @fluxus-ui/native, in three themes and both modes (SPEC §15.3 – §15.10).
-import { useRef, useState, type ComponentRef, type RefObject } from 'react';
+// Every piece of @fluxus-ui/native, in three themes and both modes (SPEC §15.3 – §15.12).
+import { useEffect, useRef, useState, type ComponentRef, type RefObject } from 'react';
 import { ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { arrowRight, bell, calendar, check } from '@fluxus-ui/icons';
+import * as fluxIcons from '@fluxus-ui/icons';
+import { arrowRight, bell, calendar, check, chevron, menu, refresh, type IconDef } from '@fluxus-ui/icons';
 import {
   Accordion,
   Appear,
@@ -42,6 +43,7 @@ import {
   ThemeProvider,
   ToastProvider,
   themes,
+  setMotionScale,
   useTheme,
   useToast,
   type Mode,
@@ -57,10 +59,11 @@ const THEMES: Record<string, ThemeTokens> = { alba, base: themes.base, oaf: them
 const VIEWS = [
   { key: 'piezas', label: 'Piezas' },
   { key: 'lista', label: 'Lista' },
-  { key: 'form', label: 'Datos' },
-  { key: 'estados', label: 'Estado' },
+  { key: 'form', label: 'Campos' },
+  { key: 'estados', label: 'Estados' },
   { key: 'capas', label: 'Capas' },
   { key: 'chat', label: 'Chat' },
+  { key: 'movimiento', label: 'Movimiento' },
 ];
 /** What a call to the server takes, here. */
 const later = (ms: number) => new Promise<void>((done) => setTimeout(done, ms));
@@ -79,8 +82,11 @@ function Pieces() {
   const [done, setDone] = useState(3);
   const [lessons, setLessons] = useState([1, 2]);
   const wrong = sent && !email.includes('@');
+  const [range, setRange] = useState('hoy');
   return (
     <Stack gap="4">
+      {/* «Semana» has to load: its tab waits, and the mark goes back if the app does not change it. */}
+      <Tabs testID="range" label="Cuándo" items={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }, { key: 'mes', label: 'Mes' }]} value={range} onChange={(key) => (key === 'semana' ? later(900).then(() => setRange(key)) : setRange(key))} />
       <Card>
         <Stack>
           <Text variant="title">Entrar</Text>
@@ -440,6 +446,76 @@ function Chat({ scroll }: { scroll: Scroll }) {
   );
 }
 
+const isIcon = (v: unknown): v is IconDef => typeof v === 'object' && v !== null && 'parts' in v;
+const ICONS = Object.values(fluxIcons).filter(isIcon);
+const statesOf = (def: IconDef) => ['rest', ...new Set(def.parts.flatMap((p) => Object.keys(p.on ?? {})))];
+
+/** One icon: each press takes it to its next state. */
+function IconTile({ def, progress }: { def: IconDef; progress: number }) {
+  const states = statesOf(def);
+  const [at, setAt] = useState(0);
+  const state = states[at % states.length]!;
+  return (
+    <Stack gap="1" style={{ alignItems: 'center', width: 72 }}>
+      <Button testID={`tile-${def.name}`} accessibilityLabel={`${def.name}, ${state}`} onPress={() => setAt((n) => n + 1)}>
+        <Icon icon={def} state={state} progress={progress} size="lg" />
+      </Button>
+      <Text variant="caption" tone="muted" numberOfLines={1}>
+        {def.name}
+      </Text>
+      <Text testID={`tile-${def.name}-state`} variant="caption" tone="muted" numberOfLines={1}>
+        {state}
+      </Text>
+    </Stack>
+  );
+}
+
+/** Every live icon, in a control that tells it its state, and slowed down if asked. (SPEC §15.12) */
+function Motion() {
+  const [slow, setSlow] = useState(false);
+  const [progress, setProgress] = useState(0.5);
+  const [open, setOpen] = useState(false);
+  useEffect(() => () => setMotionScale(1), []);
+  return (
+    <Stack gap="4">
+      <Switch
+        testID="slow"
+        label="Cámara lenta (×4)"
+        checked={slow}
+        onChange={(on) => {
+          setSlow(on);
+          setMotionScale(on ? 4 : 1);
+        }}
+      />
+      <Text variant="label">Progreso de «upload»</Text>
+      <Slider testID="progress" label="Progreso" min={0} max={1} step={0.05} value={progress} onChange={setProgress} valueText={(v) => `${Math.round(v * 100)} %`} />
+      <Text variant="title">En un control</Text>
+      <Text tone="muted">El icono toma el estado del botón: abierto se cierra, y pulsado da su gesto.</Text>
+      <Row wrap>
+        <Button testID="mv-open" aria-expanded={open} onPress={() => setOpen((o) => !o)}>
+          <Icon icon={chevron} />
+          <Text variant="label">{open ? 'Cerrar' : 'Abrir'}</Text>
+        </Button>
+        <Menu trigger={<Button testID="mv-trigger" accessibilityLabel="Menú"><Icon icon={menu} /></Button>} label="Acciones">
+          <MenuItem label="Recargar" icon={<Icon icon={refresh} />} />
+          <MenuItem label="Siguiente" icon={<Icon icon={arrowRight} />} />
+        </Menu>
+        <Button testID="mv-refresh" onPress={() => later(600)}>
+          <Icon icon={refresh} />
+          <Text variant="label">Actualizar</Text>
+        </Button>
+      </Row>
+      <Text variant="title">Todos</Text>
+      <Text tone="muted">Cada pulsación lleva el icono a su siguiente estado.</Text>
+      <Row wrap gap="2">
+        {ICONS.map((def) => (
+          <IconTile key={def.name} def={def} progress={progress} />
+        ))}
+      </Row>
+    </Stack>
+  );
+}
+
 function Demo({ name, setName, mode, setMode }: { name: string; setName: (n: string) => void; mode: Mode | undefined; setMode: (m: Mode | undefined) => void }) {
   const theme = useTheme();
   const [view, setView] = useState('piezas');
@@ -461,10 +537,10 @@ function Demo({ name, setName, mode, setMode }: { name: string; setName: (n: str
           </Button>
         ))}
       </Row>
-      {/* «Lista» has to load: its tab waits, and what is shown gives way to it when it comes. */}
-      <Tabs testID="views" label="Qué ver" items={VIEWS} value={view} onChange={(key) => (key === 'lista' ? later(900).then(() => setView(key)) : setView(key))} />
+      {/* «Lista» has to load: its row waits, and what is shown gives way to it when it comes. */}
+      <Select testID="views" label="Qué ver" options={VIEWS.map((v) => ({ value: v.key, label: v.label }))} value={view} onChange={(key) => (key === 'lista' ? later(900).then(() => setView(key)) : setView(key))} closeLabel="Cerrar" />
       <Swap testID="view" id={view}>
-        {view === 'piezas' ? <Pieces /> : view === 'lista' ? <List /> : view === 'form' ? <Form /> : view === 'estados' ? <States /> : view === 'capas' ? <Overlays /> : <Chat scroll={scroll} />}
+        {view === 'piezas' ? <Pieces /> : view === 'lista' ? <List /> : view === 'form' ? <Form /> : view === 'estados' ? <States /> : view === 'capas' ? <Overlays /> : view === 'chat' ? <Chat scroll={scroll} /> : <Motion />}
       </Swap>
     </Screen>
   );

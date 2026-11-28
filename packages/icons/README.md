@@ -28,6 +28,8 @@ export const Bell = () => <Icon icon={bell} label="Notifications" />;
 
 Without `label` an icon is decoration, hidden from a screen reader.
 
-Design and decisions: [`SPEC.md`](https://github.com/Jhony0709/fluxus/blob/main/SPEC.md), §14.36.
+On React Native, `@fluxus-ui/native/icon` moves the same icons on the UI thread. It reads them with `poseOf`, `parse` and `ICON_SPRINGS`, exported for that: the springs are the same on every platform.
+
+Design and decisions: [`SPEC.md`](https://github.com/Jhony0709/fluxus/blob/main/SPEC.md), §14.36 and §15.12.
 
 MIT

@@ -1,6 +1,6 @@
 {
   "name": "@fluxus-ui/native",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fluxus for React Native: the same tokens and motion vocabulary, on Reanimated.",
   "license": "MIT",
   "author": "Jhony0709 (https://github.com/Jhony0709)",
@@ -66,10 +66,12 @@
     "react-native-safe-area-context": ">=5",
     "react-native-svg": ">=15",
     "react-native-worklets": ">=0.10",
-    "expo-audio": ">=58"
+    "expo-audio": ">=58",
+    "@fluxus-ui/icons": ">=0.3.0"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",
+    "@fluxus-ui/icons": "workspace:^",
     "@react-native/babel-preset": "0.88.1",
     "@react-native/jest-preset": "0.88.1",
     "@testing-library/react-native": "14.1.0",
@@ -99,6 +101,9 @@
       "optional": true
     },
     "expo-audio": {
+      "optional": true
+    },
+    "@fluxus-ui/icons": {
       "optional": true
     }
   },

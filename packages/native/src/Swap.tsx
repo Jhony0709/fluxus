@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Platform, type StyleProp, type ViewProps, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, type SharedValue } from 'react-native-reanimated';
 import { motion } from './generated/tokens';
-import { timing } from './motion';
+import { ms, timing } from './motion';
 import { presence } from './presence';
 
 /** How small it gets as it goes, and how blurred in a browser. */
@@ -39,8 +39,8 @@ export function useSwap(id: string | number, children: ReactNode): { content: Re
     const timer = setTimeout(() => {
       setShown(id);
       t.value = timing(1, 'normal', 'decelerate');
-      last = setTimeout(() => setMoving(false), motion.duration.normal);
-    }, motion.duration.fast);
+      last = setTimeout(() => setMoving(false), ms(motion.duration.normal));
+    }, ms(motion.duration.fast));
     return () => {
       clearTimeout(timer);
       clearTimeout(last);

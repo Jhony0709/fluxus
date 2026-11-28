@@ -5,7 +5,7 @@
  */
 
 export { attachIcon, type IconHandle, type IconOptions } from './attach';
-export { iconMarkup, partsMarkup, validateIcon, REST, type IconDef, type IconPart, type Kick, type MarkupOptions, type Pose } from './pose';
+export { iconMarkup, partsMarkup, validateIcon, attrsOf, poseOf, draws, parse, ICON_SPRINGS, REST, type Full, type IconDef, type IconPart, type Kick, type MarkupOptions, type Pose } from './pose';
 
 export { arrowDown } from './icons/arrow-down';
 export { arrowLeft } from './icons/arrow-left';

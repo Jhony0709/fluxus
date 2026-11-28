@@ -6,7 +6,7 @@
  */
 
 import { prefersReducedMotion, spring, type SpringHandle } from '@fluxus-ui/core/base';
-import { REST, attrsOf, mix, parse, poseOf, type Full, type IconDef, type IconPart, type Kick } from './pose';
+import { ICON_SPRINGS, REST, attrsOf, mix, parse, poseOf, type Full, type IconDef, type IconPart, type Kick } from './pose';
 
 export interface IconOptions {
   /** Honor prefers-reduced-motion (default: true). */
@@ -124,8 +124,7 @@ export function attachIcon(svg: SVGSVGElement, def: IconDef, options: IconOption
       motion = spring({
         from: 0,
         to: 1,
-        stiffness: 320,
-        damping: 26,
+        ...ICON_SPRINGS.state,
         restDelta: 0.002,
         onUpdate: (v) => {
           g = v;
@@ -152,7 +151,7 @@ export function attachIcon(svg: SVGSVGElement, def: IconDef, options: IconOption
             from: live.off[k.k],
             to,
             velocity: carried + (k.v ?? 0),
-            ...(to ? { stiffness: 120, damping: 20 } : { stiffness: 180, damping: 12 }),
+            ...(to ? ICON_SPRINGS.turn : ICON_SPRINGS.push),
             restDelta: k.k === 's' ? 0.002 : 0.05,
             restSpeed: 0.05,
             onUpdate: (v) => {

@@ -8,6 +8,7 @@ import type { ComponentRef, Ref } from 'react';
 import { Platform, type ViewProps } from 'react-native';
 import Animated, { Easing, FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { motion } from './generated/tokens';
+import { ms } from './motion';
 
 const curve = (name: keyof typeof motion.easing) => {
   const [a, b, c, d] = motion.easing[name];
@@ -19,19 +20,20 @@ export const STAGGER = 70;
 
 /** For `entering`: it fades in as it rises; `index` is its place in a group that comes together. */
 export const enter = (index = 0) =>
-  FadeInDown.duration(motion.duration.normal)
-    .delay(index * STAGGER)
+  FadeInDown.duration(ms(motion.duration.normal))
+    .delay(ms(index * STAGGER))
     .easing(curve('decelerate'))
     .withInitialValues({ transform: [{ translateY: RISE }] })
     .reduceMotion(ReduceMotion.System);
 
 /** For `exiting`: it fades out, fast. */
-export const exit = () => FadeOut.duration(motion.duration.fast).easing(curve('accelerate')).reduceMotion(ReduceMotion.System);
+export const exit = () => FadeOut.duration(ms(motion.duration.fast)).easing(curve('accelerate')).reduceMotion(ReduceMotion.System);
 
 /** For `layout`: it glides to where it is now, on the smooth spring. */
 export const shift = () => {
   const { stiffness, damping, mass } = motion.spring.smooth;
-  return LinearTransition.springify().stiffness(stiffness).damping(damping).mass(mass).reduceMotion(ReduceMotion.System);
+  const k = ms(1);
+  return LinearTransition.springify().stiffness(stiffness / (k * k)).damping(damping / k).mass(mass).reduceMotion(ReduceMotion.System);
 };
 
 interface Presence {
@@ -39,7 +41,7 @@ interface Presence {
   exiting: ReturnType<typeof exit>;
   layout: ReturnType<typeof shift>;
 }
-const MADE = new Map<number, Presence>();
+const MADE = new Map<string, Presence>();
 
 /**
  * The three, for a view that comes, goes and moves. In a browser they are off: there Reanimated pins a view
@@ -48,8 +50,9 @@ const MADE = new Map<number, Presence>();
 export const presence = (index = 0): Partial<Presence> => {
   if (Platform.OS === 'web') return {};
   // One set for each place in a group, made once: a render does not build them again.
-  let made = MADE.get(index);
-  if (!made) MADE.set(index, (made = { entering: enter(index), exiting: exit(), layout: shift() }));
+  const key = `${index}:${ms(1)}`;
+  let made = MADE.get(key);
+  if (!made) MADE.set(key, (made = { entering: enter(index), exiting: exit(), layout: shift() }));
   return made;
 };
 

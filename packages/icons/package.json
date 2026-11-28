@@ -1,6 +1,6 @@
 {
   "name": "@fluxus-ui/icons",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Fluxus live icons: an icon is data, the engine moves it between its states with a spring, and the markup is the same icon standing still (SPEC §14.36).",
   "license": "MIT",
   "author": "Jhony0709 (https://github.com/Jhony0709)",

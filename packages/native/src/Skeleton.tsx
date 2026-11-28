@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import type { DimensionValue, StyleProp, ViewProps, ViewStyle } from 'react-native';
 import Animated, { ReduceMotion, cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { motion } from './generated/tokens';
+import { ms } from './motion';
 import { useTheme } from './theme';
 
 export interface SkeletonProps extends Omit<ViewProps, 'style' | 'children'> {
@@ -19,7 +20,7 @@ export function Skeleton({ width = '100%', height, radius, style, ...rest }: Ske
   const theme = useTheme();
   const light = useSharedValue(1);
   useEffect(() => {
-    light.value = withRepeat(withTiming(0.5, { duration: motion.duration.slow * 2 }), -1, true, undefined, ReduceMotion.System);
+    light.value = withRepeat(withTiming(0.5, { duration: ms(motion.duration.slow * 2) }), -1, true, undefined, ReduceMotion.System);
     return () => cancelAnimation(light);
   }, [light]);
   const breath = useAnimatedStyle(() => ({ opacity: light.value }));

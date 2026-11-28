@@ -103,6 +103,9 @@ importers:
       '@babel/core':
         specifier: ^7.29.13
         version: 7.29.13
+      '@fluxus-ui/icons':
+        specifier: workspace:^
+        version: link:../icons
       '@react-native/babel-preset':
         specifier: 0.88.1
         version: 0.88.1(@babel/core@7.29.13)

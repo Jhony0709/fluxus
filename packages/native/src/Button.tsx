@@ -1,6 +1,7 @@
 import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import { ActivityIndicator, Pressable, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { IconHostProvider, isOn, useHostFor } from './icon-host';
 import { useAsyncPress, usePending } from './pending';
 import { presence } from './presence';
 import { usePress } from './press';
@@ -64,6 +65,8 @@ export function Button({ children, variant = 'secondary', size = 'md', busy = fa
   const pending = usePending(waiting, ink, failed);
   const off = !!disabled || busy || waiting;
   const press = usePress({ onPressIn, onPressOut });
+  // An icon inside is open with the button, and is pushed when it is pressed.
+  const icons = useHostFor(isOn(rest), ink);
   const { layout, ...coming } = presence();
   // With a keyboard or a remote: a ring around it, drawn outside so that nothing moves.
   const [focused, setFocused] = useState(false);
@@ -76,7 +79,10 @@ export function Button({ children, variant = 'secondary', size = 'md', busy = fa
       disabled={off}
       aria-disabled={off}
       aria-busy={busy || waiting}
-      onPress={run}
+      onPress={(e) => {
+        icons.push('press');
+        run(e);
+      }}
       onLayout={(e) => {
         pending.onLayout(e);
         onLayout?.(e);
@@ -102,15 +108,17 @@ export function Button({ children, variant = 'secondary', size = 'md', busy = fa
           <ActivityIndicator size="small" color={ink} />
         </Animated.View>
       )}
-      {/* The label makes room for the spinner by gliding, not by jumping. */}
-      <Animated.View layout={layout}>
-        {typeof children === 'string' ? (
-          <Text variant="label" style={{ color: ink }}>
-            {children}
-          </Text>
-        ) : (
-          children
-        )}
+      {/* The label makes room for the spinner by gliding, not by jumping; an icon and its text sit in a row. */}
+      <Animated.View layout={layout} style={{ flexDirection: 'row', alignItems: 'center', gap: theme.size['space.2'] }}>
+        <IconHostProvider host={icons.host}>
+          {typeof children === 'string' ? (
+            <Text variant="label" style={{ color: ink }}>
+              {children}
+            </Text>
+          ) : (
+            children
+          )}
+        </IconHostProvider>
       </Animated.View>
     </AnimatedPressable>
   );

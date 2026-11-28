@@ -166,6 +166,7 @@ Pointer down → spring a `scale(0.97)`; pointer up/leave → spring de retorno 
 - **Listos para publicar (hecho, 2026-11-27):** licencia MIT, README por paquete, el generador de temas como comando `fluxus-native-theme` y `native` compilado con builder-bob. Los cinco, empaquetados e instalados fuera del monorepo, funcionan en un proyecto web y en una app de Expo. Ver §16.2.
 - **El scope `@fluxus-ui` (hecho, 2026-11-27):** los cinco paquetes se renombran porque `@fluxus` es de otra cuenta en npm; con ello, `repository`, `publishConfig` y dos rangos corregidos. Ver §16.1.
 - **Fluxus para React Native, tres deudas (hecho, 2026-11-27; sin ver en un teléfono):** la espera que falla se ve, un tema puede llevar tokens de su app bajo `app.` (cambia el motor de temas, sin cambiar el CSS de la web), y las piezas viejas pasan a `role` y `aria-*`. Ver §15.9.
+- **Fluxus para React Native, iconos vivos, tanda A1 (hecho, 2026-11-28; sin ver en un teléfono; `native` 0.3.0 e `icons` 0.3.0, sin publicar):** los iconos de `@fluxus-ui/icons` se mueven en native con el motor de la web, en el hilo de la interfaz, y toman el estado, el color y la pulsación del control en el que están. Ver §15.12.
 - **Fluxus para React Native, cuatro peticiones de la app de ALBA (hecho, 2026-11-27; sin ver en un teléfono; `native` 0.2.0, sin publicar):** `Screen` da su `ScrollView`, y llegan `Link`, `Bubble`, `AudioPlayer` y la entrada `@fluxus-ui/native/audio`. `Link` espera la promesa de su pulsación. Ver §15.10 y §15.11.
 - **Fluxus para React Native, catálogo competitivo, tanda 3 (hecho, 2026-11-27; sin ver en un teléfono):** lo que se abre encima: `BottomSheet`, `Dialog`, `ConfirmDialog`, `Menu`, `Popover`, `Select`, `Disclosure` y `Accordion`. Con esto están las 18 piezas comunes. Ver §15.8.
 - **Fluxus para React Native, catálogo competitivo, tanda 2 (hecho, 2026-11-27; sin ver en un teléfono):** los formularios: `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `TextArea` y `SearchField`. `Select` pasa a la tanda 3. Ver §15.7.
@@ -4108,6 +4109,149 @@ Es la única pieza que se pulsa y no espera: botón, tarjeta, fila, pestaña y o
 7. **Mientras espera, el lector de pantalla lo da por desactivado y ocupado,** como la fila (`packages/native/src/ListItem.tsx:55`, `:66`).
 8. **En la app de ALBA la espera solo dura en iOS:** según su propio comentario, la promesa acaba al cerrar el navegador «en iOS» (`colombia-estudia/apps/mobile/src/ui/WebLink.tsx:5`). Qué hace en Android no lo he comprobado.
 9. **El enlace en frase sigue sin señal al pulsarlo** (`suppressHighlighting`); solo se atenúa si espera. Ya era así en §15.10.
+
+### 15.12 Iconos vivos en native, tanda A1 (2026-11-28)
+
+**El encargo.** Jhonny pegó un encargo para tener animaciones «tipo Lottie» en `@fluxus-ui/native`, siguiendo §14.36: el resultado de Lottie, no su formato. Lo audité contra los repositorios y propuse cambios; respondió «comienza».
+
+**Lo que se decidió en la auditoría:**
+
+- **Muelles:** los iconos usan los del motor de la web, para moverse igual en las dos plataformas. Los componentes usan los tokens.
+- **La tanda A se parte en dos.** A1 es el motor en native, los iconos que ya existen y el estado tomado del control. A2 son los iconos nuevos, que necesitan revisión de diseño.
+- **Fuera de esta tanda:** `Composer`, que no existe en Fluxus ni en ALBA; los PNG de la barra de pestañas, que es una decisión de diseño; y el elemento compartido, que es trabajo de la app y exige Reanimated 4.8.
+- **`hover` no se dispara en native,** igual que en la web: un dedo no es un puntero (§14.36, auditoría 7).
+- **Sin respuesta todavía:** si ALBA añade `react-native-svg`. Hoy no lo tiene (`colombia-estudia/apps/mobile/package.json`), así que esta tanda solo se ve en el ejemplo de Fluxus.
+
+**Lo que se investigó** (28 de noviembre de 2026):
+
+| Pregunta | Respuesta | Fuente |
+|---|---|---|
+| ¿Qué props de SVG anima Reanimated? | `useAnimatedProps` mueve cualquier prop animable. Su guía marca `strokeWidth`, `strokeDasharray` y `opacity` como animables en Android, iOS y web. No habla de `transform` ni de `matrix` en SVG | docs.swmansion.com/react-native-reanimated/docs/guides/animating-svg |
+| ¿`pathLength` existe en native? | No. En `react-native-svg` 15.16.0 solo lo pasa la capa web (`src/web/utils/index.ts:80`); `src/fabric/PathNativeComponent.ts` no lo tiene | Leído en el paquete |
+| ¿Un `withSpring` que se invierte conserva su velocidad? | No. Desde Reanimated 4.7 recorta la velocidad que se aleja del nuevo destino (`src/animation/spring/spring.ts:189-197`). La web la conserva (`core/src/spring.ts`, `retarget`) | Leído en los dos paquetes |
+| ¿Hay animaciones propias en Reanimated? | Sí: `defineAnimation` es pública (`src/index.ts:33`), con `onStart` y `onFrame` | Leído en el paquete |
+
+**Diseño.**
+
+1. **El mismo dato.** `Icon` de `@fluxus-ui/native/icon` recibe el `IconDef` de `@fluxus-ui/icons`, sin copiarlo.
+   - `@fluxus-ui/icons` exporta además `poseOf`, `parse` e `ICON_SPRINGS`, con los tres muelles del motor: estado 320 · 26, empujón 180 · 12 y vuelta 120 · 20. `attach.ts` los toma de ahí, y la web no cambia.
+   - `@fluxus-ui/icons` pasa a 0.3.0.
+   - `@fluxus-ui/native` lo declara como dependencia opcional, solo para la entrada `icon`.
+2. **La geometría se calcula, no se transforma.** La guía no garantiza `transform` en SVG, así que no se usa.
+   - Cada trazado se normaliza una vez: `H` y `V` pasan a `L`, el mismo dibujo, y cada número sabe qué es (punto, radio, ángulo o bandera de arco).
+   - En cada fotograma, en el hilo de la interfaz, se interpolan los números y se aplican el desplazamiento, el giro y la escala alrededor del pivote. Los radios se multiplican por la escala, el ángulo de los arcos suma el giro, y el trazo pasa a 1,5 × escala. Es lo mismo que hace la transformación SVG de la web con una escala uniforme.
+   - **En reposo,** sin transformación ni deformación en curso, el trazado es el texto original. Es el mismo que escribe `attrsOf` en la web (`pose.ts:78`).
+3. **Dibujar sin `pathLength`.**
+   - La longitud de cada trazado se calcula una vez en JS, aplanando curvas y arcos. Entre dos trazados, la longitud se interpola y se multiplica por la escala.
+   - El guion es `[dibujado × L, 2L]`.
+   - Si `draw` pasa de 0,999, va un guion más largo que el trazado: entero.
+   - Si `draw` u `o` bajan de 0,001, la parte va a opacidad 0, como `visibility: hidden` en la web. Así no queda un punto por el extremo redondo.
+4. **El muelle propio.** `withFluxSpring`, sobre `defineAnimation`, es el mismo integrador que la web: Euler semi-implícito con pasos de 1/120 s y cuadros de 4/60 s como máximo.
+   - **Al empezar, toma la velocidad de la animación anterior,** sin recortarla, y le suma la suya. Por eso un estado que vuelve al de partida da la vuelta con su velocidad, como el `retarget` de la web.
+   - **Los empujones (`kicks`)** suman su velocidad a la que ya llevaba esa propiedad.
+5. **El motor del estado** es el de `attach.ts:96-138`, con un valor compartido de 0 a 1 por icono.
+   - **Vuelta al estado de partida a mitad de camino:** el mismo valor vuelve a su otro extremo.
+   - **Cualquier otro estado:** sale de la pose en la que está, calculada en JS con el último valor.
+   - **Cada parte** tiene su `lag`.
+   - **Un cambio de `progress`** vuelve a apuntar desde donde está.
+   - **Los empujones** son un valor por parte y propiedad, que se suma a la pose. Una vuelta entera vuelve a 0 al parar.
+6. **El estado del control.** `IconHost` es un contexto de la entrada principal, sin SVG.
+   - Lo dan `Button`, `Card` y `ListItem`, y con `ListItem` también `MenuItem` y las opciones de `Select`.
+   - **`on`:** el control lo está cuando lleva `aria-expanded` o `aria-checked` a `true`. El disparador de `Menu` y `Popover` ya recibe `aria-expanded` (`Popover.tsx:62-63`): un `menu` dentro de él se convierte en cruz sin que la app haga nada.
+   - **Pulsar** el control da el empujón `press`.
+   - **La propiedad `state` del icono** manda sobre la del control.
+7. **Movimiento reducido** (`useReducedMotion`): los estados cambian de una vez y no hay empujones.
+8. **Un icono sin estados ni empujones** no lleva nada animado. Pinta los trazados de su reposo sin Reanimated, como hasta ahora, para no gastar vistas animadas en una lista.
+9. **Cámara lenta.** `setMotionScale(k)` en `motion.ts` estira el tiempo de todas las animaciones de Fluxus:
+   - los muelles de los tokens, con rigidez / k² y amortiguación / k;
+   - las duraciones, × k;
+   - `withFluxSpring`, que divide su reloj entre k.
+
+   Es para la pantalla «Movimiento» del ejemplo y para depurar. Se lee al lanzar cada animación.
+
+**Lo que no hace, desde el diseño:**
+
+- Ningún bucle.
+- No dibuja en dirección contraria a la del trazado.
+- Un trazado con varios `M` se dibuja como uno solo, como en la web.
+
+**Pruebas:**
+
+- **Jest:**
+  - En cada estado de cada icono de `@fluxus-ui/icons`, una vez quieto, cada parte deja el mismo trazado que `attrsOf` y la misma opacidad y el mismo guion.
+  - Un cambio de estado pasa por valores intermedios.
+  - Una vuelta a mitad de camino no salta y conserva la velocidad.
+  - Con movimiento reducido, el cambio es de una vez.
+  - El control da el estado y el empujón.
+- **En un navegador,** con el ejemplo exportado:
+  - el trazado de cada parte, fotograma a fotograma: sin saltos, con la vuelta a mitad de camino;
+  - el reposo idéntico al de la web.
+- **Peso de la entrada `icon`:** antes, 718 B minificada y 476 B con gzip -9, sin las librerías ni el tema compartido.
+
+**Lo construido.**
+
+| Fichero | Qué hace |
+|---|---|
+| `packages/icons/src/pose.ts` | `ICON_SPRINGS`, los tres muelles del motor. `index.ts` exporta además `poseOf`, `attrsOf`, `draws` y `parse`. `@fluxus-ui/icons` pasa a 0.3.0 |
+| `packages/icons/src/attach.ts` | Toma sus muelles de `ICON_SPRINGS`; la web no cambia (`verify-icons.mjs`, 49 de 49) |
+| `packages/native/src/icon-shape.ts` | `outline`: un trazado normalizado, con qué es cada número y su longitud. `written`, un *worklet*: el trazado movido, girado y escalado |
+| `packages/native/src/icon.tsx` | `Icon`: si el icono tiene estados o empujones, un `AnimatedPath` por parte con `useAnimatedProps` y el motor de `attach.ts`; si no, los `Path` de su reposo, sin nada animado. Nuevas propiedades: `state` y `progress` |
+| `packages/native/src/icon-host.tsx` | `IconHost`: si el control está activo, su color y sus empujones. Lo dan `Button`, `Card` y `ListItem` |
+| `packages/native/src/motion.ts` | `withFluxSpring`, sobre `defineAnimation`; `setMotionScale` y `ms` |
+| `pending.tsx`, `Skeleton.tsx`, `Swap.tsx`, `overlay.tsx`, `presence.tsx` | Sus duraciones pasan por `ms`, para la cámara lenta |
+| `packages/native/src/Button.tsx` | Además del contexto de los iconos: el icono y el texto van en fila, y el icono toma el color del botón |
+| `packages/native/__tests__/icon.test.tsx` | Ocho pruebas nuevas |
+| `examples/native/App.tsx` | Una vista «Movimiento»: los 31 iconos (cada pulsación los lleva al estado siguiente), el progreso, la cámara lenta y tres iconos dentro de controles. Lo que se ve se elige ahora con un `Select`, porque siete pestañas no caben. `Tabs` sigue en «Piezas», con la pestaña que espera |
+| `verify-native.mjs` | Una comprobación nueva, `liveIconsMoveAsOnTheWeb`; `@fluxus-ui/icons` y `icon-shape.ts` entran entre las dependencias opcionales y los ficheros de la entrada `icon` |
+| `packages/native/package.json` | `@fluxus-ui/icons >=0.3.0` como dependencia opcional. Versión 0.3.0, aunque la 0.2.0 no se llegó a publicar, porque ALBA ya tiene copiada una 0.2.0 sin esto |
+
+**Cómo se comprobó.**
+
+- **Tipos:** `tsc` sin errores en el paquete y en el ejemplo.
+- **Jest:** 84 de 84, de ellas ocho de iconos. React Native SVG solo pasa al componente nativo las props que conoce, así que en las pruebas `Path` es una vista que las conserva todas.
+  1. En cada estado de los 31 iconos, con el progreso a 0,4, más de cien partes dejan lo mismo que `attrsOf`. Comparan el trazado; si la web usa transformación, los puntos bajo esa transformación (menos de 0,03 unidades), los radios y el grosor del trazo. Comparan también la opacidad, si está oculta y cuánto está dibujada.
+  2. `menu` pasa por trazados intermedios y acaba exactamente en la cruz.
+  3. `chevron`, devuelto a los 64 ms: el fotograma siguiente sigue girando hacia donde iba, después vuelve, nunca da más de 25° en un fotograma y acaba en su reposo exacto.
+  4. Dentro de un `Button` con `aria-expanded`, `chevron` está abierto; pulsar el botón hace girar `refresh`, que vuelve a su reposo.
+  5. `busy` empuja la flecha de `upload`; un cambio de progreso no la empuja y el relleno llega a 0,25 y a 0,75.
+  6. Con movimiento reducido, el cambio es inmediato y no hay empujón.
+  7. `inbox` no lleva nada animado.
+  8. A escala 4, a los 600 ms el cambio aún no ha llegado; a escala 1, sí.
+- **`node verify-native.mjs`:** 29 de 29.
+- **Las suites de la web:** todas pasan, también `verify-icons.mjs` (49 de 49) con `attach.ts` tomando sus muelles de `ICON_SPRINGS`. `docs/icons.html` se reconstruye porque su prueba exige que sea más nuevo que `packages/icons/src`.
+- **En un navegador** (el ejemplo exportado, Chromium sin pantalla, 390 × 844), sin errores en la consola:
+  - **Reposo:** 105 partes en todos los estados, pulsando cada icono, coinciden con `attrsOf` de la web: el trazado, la opacidad y lo dibujado.
+  - **Deformación:** el `menu` del disparador de `Menu` se convierte en cruz al abrirse, sin que el ejemplo le pase nada, con 15 formas distintas y como mucho 1,03 unidades por fotograma.
+  - **Vuelta a mitad de camino:** `chevron`, devuelto a los 70 ms, sigue girando, vuelve y acaba en su reposo exacto.
+  - **Pulsación:** `refresh` da su vuelta al pulsar el botón y vuelve.
+  - **Cámara lenta:** el mismo cambio para en 541 ms a escala 1 y en 2.009 ms a escala 4.
+  - **Fotogramas:** con los 31 iconos cambiando a la vez, el intervalo entre fotogramas en el percentil 95 es de 16,8 ms; con la CPU cuatro veces más lenta, 33,4. En la web, Reanimated corre en el hilo de JavaScript; no dice nada de un teléfono.
+- **Peso de la entrada `icon`**, con el mismo método: 7.327 B minificada y 3.570 B con gzip -9, frente a 718 y 476.
+  - Es el código propio de `icon.tsx` e `icon-shape.ts`. `motion.ts`, compartido con la entrada principal, pesa aparte 1.244 y 664.
+  - El *plugin* de *worklets* de la app añade a eso el texto de cada *worklet*. Eso no lo he medido.
+
+**Auditoría.**
+
+Errores míos encontrados al construir, ya corregidos:
+
+1. **Un empujón desde el reposo no se movía.** Reanimated se salta una animación cuyo destino es donde ya está el valor (`src/valueSetter.ts:36-41`), y un empujón empieza y acaba en 0. La animación propia empieza con `current` a `NaN`.
+2. **Leer `slow.value` durante el render** hacía avisar a Reanimated. `presence()` corre en el render. `ms` lee ahora una copia en JS, y los *worklets* leen el valor compartido.
+3. **`ms` no existía** cuando `timing` se convertía en *worklet*, porque estaba declarada después: 14 pruebas rompían. Va antes.
+4. **En el ejemplo,** el `menu` de un icono y el disparador de `Menu` tenían el mismo `testID`.
+5. **En un `Button`, el icono y el texto quedaban uno encima del otro.** Venía de antes: el contenedor que desliza el texto no era una fila. Lo es ahora, y el icono toma el color del botón.
+6. **Una prueba mía esperaba un empujón** al cambiar a la vez el estado y el progreso. La web no lo da en ese caso: si cambia el progreso, apunta desde donde está (`attach.ts:184`). La prueba se corrigió; el motor ya era como la web.
+
+Lo que queda sin comprobar o abierto:
+
+1. **Nada de esto se ha visto en un teléfono.** Los trazados se han visto en la web y en Jest. En iOS y Android `react-native-svg` dibuja otro código.
+2. **El guion se calcula con una longitud aproximada.** Las curvas y los arcos se aplanan en 24 y 32 tramos. Si la longitud real es algo mayor, en `draw` menor que 1 el trazo dibujado se queda un poco corto; entero no se ve, porque el guion mide el doble.
+3. **`strokeDasharray` en un array animado** está en la guía de Reanimated, pero no lo he visto en un teléfono.
+4. **Los 60 fps** solo se pueden medir en un teléfono: Perf Monitor con «Show Perf Monitor» o `adb shell dumpsys gfxinfo`, con la vista «Movimiento» y los 31 iconos cambiando.
+5. **Cada icono vivo lleva un valor animado por parte y cuatro por empujón.** En una lista larga eso suma. Los iconos sin estados no llevan ninguno.
+6. **Un texto como hijo de `Button`** sigue sin tomar el color del botón; solo el texto que es una cadena. Viene de antes.
+7. **ALBA no tiene `react-native-svg`**, así que no puede usar esto sin añadirlo y hacer una build nativa nueva.
+8. **Los iconos nuevos que pidió ALBA** van en la tanda A2.
+
 
 ## 16. Publicación en npm
 

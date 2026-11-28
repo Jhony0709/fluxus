@@ -36,7 +36,7 @@ export default function App() {
 Some pieces need a library of their own, and live in their own entry so that nobody else installs it:
 
 ```tsx
-import { Icon } from '@fluxus-ui/native/icon'; // react-native-svg
+import { Icon } from '@fluxus-ui/native/icon'; // react-native-svg and @fluxus-ui/icons
 import { Screen } from '@fluxus-ui/native/screen'; // react-native-safe-area-context
 import { Swap } from '@fluxus-ui/native/blur'; // expo-blur: the Swap that loses focus on a phone too
 import { Audio } from '@fluxus-ui/native/audio'; // expo-audio: the player, playing
@@ -57,6 +57,8 @@ A notice of `useToast` called while one of them is open is painted inside it too
 `Link` is a link in text: alone, with a target of 44 points; `inline`, inside a sentence. It opens `href` with the system, or calls `onPress` (the browser of the app, a screen). If `onPress` returns a promise the link waits for it: faded, and taking no other press. `Bubble` is a message of a chat, on the side of who wrote it (`side="start"` or `"end"`), with `author` and `meta`.
 
 `AudioPlayer` is a button, how far it is and the time; it plays nothing by itself (`playing`, `position`, `duration`, `onToggle`, `onSeek`, and `loading` while the sound is not here yet). `<Audio source={…} labels={{ play, pause }} />`, from `@fluxus-ui/native/audio`, is the same playing with `expo-audio`: it waits from the press until the sound comes, and tells `onError` if it cannot.
+
+The icons of `@fluxus-ui/icons` move as on the web, on the UI thread: `<Icon icon={menu} />`. Inside a `Button`, a `Card` or a `ListItem` an icon takes the state of the control (`on` when it has `aria-expanded` or `aria-checked`), its colour, and its push when pressed: a `menu` in the trigger of a `Menu` becomes a cross while the menu is open, and nobody wires it. `state` and `progress` set them by hand. With reduced motion a state changes at once and nothing is pushed. An icon with no other state and no push draws once, with nothing animated. `setMotionScale(4)` makes every animation of Fluxus four times slower, to look at it.
 
 The app's own font, loaded with `expo-font`: `<ThemeProvider fonts={{ regular: 'Atkinson-Regular', medium: 'Atkinson-Medium', bold: 'Atkinson-Bold' }}>`. Without it, the font of the system.
 

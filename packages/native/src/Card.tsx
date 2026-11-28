@@ -1,6 +1,7 @@
 import type { ComponentRef, ReactNode, Ref } from 'react';
 import { Pressable, View, type GestureResponderEvent, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated from 'react-native-reanimated';
+import { IconHostProvider, isOn, useHostFor } from './icon-host';
 import { useAsyncPress, usePending } from './pending';
 import { usePress } from './press';
 import { useTheme, type Theme } from './theme';
@@ -32,6 +33,7 @@ export function Card({ children, style, onPress, onPressIn, onPressOut, onLayout
   const press = usePress({ onPressIn, onPressOut });
   const [waiting, run, failed] = useAsyncPress(onPress);
   const pending = usePending(waiting, theme.color['text.default'], failed);
+  const icons = useHostFor(isOn(rest));
   if (!onPress) {
     const { ref, testID } = rest;
     return (
@@ -46,7 +48,10 @@ export function Card({ children, style, onPress, onPressIn, onPressOut, onLayout
       {...rest}
       disabled={!!rest.disabled || waiting}
       aria-busy={waiting}
-      onPress={run}
+      onPress={(e) => {
+        icons.push('press');
+        run(e);
+      }}
       onLayout={(e) => {
         pending.onLayout(e);
         onLayout?.(e);
@@ -59,7 +64,7 @@ export function Card({ children, style, onPress, onPressIn, onPressOut, onLayout
       style={[cardStyle(theme), { overflow: 'hidden' }, style, press.style]}
     >
       {pending.fill}
-      {children}
+      <IconHostProvider host={icons.host}>{children}</IconHostProvider>
     </AnimatedPressable>
   );
 }
